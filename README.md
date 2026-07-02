@@ -1,6 +1,6 @@
-# Learn STI — By Youssri
+# Learn STI
 
-A simple website to help students learn STI (Sciences et Technologies de l’Informatique) in an easy and organized way.
+Plateforme éducative pour le programme **Bac Sciences de l'Informatique · STI · 2024-2025**
 
 ## 🌐 Live View
 
@@ -10,22 +10,43 @@ https://yousri25.github.io/Learn-STI
 
 https://github.com/yousri25/Learn-STI
 
-## 🚀 Features
+## 📚 Contenu
 
-* Simple and clean interface
-* Structured learning pages
-* Login / Sign-up interface
-* Easy navigation
+La plateforme contient des annexes et ressources organisées par matière :
 
-## 🎯 Purpose
+### Matières disponibles
+- **Introduction** - Présentation générale
+- **HTML5** - Cours + Fiche de résumé
+- **CSS3** - Cours + Fiche de résumé
+- **JavaScript** - Cours + Fiche de résumé
+- **SQL** - Cours + Fiche de résumé
+- **PHP** - Cours + Fiche de résumé
+- **Projets** - Section projets pratiques
 
-This project was created to practice web development and build a basic educational platform.
+### Structure des fichiers
+Chaque matière dispose de :
+- Un fichier de cours complet (ex: `01-html5.html`)
+- Une fiche de résumé/révision (ex: `01-html5-rappel.html`)
 
-## 👤 Author
+## 🚀 Fonctionnalités
 
-Youssri
-https://github.com/yousri25
+* Interface simple et épurée avec design moderne
+* Navigation intuitive groupée par thème
+* Accès rapide aux cours et fiches de résumé
+* Design responsive adapté à tous les écrans
+* Liens organisés avec indicateurs visuels colorés
+
+## 🎯 Objectif
+
+Ce projet a été créé pour fournir un accès centralisé à toutes les annexes du programme STI, facilitant l'apprentissage et la révision des étudiants.
+
+## 👥 Équipe
+
+**Professeur :** Mme Houda Moslah
+
+**Développement :** Yousri Ben Hariz
+- https://github.com/yousri25
 
 ---
 
-Feel free to use or improve the project 🚀
+*Plateforme éducative dédiée aux étudiants de STI* 📖✨
