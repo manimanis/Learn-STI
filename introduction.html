@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Introduction — Architecture Web</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/introduction.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="badge">Introduction · Architecture Web · STI 2024-2025</div>
+    <h1>Comment fonctionne un site web ?</h1>
+    <p>Du navigateur au serveur — comprendre les technologies du web</p>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="toc">
+  <a href="#c-est-quoi">C'est quoi un site ?</a>
+  <a href="#frontend">Le Front-end</a>
+  <a href="#donnees">Les données</a>
+  <a href="#backend">Le Back-end</a>
+  <a href="#architecture">Architecture complète</a>
+  <a href="#cycle">Cycle d'une requête</a>
+</nav>
+
+<div class="page">
+
+  <!-- ══════════════════════════════════
+       1 — C'EST QUOI UN SITE WEB ?
+  ══════════════════════════════════ -->
+  <h2 class="section-title" id="c-est-quoi">
+    <span class="section-icon">①</span>C'est quoi un site web ?
+  </h2>
+
+  <div class="info-box">
+    Un site web est un <strong>ensemble de pages</strong> accessibles via un navigateur (Chrome, Firefox…) grâce à une adresse URL. Ces pages sont construites avec des <strong>langages spécialisés</strong> qui ont chacun un rôle précis.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Type de site</th><th>Description</th><th>Technologies</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Site statique</td>
+          <td>Le contenu est fixe — tous les visiteurs voient la même page. Aucun traitement serveur, aucune base de données.</td>
+          <td>HTML5 · CSS3 · JS (optionnel)</td>
+        </tr>
+        <tr>
+          <td>Site dynamique</td>
+          <td>Le contenu est généré à la volée selon l'utilisateur, ses actions, ou les données stockées. Chaque visiteur peut voir un contenu différent.</td>
+          <td>HTML5 · CSS3 · JS · PHP · SQL</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══════════════════════════════════
+       2 — LE FRONT-END
+  ══════════════════════════════════ -->
+  <h2 class="section-title" id="frontend">
+    <span class="section-icon">②</span>Le Front-end — ce que voit l'utilisateur
+  </h2>
+
+  <div class="info-box">
+    Le <strong>front-end</strong> est la partie visible du site : tout ce qui s'affiche dans le navigateur de l'utilisateur. Il est construit avec trois technologies complémentaires qui travaillent ensemble.
+  </div>
+
+  <div class="tech-grid">
+    <div class="tech-card html">
+      <div class="tech-name"><span class="tech-dot"></span>HTML5</div>
+      <div class="tech-desc">Définit la <strong>structure</strong> et le contenu de la page : titres, paragraphes, images, formulaires, liens, tableaux.</div>
+      <div class="tech-where">Navigateur · Front-end</div>
+    </div>
+    <div class="tech-card css">
+      <div class="tech-name"><span class="tech-dot"></span>CSS3</div>
+      <div class="tech-desc">Gère l'<strong>apparence visuelle</strong> : couleurs, polices, marges, animations, mise en page responsive.</div>
+      <div class="tech-where">Navigateur · Front-end</div>
+    </div>
+    <div class="tech-card js">
+      <div class="tech-name"><span class="tech-dot"></span>JavaScript</div>
+      <div class="tech-desc">Ajoute l'<strong>interactivité</strong> : validation de formulaires, modification du DOM, réactions aux événements utilisateur.</div>
+      <div class="tech-where">Navigateur · Front-end</div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>Comment ça fonctionne ?</strong> Le navigateur envoie une requête HTTP au serveur, qui répond avec des fichiers HTML/CSS/JS. Le navigateur les interprète et affiche la page. Pour un site <strong>statique</strong>, c'est tout — le serveur envoie simplement les fichiers tels quels.
+  </div>
+
+  <!-- ══════════════════════════════════
+       QUESTION 1 : LES DONNÉES
+  ══════════════════════════════════ -->
+  <div class="question-block">
+    <div class="q-label">// Question</div>
+    <h3>Mais comment on sauvegarde les données ?</h3>
+    <p>Un formulaire d'inscription, des produits, des messages… où vont ces informations ?</p>
+  </div>
+
+  <!-- ══════════════════════════════════
+       3 — LES DONNÉES
+  ══════════════════════════════════ -->
+  <h2 class="section-title" id="donnees">
+    <span class="section-icon">③</span>Les données — Base de données &amp; SQL
+  </h2>
+
+  <div class="info-box">
+    Pour stocker des données de manière <strong>persistante</strong> (utilisateurs, produits, commandes…), on utilise une <strong>base de données</strong>. Le langage utilisé pour la manipuler s'appelle <strong>SQL</strong>.
+  </div>
+
+  <div class="tech-grid">
+    <div class="tech-card sql">
+      <div class="tech-name"><span class="tech-dot"></span>SQL — Structured Query Language</div>
+      <div class="tech-desc">Langage pour créer des <strong>tables</strong>, insérer, modifier, supprimer et interroger des données. Les commandes clés : <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>.</div>
+      <div class="tech-where">Serveur · Base de données MySQL</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Commande SQL</th><th>Rôle</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td><code>SELECT</code></td><td>Lire / récupérer des données</td><td><code>SELECT * FROM users</code></td></tr>
+        <tr><td><code>INSERT INTO</code></td><td>Ajouter un nouvel enregistrement</td><td><code>INSERT INTO users VALUES (...)</code></td></tr>
+        <tr><td><code>UPDATE</code></td><td>Modifier des données existantes</td><td><code>UPDATE users SET nom='Ali'</code></td></tr>
+        <tr><td><code>DELETE</code></td><td>Supprimer des enregistrements</td><td><code>DELETE FROM users WHERE id=1</code></td></tr>
+        <tr><td><code>CREATE TABLE</code></td><td>Créer une nouvelle table</td><td><code>CREATE TABLE users (id INT, nom VARCHAR(50))</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- XAMPP -->
+  <div class="xampp-box">
+    <div class="xampp-title">
+      XAMPP
+      <span class="x-badge">Environnement de développement local</span>
+    </div>
+    <div class="xampp-desc">
+      Pour développer en local (sur ton ordinateur), on utilise <strong>XAMPP</strong> — un package qui installe en une seule fois tout ce dont on a besoin : un serveur web, PHP et MySQL.
+    </div>
+    <div class="xampp-parts">
+      <div class="xampp-part">X <span>Cross-platform (Windows, Mac, Linux)</span></div>
+      <div class="xampp-part">A <span>Apache — le serveur web</span></div>
+      <div class="xampp-part">M <span>MySQL / MariaDB — la base de données</span></div>
+      <div class="xampp-part">P <span>PHP — langage serveur</span></div>
+      <div class="xampp-part">P <span>Perl — autre langage (optionnel)</span></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       QUESTION 2 : LIEN FRONT/BACK
+  ══════════════════════════════════ -->
+  <div class="question-block">
+    <div class="q-label">// Question</div>
+    <h3>Comment relier le front-end à la base de données ?</h3>
+    <p>HTML/CSS/JS s'exécutent dans le navigateur. MySQL s'exécute sur le serveur. Comment les faire communiquer ?</p>
+  </div>
+
+  <!-- ══════════════════════════════════
+       4 — LE BACK-END / PHP
+  ══════════════════════════════════ -->
+  <h2 class="section-title" id="backend">
+    <span class="section-icon">④</span>Le Back-end — PHP comme pont
+  </h2>
+
+  <div class="info-box">
+    C'est le rôle de <strong>PHP</strong>. PHP est un langage exécuté côté <strong>serveur</strong> (pas dans le navigateur). Il reçoit les données envoyées par le formulaire HTML, les traite, interroge la base de données MySQL, et génère dynamiquement la page HTML à renvoyer.
+  </div>
+
+  <div class="tech-grid">
+    <div class="tech-card php">
+      <div class="tech-name"><span class="tech-dot"></span>PHP — Hypertext Preprocessor</div>
+      <div class="tech-desc">
+        Reçoit les données via <code>$_POST</code> / <code>$_GET</code>. Applique la logique métier. Interroge MySQL via <strong>MySQLi</strong>. Génère le HTML dynamique retourné au navigateur.
+      </div>
+      <div class="tech-where">Serveur Apache · Back-end</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>PHP fait quoi ?</th><th>Explication</th></tr></thead>
+      <tbody>
+        <tr><td>Reçoit les données</td><td>Via <code>$_POST['nom']</code> ou <code>$_GET['id']</code> après soumission d'un formulaire HTML.</td></tr>
+        <tr><td>Traite la logique</td><td>Vérifie les données, applique les règles métier (conditions, boucles, calculs).</td></tr>
+        <tr><td>Parle à MySQL</td><td>Utilise <code>mysqli_connect()</code>, <code>mysqli_query()</code> pour lire/écrire dans la base de données.</td></tr>
+        <tr><td>Génère le HTML</td><td>Produit une page HTML complète avec les données récupérées, envoyée au navigateur.</td></tr>
+        <tr><td>Gère les sessions</td><td>Maintient l'état de connexion d'un utilisateur entre les pages via <code>$_SESSION</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══════════════════════════════════
+       5 — ARCHITECTURE COMPLÈTE
+  ══════════════════════════════════ -->
+  <h2 class="section-title" id="architecture">
+    <span class="section-icon">⑤</span>Architecture complète d'un site dynamique
+  </h2>
+
+  <div class="info-box">
+    Un site dynamique repose sur <strong>3 couches</strong> qui communiquent : le <strong>Front-end</strong> (navigateur), le <strong>Back-end</strong> (serveur PHP), et la <strong>Base de données</strong> (MySQL).
+  </div>
+
+  <div class="arch-wrap">
+    <!-- FRONT-END -->
+    <div class="layer front">
+      <div class="layer-label">Client</div>
+      <div class="layer-body">
+        <div class="layer-heading">Couche Front-end — Navigateur de l'utilisateur</div>
+        <div class="layer-tech html">
+          <div class="lt-name"><span class="lt-dot"></span>HTML5</div>
+          <div class="lt-desc">Structure et contenu : titres, paragraphes, formulaires, images.</div>
+        </div>
+        <div class="layer-tech css">
+          <div class="lt-name"><span class="lt-dot"></span>CSS3</div>
+          <div class="lt-desc">Mise en forme visuelle : couleurs, polices, layout, animations.</div>
+        </div>
+        <div class="layer-tech js">
+          <div class="lt-name"><span class="lt-dot"></span>JavaScript</div>
+          <div class="lt-desc">Interactivité : validation formulaires, manipulation DOM, événements.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="conn-wrap">
+      <div class="connector"></div>
+      <div class="conn-label">Requête HTTP (GET / POST)</div>
+      <div class="connector"></div>
+    </div>
+
+    <!-- BACK-END -->
+    <div class="layer back">
+      <div class="layer-label">Serveur</div>
+      <div class="layer-body">
+        <div class="layer-heading">Couche Back-end — Serveur Apache (via XAMPP)</div>
+        <div class="layer-tech php" style="flex:1;">
+          <div class="lt-name"><span class="lt-dot"></span>PHP</div>
+          <div class="lt-desc">Reçoit <code>$_POST</code>/<code>$_GET</code> · traite la logique · interroge MySQL via MySQLi · génère le HTML dynamique.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="conn-wrap">
+      <div class="connector"></div>
+      <div class="conn-label">Requête SQL (SELECT / INSERT / UPDATE / DELETE)</div>
+      <div class="connector"></div>
+    </div>
+
+    <!-- DATABASE -->
+    <div class="layer db">
+      <div class="layer-label">Données</div>
+      <div class="layer-body">
+        <div class="layer-heading">Couche Base de données — MySQL / MariaDB (via XAMPP)</div>
+        <div class="layer-tech sql" style="flex:1;">
+          <div class="lt-name"><span class="lt-dot"></span>SQL / MySQL</div>
+          <div class="lt-desc">Stockage dans des tables · clés primaires / étrangères · requêtes SELECT, INSERT, UPDATE, DELETE.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       6 — CYCLE D'UNE REQUÊTE
+  ══════════════════════════════════ -->
+  <h2 class="section-title" id="cycle">
+    <span class="section-icon">⑥</span>Cycle complet d'une requête web
+  </h2>
+
+  <div class="info-box">Ce qui se passe étape par étape quand un utilisateur remplit et soumet un formulaire sur un site dynamique.</div>
+
+  <div class="flow-wrap">
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-label">Page HTML</div>
+        <span class="flow-tag tag-html">HTML5</span>
+        <div class="flow-desc">L'utilisateur voit et remplit le formulaire.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-label">Style + JS</div>
+        <div style="display:flex;gap:4px;">
+          <span class="flow-tag tag-css">CSS3</span>
+          <span class="flow-tag tag-js">JS</span>
+        </div>
+        <div class="flow-desc">CSS affiche. JS valide les champs avant envoi.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-label">Envoi HTTP</div>
+        <span class="flow-tag tag-html">POST / GET</span>
+        <div class="flow-desc">Le navigateur envoie les données au serveur.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-label">PHP traite</div>
+        <span class="flow-tag tag-php">PHP</span>
+        <div class="flow-desc">PHP reçoit $_POST et traite les données.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <div class="flow-label">Requête SQL</div>
+        <span class="flow-tag tag-sql">SQL</span>
+        <div class="flow-desc">PHP envoie INSERT / SELECT à MySQL.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">6</div>
+        <div class="flow-label">Réponse HTML</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;">
+          <span class="flow-tag tag-php">PHP</span>
+          <span class="flow-tag tag-html">HTML</span>
+        </div>
+        <div class="flow-desc">PHP génère et renvoie la page HTML au navigateur.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CTA ─── -->
+  <div class="cta-wrap">
+    <p class="cta-hint">// On commence par la base — le langage de toute page web</p>
+    <a href="HTML_Rappel.html" class="btn-start">
+      Commencer avec HTML5 <i class="arrow">→</i>
+    </a>
+  </div>
+
+</div>
+
+<footer>
+  Learn STI &nbsp;·&nbsp; Introduction &nbsp;·&nbsp; Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Yousri Ben Hariz
+</footer>
+
+</body>
+</html>

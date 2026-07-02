@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>HTML5 — Tutoriel Complet</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/HTML_Rappel.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     HEADER
+═══════════════════════════════════════ -->
+<div class="header">
+  <a href="introduction.html" class="back-link">← Introduction</a>
+  <div class="header-inner">
+    <div class="badge">Bac Sciences Informatique · STI · 2024-2025</div>
+    <h1>Apprendre HTML5</h1>
+    <p>Un guide pas à pas pour comprendre et maîtriser les bases du web</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PROGRESS NAV
+═══════════════════════════════════════ -->
+<nav class="progress-nav">
+  <div class="progress-nav-inner">
+    <button class="pnav-item active" onclick="goTo(0)">
+      <span class="pnav-num">1</span>C'est quoi HTML ?
+    </button>
+    <button class="pnav-item" onclick="goTo(1)">
+      <span class="pnav-num">2</span>La structure de base
+    </button>
+    <button class="pnav-item" onclick="goTo(2)">
+      <span class="pnav-num">3</span>Les balises essentielles
+    </button>
+    <button class="pnav-item" onclick="goTo(3)">
+      <span class="pnav-num">4</span>Formulaires &amp; Liens
+    </button>
+    <button class="pnav-item" onclick="goTo(4)">
+      <span class="pnav-num">5</span>HTML + CSS + JS
+    </button>
+    <button class="pnav-item" onclick="goTo(5)">
+      <span class="pnav-num">6</span>Pratique &amp; Exercices
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     PAGE
+═══════════════════════════════════════ -->
+<div class="page">
+
+<!-- ╔═══════════════════════════════════╗
+     ║  PANEL 1 — C'EST QUOI HTML ?     ║
+     ╚═══════════════════════════════════╝ -->
+<div class="panel active" id="panel-0">
+
+  <div class="chapter-header">
+    <div class="chapter-label">Chapitre 1 · Les bases</div>
+    <h1 class="chapter-title">C'est quoi HTML ?</h1>
+    <p class="chapter-desc">Avant d'écrire la moindre ligne de code, comprenons ce qu'est vraiment HTML et pourquoi c'est le point de départ de tout site web.</p>
+  </div>
+
+  <!-- Définition -->
+  <div class="concept-box">
+    <div class="cb-label">// Définition</div>
+    <p><strong>HTML</strong> signifie <strong>HyperText Markup Language</strong>. C'est un langage de <strong>balisage</strong> — pas un langage de programmation. Son rôle est de décrire la <strong>structure et le contenu</strong> d'une page web à l'aide de balises.</p>
+  </div>
+
+  <!-- Analogie -->
+  <div class="analogy">
+    <div class="a-label">💡 Analogie</div>
+    <p>Imagine que tu construis une maison. <strong>HTML</strong> c'est le <strong>gros œuvre</strong> : les murs, les portes, les fenêtres. Il dit <em>ce qui existe</em> et <em>où ça se trouve</em>, mais pas encore à quoi ça ressemble. Ce sera le rôle du CSS plus tard.</p>
+  </div>
+
+  <!-- À quoi ça sert -->
+  <div class="sub-heading"><span class="sh-bar"></span>À quoi sert HTML ?</div>
+
+  <div class="use-grid">
+    <div class="use-item">
+      <div class="use-icon">📄</div>
+      <div><div class="use-text">Structurer le texte</div><div class="use-sub">Titres, paragraphes, listes…</div></div>
+    </div>
+    <div class="use-item">
+      <div class="use-icon">🖼️</div>
+      <div><div class="use-text">Intégrer des médias</div><div class="use-sub">Images, vidéos, audio…</div></div>
+    </div>
+    <div class="use-item">
+      <div class="use-icon">🔗</div>
+      <div><div class="use-text">Créer des liens</div><div class="use-sub">Naviguer entre les pages</div></div>
+    </div>
+    <div class="use-item">
+      <div class="use-icon">📝</div>
+      <div><div class="use-text">Créer des formulaires</div><div class="use-sub">Saisir et envoyer des données</div></div>
+    </div>
+    <div class="use-item">
+      <div class="use-icon">📐</div>
+      <div><div class="use-text">Organiser la mise en page</div><div class="use-sub">Sections, colonnes, blocs…</div></div>
+    </div>
+    <div class="use-item">
+      <div class="use-icon">♿</div>
+      <div><div class="use-text">Accessibilité</div><div class="use-sub">Structure lisible par tous</div></div>
+    </div>
+  </div>
+
+  <!-- Comment ça fonctionne -->
+  <div class="sub-heading"><span class="sh-bar"></span>Comment ça fonctionne ?</div>
+
+  <div class="info-card">
+    Un fichier HTML est un simple <strong>fichier texte</strong> avec l'extension <code>.html</code>. Le navigateur (Chrome, Firefox…) le lit et l'<strong>interprète</strong> pour afficher la page. Tu n'as pas besoin d'installer quoi que ce soit pour commencer — juste un éditeur de texte et un navigateur.
+  </div>
+
+  <!-- Les balises -->
+  <div class="sub-heading"><span class="sh-bar"></span>Le principe des balises</div>
+
+  <div class="info-card">
+    HTML fonctionne avec des <strong>balises</strong> (tags en anglais). Une balise est un mot-clé entouré de chevrons <code>&lt; &gt;</code>. La plupart des balises vont par paires : une balise <strong>ouvrante</strong> et une balise <strong>fermante</strong>.
+  </div>
+
+  <div class="skeleton-visual">
+    <div class="skel-bar">Anatomie d'une balise HTML</div>
+    <div class="skel-body">
+      <div class="skel-col">
+        <div class="skel-tag-block">
+          <span class="skel-tag">&lt;p&gt;</span><span class="skel-text">Bonjour le monde !</span><span class="skel-tag">&lt;/p&gt;</span>
+        </div>
+        <div class="skel-tag-block" style="font-size:0.72rem;color:#5a7a72;line-height:1.8">
+          ↑ <span style="color:#c84000;font-weight:700">Balise ouvrante</span> — commence l'élément<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↑ <span style="color:#1a2e28;font-weight:700">Contenu</span> — ce qui sera affiché<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↑ <span style="color:#c84000;font-weight:700">Balise fermante</span> — ferme avec <code>&lt;/</code>
+        </div>
+        <div class="skel-tag-block" style="margin-top:4px">
+          <span style="font-size:0.72rem;color:#5a7a72;">Balise avec attribut :</span><br>
+          <span class="skel-tag">&lt;img </span><span class="skel-attr">src</span>=<span class="skel-val">"photo.jpg"</span> <span class="skel-attr">alt</span>=<span class="skel-val">"Ma photo"</span><span class="skel-tag">&gt;</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;padding:0 12px;font-size:1.5rem;color:var(--border);">→</div>
+      <div class="skel-col">
+        <div class="skel-result">
+          <div class="skel-result-label">Ce que voit l'utilisateur</div>
+          <p>Bonjour le monde !</p>
+          <br>
+          <p style="font-size:0.8rem;color:#5a7a72;margin-top:8px">↑ Le navigateur lit la balise <code>&lt;p&gt;</code> et affiche le texte comme un paragraphe.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz rapide -->
+  <div class="quiz-box" id="quiz1">
+    <div class="quiz-head">
+      <div class="quiz-head-icon">❓</div>
+      <div>
+        <div class="quiz-head-title">Question rapide</div>
+        <div class="quiz-head-sub">Vérifie ta compréhension avant de continuer</div>
+      </div>
+    </div>
+    <div class="quiz-body">
+      <div class="quiz-q">Que signifie HTML ?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQuiz('quiz1', this, false)"><span class="quiz-opt-letter">A</span>High Text Making Language</button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz1', this, true)"><span class="quiz-opt-letter">B</span>HyperText Markup Language</button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz1', this, false)"><span class="quiz-opt-letter">C</span>HyperText Modern Layout</button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz1', this, false)"><span class="quiz-opt-letter">D</span>Home Tool Markup Language</button>
+      </div>
+      <div class="quiz-feedback" id="quiz1-fb"></div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <span></span>
+    <button class="btn-next" onclick="goTo(1)">La structure de base <span class="arrow">→</span></button>
+  </div>
+</div>
+
+
+<!-- ╔═══════════════════════════════════╗
+     ║  PANEL 2 — STRUCTURE DE BASE     ║
+     ╚═══════════════════════════════════╝ -->
+<div class="panel" id="panel-1">
+
+  <div class="chapter-header">
+    <div class="chapter-label">Chapitre 2 · Le squelette</div>
+    <h1 class="chapter-title">La structure de base</h1>
+    <p class="chapter-desc">Chaque page HTML doit respecter une structure précise. Voyons ce squelette obligatoire et ce que fait chaque partie.</p>
+  </div>
+
+  <div class="info-card">
+    Tout fichier HTML valide commence par la même structure. Comme un être humain a toujours un squelette, une page web a toujours ce <strong>squelette HTML</strong>.
+  </div>
+
+  <!-- Le code du squelette -->
+  <div class="sub-heading"><span class="sh-bar"></span>Le squelette complet</div>
+
+  <div class="code-block">
+    <div class="code-block-bar">
+      <div class="code-block-dots"><span></span><span></span><span></span></div>
+      <div class="code-block-filename">index.html</div>
+    </div>
+    <pre><span class="dt">&lt;!DOCTYPE html&gt;</span>
+<span class="t">&lt;html</span> <span class="a">lang</span>=<span class="v">"fr"</span><span class="t">&gt;</span>
+
+  <span class="t">&lt;head&gt;</span>
+    <span class="t">&lt;meta</span> <span class="a">charset</span>=<span class="v">"UTF-8"</span><span class="t">&gt;</span>
+    <span class="t">&lt;title&gt;</span><span class="tx">Ma première page</span><span class="t">&lt;/title&gt;</span>
+  <span class="t">&lt;/head&gt;</span>
+
+  <span class="t">&lt;body&gt;</span>
+    <span class="t">&lt;h1&gt;</span><span class="tx">Bonjour !</span><span class="t">&lt;/h1&gt;</span>
+    <span class="t">&lt;p&gt;</span><span class="tx">C'est ma première page web.</span><span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;/body&gt;</span>
+
+<span class="t">&lt;/html&gt;</span></pre>
+  </div>
+
+  <!-- Explication de chaque partie -->
+  <div class="sub-heading"><span class="sh-bar"></span>Que fait chaque ligne ?</div>
+
+  <div class="tag-grid">
+    <div class="tag-card">
+      <div class="tag-card-name"><code>&lt;!DOCTYPE html&gt;</code></div>
+      <div class="tag-card-desc">Déclare au navigateur que ce fichier est un document <strong>HTML5</strong>. C'est toujours la <strong>toute première ligne</strong> — obligatoire, mais ce n'est pas vraiment une balise HTML.</div>
+    </div>
+    <div class="tag-card">
+      <div class="tag-card-name"><code>&lt;html&gt;</code> <span class="tc-type">racine</span></div>
+      <div class="tag-card-desc">La <strong>balise racine</strong> qui contient tout le document. L'attribut <code>lang="fr"</code> indique la langue — important pour l'accessibilité.</div>
+    </div>
+    <div class="tag-card">
+      <div class="tag-card-name"><code>&lt;head&gt;</code> <span class="tc-type">invisible</span></div>
+      <div class="tag-card-desc">Contient les <strong>informations sur la page</strong> : titre, encodage, liens CSS, scripts. Son contenu n'est <strong>pas visible</strong> dans le navigateur.</div>
+      <div class="tag-card-example">&lt;meta charset="UTF-8"&gt;<br>&lt;title&gt;Mon titre&lt;/title&gt;</div>
+    </div>
+    <div class="tag-card">
+      <div class="tag-card-name"><code>&lt;meta charset&gt;</code></div>
+      <div class="tag-card-desc">Définit l'<strong>encodage des caractères</strong>. <code>UTF-8</code> permet d'afficher correctement les accents français (é, è, à, ç…). À toujours inclure.</div>
+    </div>
+    <div class="tag-card">
+      <div class="tag-card-name"><code>&lt;title&gt;</code></div>
+      <div class="tag-card-desc">Définit le <strong>titre de l'onglet</strong> du navigateur. C'est aussi ce que les moteurs de recherche affichent dans les résultats.</div>
+    </div>
+    <div class="tag-card">
+      <div class="tag-card-name"><code>&lt;body&gt;</code> <span class="tc-type">visible</span></div>
+      <div class="tag-card-desc">Contient tout le <strong>contenu visible</strong> de la page : textes, images, liens, formulaires. C'est là que tout se passe !</div>
+    </div>
+  </div>
+
+  <!-- Imbrication -->
+  <div class="sub-heading"><span class="sh-bar"></span>L'imbrication des balises</div>
+
+  <div class="analogy">
+    <div class="a-label">💡 Règle importante</div>
+    <p>Les balises HTML s'<strong>imbriquent</strong> comme des poupées russes. Une balise ouverte à l'intérieur d'une autre doit être fermée <strong>avant</strong> de fermer la balise parente. <strong>Toujours respecter l'ordre de fermeture.</strong></p>
+  </div>
+
+  <div class="skeleton-visual">
+    <div class="skel-bar">Imbrication correcte vs incorrecte</div>
+    <div class="skel-body">
+      <div class="skel-col">
+        <div style="font-family:'Fira Code',monospace;font-size:0.7rem;color:var(--green-dark);font-weight:700;margin-bottom:6px;">✅ Correct</div>
+        <div class="skel-tag-block">
+          <span class="skel-tag">&lt;p&gt;</span><br>
+          &nbsp;&nbsp;<span class="skel-tag">&lt;strong&gt;</span><span class="skel-text">Texte</span><span class="skel-tag">&lt;/strong&gt;</span><br>
+          <span class="skel-tag">&lt;/p&gt;</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;padding:0 12px;font-size:1.2rem;color:var(--border);">vs</div>
+      <div class="skel-col">
+        <div style="font-family:'Fira Code',monospace;font-size:0.7rem;color:#ff5252;font-weight:700;margin-bottom:6px;">❌ Incorrect</div>
+        <div class="skel-tag-block" style="border-color:#ffcdd2;">
+          <span class="skel-tag">&lt;p&gt;</span><br>
+          &nbsp;&nbsp;<span class="skel-tag">&lt;strong&gt;</span><span class="skel-text">Texte</span><span class="skel-tag">&lt;/p&gt;</span><br>
+          <span class="skel-tag">&lt;/strong&gt;</span> <span style="color:#ff5252;font-size:0.7rem">← Erreur !</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lab interactif -->
+  <div class="sub-heading"><span class="sh-bar"></span>Essaie par toi-même</div>
+
+  <div class="lab-wrap">
+    <div class="lab-header">
+      <div class="lab-title">🧪 Éditeur interactif — Modifie le code et clique Run</div>
+      <div class="lab-badge">Live Preview</div>
+    </div>
+    <div class="lab-body">
+      <div class="lab-editor">
+        <div class="lab-editor-label">HTML</div>
+        <textarea id="lab-skel">&lt;h1&gt;Mon titre principal&lt;/h1&gt;
+&lt;p&gt;Voici mon premier paragraphe.&lt;/p&gt;
+&lt;p&gt;Et voici un &lt;strong&gt;deuxième&lt;/strong&gt; paragraphe.&lt;/p&gt;</textarea>
+        <div class="lab-run">
+          <button class="run-btn" onclick="runLab('lab-skel','result-skel')">▶ Run</button>
+          <span class="run-hint">Modifie le code et clique Run pour voir le résultat</span>
+        </div>
+      </div>
+      <div class="lab-preview">
+        <div class="lab-preview-label">Résultat</div>
+        <div class="lab-result" id="result-skel">
+          <h1>Mon titre principal</h1>
+          <p>Voici mon premier paragraphe.</p>
+          <p>Et voici un <strong>deuxième</strong> paragraphe.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-box" id="quiz2">
+    <div class="quiz-head">
+      <div class="quiz-head-icon">❓</div>
+      <div>
+        <div class="quiz-head-title">Question rapide</div>
+        <div class="quiz-head-sub">Vérifie ta compréhension</div>
+      </div>
+    </div>
+    <div class="quiz-body">
+      <div class="quiz-q">Quelle balise contient le contenu VISIBLE de la page ?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQuiz('quiz2', this, false)"><span class="quiz-opt-letter">A</span><code>&lt;head&gt;</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz2', this, false)"><span class="quiz-opt-letter">B</span><code>&lt;html&gt;</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz2', this, true)"><span class="quiz-opt-letter">C</span><code>&lt;body&gt;</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz2', this, false)"><span class="quiz-opt-letter">D</span><code>&lt;title&gt;</code></button>
+      </div>
+      <div class="quiz-feedback" id="quiz2-fb"></div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn-prev" onclick="goTo(0)">← C'est quoi HTML ?</button>
+    <button class="btn-next" onclick="goTo(2)">Les balises essentielles <span class="arrow">→</span></button>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  PANEL 3 — BALISES ESSENTIELLES     ║
+     ╚══════════════════════════════════════╝ -->
+<div class="panel" id="panel-2">
+
+  <div class="chapter-header">
+    <div class="chapter-label">Chapitre 3 · Le contenu</div>
+    <h1 class="chapter-title">Les balises essentielles</h1>
+    <p class="chapter-desc">Maintenant que tu connais la structure, découvrons les balises les plus utilisées pour créer du contenu dans le corps de la page.</p>
+  </div>
+
+  <!-- Titres -->
+  <div class="sub-heading"><span class="sh-bar"></span>Les titres — <code>&lt;h1&gt;</code> à <code>&lt;h6&gt;</code></div>
+  <div class="info-card">
+    HTML propose <strong>6 niveaux de titres</strong>. <code>&lt;h1&gt;</code> est le plus important (une seule fois par page), <code>&lt;h6&gt;</code> est le moins important. Ils créent une hiérarchie de contenu.
+  </div>
+  <div class="code-block">
+    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">titres.html</div></div>
+    <pre><span class="t">&lt;h1&gt;</span><span class="tx">Titre principal (le plus grand)</span><span class="t">&lt;/h1&gt;</span>
+<span class="t">&lt;h2&gt;</span><span class="tx">Sous-titre</span><span class="t">&lt;/h2&gt;</span>
+<span class="t">&lt;h3&gt;</span><span class="tx">Sous-sous-titre</span><span class="t">&lt;/h3&gt;</span>
+<span class="t">&lt;h4&gt;</span><span class="tx">Niveau 4</span><span class="t">&lt;/h4&gt;</span></pre>
+  </div>
+
+  <!-- Paragraphes et texte -->
+  <div class="sub-heading"><span class="sh-bar"></span>Paragraphes et formatage du texte</div>
+  <div class="tag-grid">
+    <div class="tag-card">
+      <div class="tag-card-name"><code>&lt;p&gt;</code></div>
+      <div class="tag-card-desc">Définit un <strong>paragraphe</strong>. Le navigateur ajoute automatiquement un espace avant et après.</div>
+      <div class="tag-card-example">&lt;p&gt;Mon paragraphe.&lt;/p&gt;</div>
+    </div>
+    <div class="tag-card">
+      <div class="tag-card-name"><code>&lt;br&gt;</code> <span class="tc-type">vide</span></div>
+      <div class="tag-card-desc"><strong>Retour à la ligne</strong> sans créer un nouveau paragraphe. Balise vide — pas de balise fermante.</div>
+      <div class="tag-card-example">Ligne 1&lt;br&gt;Ligne 2</div>
+    </div>
+    <div class="tag-card">
+      <div class="tag-card-name"><code>&lt;strong&gt;</code></div>
+      <div class="tag-card-desc">Texte en <strong>gras</strong>. Indique une importance forte pour le contenu.</div>
+      <div class="tag-card-example">&lt;strong&gt;Important&lt;/strong&gt;</div>
+    </div>
+    <div class="tag-card">
+      <div class="tag-card-name"><code>&lt;em&gt;</code></div>
+      <div class="tag-card-desc">Texte en <em>italique</em>. Indique une emphase sur le mot.</div>
+      <div class="tag-card-example">&lt;em&gt;Accentué&lt;/em&gt;</div>
+    </div>
+    <div class="tag-card">
+      <div class="tag-card-name"><code>&lt;mark&gt;</code></div>
+      <div class="tag-card-desc">Texte <mark>surligné</mark> en jaune. Utile pour mettre en évidence un mot clé.</div>
+      <div class="tag-card-example">&lt;mark&gt;Mot clé&lt;/mark&gt;</div>
+    </div>
+    <div class="tag-card">
+      <div class="tag-card-name"><code>&lt;hr&gt;</code> <span class="tc-type">vide</span></div>
+      <div class="tag-card-desc">Ligne horizontale de séparation. Représente un <strong>changement thématique</strong> dans le contenu.</div>
+      <div class="tag-card-example">&lt;hr&gt;</div>
+    </div>
+  </div>
+
+  <!-- Listes -->
+  <div class="sub-heading"><span class="sh-bar"></span>Les listes</div>
+  <div class="info-card">
+    HTML propose deux types de listes : <strong>non ordonnée</strong> (à puces) avec <code>&lt;ul&gt;</code>, et <strong>ordonnée</strong> (numérotée) avec <code>&lt;ol&gt;</code>. Chaque élément est une balise <code>&lt;li&gt;</code>.
+  </div>
+  <div class="lab-wrap">
+    <div class="lab-header"><div class="lab-title">🧪 Listes — modifie et teste</div><div class="lab-badge">Live Preview</div></div>
+    <div class="lab-body">
+      <div class="lab-editor">
+        <div class="lab-editor-label">HTML</div>
+        <textarea id="lab-list">&lt;h3&gt;Technologies web :&lt;/h3&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML — structure&lt;/li&gt;
+  &lt;li&gt;CSS — style&lt;/li&gt;
+  &lt;li&gt;JavaScript — interactivité&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Étapes d'apprentissage :&lt;/h3&gt;
+&lt;ol&gt;
+  &lt;li&gt;Comprendre HTML&lt;/li&gt;
+  &lt;li&gt;Apprendre CSS&lt;/li&gt;
+  &lt;li&gt;Maîtriser JavaScript&lt;/li&gt;
+&lt;/ol&gt;</textarea>
+        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-list','result-list')">▶ Run</button><span class="run-hint">Ajoute tes propres éléments !</span></div>
+      </div>
+      <div class="lab-preview">
+        <div class="lab-preview-label">Résultat</div>
+        <div class="lab-result" id="result-list">
+          <h3>Technologies web :</h3>
+          <ul><li>HTML — structure</li><li>CSS — style</li><li>JavaScript — interactivité</li></ul>
+          <h3>Étapes d'apprentissage :</h3>
+          <ol><li>Comprendre HTML</li><li>Apprendre CSS</li><li>Maîtriser JavaScript</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Images -->
+  <div class="sub-heading"><span class="sh-bar"></span>Les images — <code>&lt;img&gt;</code></div>
+  <div class="info-card">
+    La balise <code>&lt;img&gt;</code> est une <strong>balise vide</strong> (pas de balise fermante). Elle a deux attributs indispensables : <code>src</code> (chemin de l'image) et <code>alt</code> (description alternative pour l'accessibilité).
+  </div>
+  <div class="code-block">
+    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">image.html</div></div>
+    <pre><span class="cm">&lt;!-- Image locale --&gt;</span>
+<span class="t">&lt;img</span> <span class="a">src</span>=<span class="v">"photo.jpg"</span> <span class="a">alt</span>=<span class="v">"Description de la photo"</span> <span class="a">width</span>=<span class="v">"300"</span><span class="t">&gt;</span>
+
+<span class="cm">&lt;!-- Image avec figure et légende --&gt;</span>
+<span class="t">&lt;figure&gt;</span>
+  <span class="t">&lt;img</span> <span class="a">src</span>=<span class="v">"photo.jpg"</span> <span class="a">alt</span>=<span class="v">"Mon image"</span><span class="t">&gt;</span>
+  <span class="t">&lt;figcaption&gt;</span><span class="tx">Voici la légende de l'image</span><span class="t">&lt;/figcaption&gt;</span>
+<span class="t">&lt;/figure&gt;</span></pre>
+  </div>
+
+  <!-- Tableaux -->
+  <div class="sub-heading"><span class="sh-bar"></span>Les tableaux</div>
+  <div class="info-card">
+    Un tableau HTML se construit avec plusieurs balises imbriquées. La hiérarchie est : <code>&lt;table&gt;</code> → <code>&lt;thead&gt;</code> / <code>&lt;tbody&gt;</code> → <code>&lt;tr&gt;</code> (ligne) → <code>&lt;th&gt;</code> (en-tête) / <code>&lt;td&gt;</code> (cellule).
+  </div>
+  <div class="lab-wrap">
+    <div class="lab-header"><div class="lab-title">🧪 Tableau — modifie et teste</div><div class="lab-badge">Live Preview</div></div>
+    <div class="lab-body">
+      <div class="lab-editor">
+        <div class="lab-editor-label">HTML</div>
+        <textarea id="lab-table">&lt;table border="1" cellpadding="8"&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Nom&lt;/th&gt;
+      &lt;th&gt;Matière&lt;/th&gt;
+      &lt;th&gt;Note&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Ali&lt;/td&gt;
+      &lt;td&gt;Informatique&lt;/td&gt;
+      &lt;td&gt;18/20&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Sara&lt;/td&gt;
+      &lt;td&gt;Informatique&lt;/td&gt;
+      &lt;td&gt;19/20&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</textarea>
+        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-table','result-table')">▶ Run</button><span class="run-hint">Ajoute des lignes !</span></div>
+      </div>
+      <div class="lab-preview">
+        <div class="lab-preview-label">Résultat</div>
+        <div class="lab-result" id="result-table">
+          <table border="1" cellpadding="8"><thead><tr><th>Nom</th><th>Matière</th><th>Note</th></tr></thead><tbody><tr><td>Ali</td><td>Informatique</td><td>18/20</td></tr><tr><td>Sara</td><td>Informatique</td><td>19/20</td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn-prev" onclick="goTo(1)">← La structure de base</button>
+    <button class="btn-next" onclick="goTo(3)">Formulaires &amp; Liens <span class="arrow">→</span></button>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  PANEL 4 — FORMULAIRES & LIENS      ║
+     ╚══════════════════════════════════════╝ -->
+<div class="panel" id="panel-3">
+
+  <div class="chapter-header">
+    <div class="chapter-label">Chapitre 4 · Interaction</div>
+    <h1 class="chapter-title">Formulaires &amp; Liens</h1>
+    <p class="chapter-desc">Les formulaires et les liens sont les deux piliers de l'interaction dans une page web. Ils permettent de naviguer et de collecter des données.</p>
+  </div>
+
+  <!-- Liens -->
+  <div class="sub-heading"><span class="sh-bar"></span>Les liens hypertexte — <code>&lt;a&gt;</code></div>
+  <div class="info-card">
+    La balise <code>&lt;a&gt;</code> crée un lien. L'attribut <code>href</code> contient la destination. L'attribut <code>target="_blank"</code> ouvre le lien dans un nouvel onglet.
+  </div>
+
+  <div class="tag-grid">
+    <div class="tag-card">
+      <div class="tag-card-name">Lien externe</div>
+      <div class="tag-card-desc">Vers un autre site web. Commence par <code>https://</code></div>
+      <div class="tag-card-example">&lt;a href="https://google.com"&gt;Google&lt;/a&gt;</div>
+    </div>
+    <div class="tag-card">
+      <div class="tag-card-name">Lien interne</div>
+      <div class="tag-card-desc">Vers une autre page du même site.</div>
+      <div class="tag-card-example">&lt;a href="contact.html"&gt;Contact&lt;/a&gt;</div>
+    </div>
+    <div class="tag-card">
+      <div class="tag-card-name">Lien ancre</div>
+      <div class="tag-card-desc">Vers une section dans la même page, via un <code>id</code>.</div>
+      <div class="tag-card-example">&lt;a href="#section1"&gt;Aller à...&lt;/a&gt;</div>
+    </div>
+    <div class="tag-card">
+      <div class="tag-card-name">Nouvel onglet</div>
+      <div class="tag-card-desc">Ouvre le lien dans un <strong>nouvel onglet</strong>.</div>
+      <div class="tag-card-example">&lt;a href="..." target="_blank"&gt;Ouvrir&lt;/a&gt;</div>
+    </div>
+  </div>
+
+  <!-- Formulaires -->
+  <div class="sub-heading"><span class="sh-bar"></span>Les formulaires — <code>&lt;form&gt;</code></div>
+  <div class="info-card">
+    Un formulaire collecte des données et les envoie au serveur. Les attributs <code>action</code> (où envoyer) et <code>method</code> (<code>get</code> ou <code>post</code>) sont essentiels.
+  </div>
+
+  <div class="code-block">
+    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">formulaire.html</div></div>
+    <pre><span class="t">&lt;form</span> <span class="a">action</span>=<span class="v">"traitement.php"</span> <span class="a">method</span>=<span class="v">"post"</span><span class="t">&gt;</span>
+
+  <span class="cm">&lt;!-- Champ texte --&gt;</span>
+  <span class="t">&lt;label</span> <span class="a">for</span>=<span class="v">"nom"</span><span class="t">&gt;</span><span class="tx">Nom :</span><span class="t">&lt;/label&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"text"</span> <span class="a">id</span>=<span class="v">"nom"</span> <span class="a">name</span>=<span class="v">"nom"</span> <span class="a">placeholder</span>=<span class="v">"Votre nom"</span> <span class="a">required</span><span class="t">&gt;</span>
+
+  <span class="cm">&lt;!-- Email --&gt;</span>
+  <span class="t">&lt;label</span> <span class="a">for</span>=<span class="v">"email"</span><span class="t">&gt;</span><span class="tx">Email :</span><span class="t">&lt;/label&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"email"</span> <span class="a">id</span>=<span class="v">"email"</span> <span class="a">name</span>=<span class="v">"email"</span> <span class="a">required</span><span class="t">&gt;</span>
+
+  <span class="cm">&lt;!-- Liste déroulante --&gt;</span>
+  <span class="t">&lt;select</span> <span class="a">name</span>=<span class="v">"classe"</span><span class="t">&gt;</span>
+    <span class="t">&lt;option</span> <span class="a">value</span>=<span class="v">"4sti"</span><span class="t">&gt;</span><span class="tx">4ème STI</span><span class="t">&lt;/option&gt;</span>
+    <span class="t">&lt;option</span> <span class="a">value</span>=<span class="v">"bac"</span><span class="t">&gt;</span><span class="tx">Bac STI</span><span class="t">&lt;/option&gt;</span>
+  <span class="t">&lt;/select&gt;</span>
+
+  <span class="cm">&lt;!-- Bouton d'envoi --&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"submit"</span> <span class="a">value</span>=<span class="v">"Envoyer"</span><span class="t">&gt;</span>
+
+<span class="t">&lt;/form&gt;</span></pre>
+  </div>
+
+  <!-- Types d'input -->
+  <div class="sub-heading"><span class="sh-bar"></span>Les types de champs <code>&lt;input&gt;</code></div>
+  <div class="info-card">
+    La balise <code>&lt;input&gt;</code> change de comportement selon la valeur de l'attribut <code>type</code>. C'est la balise la plus polyvalente des formulaires.
+  </div>
+  <div class="tag-grid">
+    <div class="tag-card"><div class="tag-card-name"><code>type="text"</code></div><div class="tag-card-desc">Champ de saisie de texte libre.</div><div class="tag-card-example">&lt;input type="text" placeholder="Nom"&gt;</div></div>
+    <div class="tag-card"><div class="tag-card-name"><code>type="email"</code></div><div class="tag-card-desc">Champ email — valide le format automatiquement.</div><div class="tag-card-example">&lt;input type="email"&gt;</div></div>
+    <div class="tag-card"><div class="tag-card-name"><code>type="password"</code></div><div class="tag-card-desc">Masque les caractères saisis.</div><div class="tag-card-example">&lt;input type="password"&gt;</div></div>
+    <div class="tag-card"><div class="tag-card-name"><code>type="number"</code></div><div class="tag-card-desc">Champ numérique avec <code>min</code> et <code>max</code>.</div><div class="tag-card-example">&lt;input type="number" min="0" max="20"&gt;</div></div>
+    <div class="tag-card"><div class="tag-card-name"><code>type="checkbox"</code></div><div class="tag-card-desc">Case à cocher — plusieurs choix possibles.</div><div class="tag-card-example">&lt;input type="checkbox" checked&gt;</div></div>
+    <div class="tag-card"><div class="tag-card-name"><code>type="radio"</code></div><div class="tag-card-desc">Bouton radio — un seul choix parmi plusieurs.</div><div class="tag-card-example">&lt;input type="radio" name="choix"&gt;</div></div>
+    <div class="tag-card"><div class="tag-card-name"><code>type="date"</code></div><div class="tag-card-desc">Sélecteur de date avec calendrier intégré.</div><div class="tag-card-example">&lt;input type="date"&gt;</div></div>
+    <div class="tag-card"><div class="tag-card-name"><code>type="submit"</code></div><div class="tag-card-desc">Bouton d'envoi du formulaire.</div><div class="tag-card-example">&lt;input type="submit" value="Envoyer"&gt;</div></div>
+  </div>
+
+  <!-- Lab -->
+  <div class="lab-wrap">
+    <div class="lab-header"><div class="lab-title">🧪 Formulaire interactif — modifie et teste</div><div class="lab-badge">Live Preview</div></div>
+    <div class="lab-body">
+      <div class="lab-editor">
+        <div class="lab-editor-label">HTML</div>
+        <textarea id="lab-form">&lt;form&gt;
+  &lt;label&gt;Nom :&lt;/label&gt;&lt;br&gt;
+  &lt;input type="text" placeholder="Votre nom" required&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label&gt;Email :&lt;/label&gt;&lt;br&gt;
+  &lt;input type="email" placeholder="email@ex.com"&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label&gt;Niveau :&lt;/label&gt;
+  &lt;select&gt;
+    &lt;option&gt;4ème STI&lt;/option&gt;
+    &lt;option&gt;Bac STI&lt;/option&gt;
+  &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;input type="submit" value="Envoyer"&gt;
+&lt;/form&gt;</textarea>
+        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-form','result-form')">▶ Run</button><span class="run-hint">Ajoute de nouveaux champs !</span></div>
+      </div>
+      <div class="lab-preview">
+        <div class="lab-preview-label">Résultat</div>
+        <div class="lab-result" id="result-form">
+          <form onsubmit="return false"><label>Nom :</label><br><input type="text" placeholder="Votre nom"><br><br><label>Email :</label><br><input type="email" placeholder="email@ex.com"><br><br><label>Niveau :</label><select><option>4ème STI</option><option>Bac STI</option></select><br><br><input type="submit" value="Envoyer"></form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn-prev" onclick="goTo(2)">← Les balises essentielles</button>
+    <button class="btn-next" onclick="goTo(4)">HTML + CSS + JS <span class="arrow">→</span></button>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  PANEL 5 — HTML + CSS + JS          ║
+     ╚══════════════════════════════════════╝ -->
+<div class="panel" id="panel-4">
+
+  <div class="chapter-header">
+    <div class="chapter-label">Chapitre 5 · L'écosystème web</div>
+    <h1 class="chapter-title">HTML + CSS + JavaScript</h1>
+    <p class="chapter-desc">HTML ne travaille jamais seul. Découvre comment les trois technologies du front-end collaborent pour créer une page web complète.</p>
+  </div>
+
+  <div class="concept-box">
+    <div class="cb-label">// Le trio du front-end</div>
+    <p>Chaque technologie a un rôle précis et <strong>complémentaire</strong>. Elles s'appliquent dans le navigateur, dans cet ordre : HTML en premier, CSS ensuite, JavaScript par-dessus.</p>
+  </div>
+
+  <div class="trio">
+    <div class="trio-card html">
+      <div class="trio-top">
+        <div class="trio-icon">&lt;/&gt;</div>
+        <div>
+          <div class="trio-name">HTML5</div>
+          <div class="trio-role">La structure</div>
+        </div>
+      </div>
+      <div class="trio-desc">Définit <strong>ce qui existe</strong> sur la page — les éléments et leur contenu. C'est le squelette.</div>
+      <div class="trio-example">&lt;button id="btn"&gt;Cliquer&lt;/button&gt;</div>
+    </div>
+    <div class="trio-card css">
+      <div class="trio-top">
+        <div class="trio-icon">CSS</div>
+        <div>
+          <div class="trio-name">CSS3</div>
+          <div class="trio-role">L'apparence</div>
+        </div>
+      </div>
+      <div class="trio-desc">Définit <strong>comment ça ressemble</strong> — couleurs, polices, tailles, animations.</div>
+      <div class="trio-example">#btn { background: green;<br>&nbsp;&nbsp;color: white; }</div>
+    </div>
+    <div class="trio-card js">
+      <div class="trio-top">
+        <div class="trio-icon">JS</div>
+        <div>
+          <div class="trio-name">JavaScript</div>
+          <div class="trio-role">Le comportement</div>
+        </div>
+      </div>
+      <div class="trio-desc">Définit <strong>ce qui se passe</strong> — réactions aux clics, animations, validation.</div>
+      <div class="trio-example">btn.onclick = function() {<br>&nbsp;&nbsp;alert("Cliqué !");<br>}</div>
+    </div>
+  </div>
+
+  <!-- Analogie maison -->
+  <div class="analogy">
+    <div class="a-label">💡 Analogie — la maison</div>
+    <p>
+      <strong>HTML</strong> = les murs, les portes, les fenêtres (la structure).<br>
+      <strong>CSS</strong> = la peinture, les meubles, la décoration (l'apparence).<br>
+      <strong>JavaScript</strong> = l'électricité, la domotique — tout ce qui bouge et réagit (le comportement).
+    </p>
+  </div>
+
+  <!-- Exemple complet -->
+  <div class="sub-heading"><span class="sh-bar"></span>Voir les trois ensemble</div>
+  <div class="info-card">
+    Voici comment HTML, CSS et JS se combinent dans un seul fichier. En pratique, CSS et JS sont souvent dans des fichiers séparés (<code>style.css</code> et <code>script.js</code>).
+  </div>
+
+  <div class="code-block">
+    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">exemple-complet.html</div></div>
+    <pre><span class="dt">&lt;!DOCTYPE html&gt;</span>
+<span class="t">&lt;html</span> <span class="a">lang</span>=<span class="v">"fr"</span><span class="t">&gt;</span>
+<span class="t">&lt;head&gt;</span>
+  <span class="cm">&lt;!-- CSS dans le &lt;head&gt; --&gt;</span>
+  <span class="t">&lt;style&gt;</span>
+    <span class="tx">h1 { color: #00a87e; }
+    button { background: #00c896; color: white;
+             padding: 10px 20px; border: none; cursor: pointer; }</span>
+  <span class="t">&lt;/style&gt;</span>
+<span class="t">&lt;/head&gt;</span>
+<span class="t">&lt;body&gt;</span>
+
+  <span class="cm">&lt;!-- HTML — la structure --&gt;</span>
+  <span class="t">&lt;h1&gt;</span><span class="tx">Compteur</span><span class="t">&lt;/h1&gt;</span>
+  <span class="t">&lt;p</span> <span class="a">id</span>=<span class="v">"compte"</span><span class="t">&gt;</span><span class="tx">0</span><span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;button</span> <span class="a">onclick</span>=<span class="v">"incrementer()"</span><span class="t">&gt;</span><span class="tx">+ 1</span><span class="t">&lt;/button&gt;</span>
+
+  <span class="cm">&lt;!-- JavaScript en bas du &lt;body&gt; --&gt;</span>
+  <span class="t">&lt;script&gt;</span>
+    <span class="tx">let n = 0;
+    function incrementer() {
+      n++;
+      document.getElementById('compte').innerHTML = n;
+    }</span>
+  <span class="t">&lt;/script&gt;</span>
+
+<span class="t">&lt;/body&gt;</span>
+<span class="t">&lt;/html&gt;</span></pre>
+  </div>
+
+  <!-- Lab -->
+  <div class="lab-wrap">
+    <div class="lab-header"><div class="lab-title">🧪 Compteur interactif — modifie et teste</div><div class="lab-badge">Live Preview</div></div>
+    <div class="lab-body">
+      <div class="lab-editor">
+        <div class="lab-editor-label">HTML + CSS + JS</div>
+        <textarea id="lab-full">&lt;style&gt;
+  h2 { color: #00a87e; }
+  #score { font-size: 2rem; font-weight: bold; color: #1a2e28; }
+  button { background: #00c896; color: white;
+    padding: 8px 18px; border: none; border-radius: 8px;
+    cursor: pointer; font-size: 1rem; margin: 4px; }
+  button:hover { background: #00a87e; }
+&lt;/style&gt;
+
+&lt;h2&gt;Mon compteur&lt;/h2&gt;
+&lt;p id="score"&gt;0&lt;/p&gt;
+&lt;button onclick="changer(1)"&gt;+ 1&lt;/button&gt;
+&lt;button onclick="changer(-1)"&gt;- 1&lt;/button&gt;
+&lt;button onclick="reset()"&gt;Reset&lt;/button&gt;
+
+&lt;script&gt;
+  let n = 0;
+  function changer(v) {
+    n += v;
+    document.getElementById('score').innerText = n;
+  }
+  function reset() { n = 0; changer(0); }
+&lt;/script&gt;</textarea>
+        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-full','result-full')">▶ Run</button><span class="run-hint">Lance le code pour voir le compteur fonctionner !</span></div>
+      </div>
+      <div class="lab-preview">
+        <div class="lab-preview-label">Résultat</div>
+        <div class="lab-result" id="result-full"><em style="color:#aaa;font-size:0.85rem">Clique ▶ Run pour démarrer</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Structuration sémantique -->
+  <div class="sub-heading"><span class="sh-bar"></span>Structurer sa page avec les balises sémantiques</div>
+  <div class="info-card">
+    HTML5 a introduit des balises <strong>sémantiques</strong> pour mieux organiser la page. Elles donnent du sens à la structure, améliorent le référencement et l'accessibilité.
+  </div>
+  <div class="tag-grid">
+    <div class="tag-card"><div class="tag-card-name"><code>&lt;header&gt;</code></div><div class="tag-card-desc">En-tête de la page ou d'une section. Contient souvent le logo et la navigation.</div></div>
+    <div class="tag-card"><div class="tag-card-name"><code>&lt;nav&gt;</code></div><div class="tag-card-desc">Zone de navigation — menus, liens internes.</div></div>
+    <div class="tag-card"><div class="tag-card-name"><code>&lt;main&gt;</code></div><div class="tag-card-desc">Contenu principal — un seul par page.</div></div>
+    <div class="tag-card"><div class="tag-card-name"><code>&lt;section&gt;</code></div><div class="tag-card-desc">Section thématique avec un titre.</div></div>
+    <div class="tag-card"><div class="tag-card-name"><code>&lt;article&gt;</code></div><div class="tag-card-desc">Contenu autonome et indépendant.</div></div>
+    <div class="tag-card"><div class="tag-card-name"><code>&lt;footer&gt;</code></div><div class="tag-card-desc">Pied de page — copyright, liens légaux.</div></div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn-prev" onclick="goTo(3)">← Formulaires &amp; Liens</button>
+    <button class="btn-next" onclick="goTo(5)">Pratique &amp; Exercices <span class="arrow">→</span></button>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  PANEL 6 — PRATIQUE & EXERCICES     ║
+     ╚══════════════════════════════════════╝ -->
+<div class="panel" id="panel-5">
+
+  <div class="chapter-header">
+    <div class="chapter-label">Chapitre 6 · Mise en pratique</div>
+    <h1 class="chapter-title">Pratique &amp; Exercices</h1>
+    <p class="chapter-desc">Tu as vu toute la théorie. Maintenant on consolide ! Complète les exercices suivants pour vérifier que tu as bien compris.</p>
+  </div>
+
+  <!-- Exercice 1 — fill in -->
+  <div class="sub-heading"><span class="sh-bar"></span>Exercice 1 — Complète le squelette</div>
+  <div class="fill-ex" id="ex1">
+    <div class="fill-ex-title">Remplis les balises manquantes <span class="fe-badge">Exercice</span></div>
+    <div style="font-family:'Fira Code',monospace;font-size:0.82rem;line-height:2.2;background:var(--code-bg);padding:16px;border-radius:10px;border:1px solid var(--border);">
+      &lt;!DOCTYPE html&gt;<br>
+      &lt;<input class="fill-blank" id="ex1-1" style="width:60px" placeholder="???">&gt;<br>
+      &nbsp;&nbsp;&lt;<input class="fill-blank" id="ex1-2" style="width:60px" placeholder="???">&gt;<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&lt;meta charset="UTF-8"&gt;<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;Ma page&lt;/title&gt;<br>
+      &nbsp;&nbsp;&lt;/<input class="fill-blank" id="ex1-3" style="width:60px" placeholder="???">&gt;<br>
+      &nbsp;&nbsp;&lt;<input class="fill-blank" id="ex1-4" style="width:60px" placeholder="???">&gt;<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;Bonjour&lt;/h1&gt;<br>
+      &nbsp;&nbsp;&lt;/body&gt;<br>
+      &lt;/html&gt;
+    </div>
+    <button class="fill-check" onclick="checkEx1()">Vérifier</button>
+    <div class="fill-result" id="ex1-result"></div>
+  </div>
+
+  <!-- Exercice 2 — quiz -->
+  <div class="sub-heading"><span class="sh-bar"></span>Exercice 2 — Questions de compréhension</div>
+
+  <div class="quiz-box" id="quiz3">
+    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quelle balise crée un lien hypertexte ?</div></div></div>
+    <div class="quiz-body">
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQuiz('quiz3', this, false)"><span class="quiz-opt-letter">A</span><code>&lt;link&gt;</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz3', this, true)"><span class="quiz-opt-letter">B</span><code>&lt;a href="..."&gt;</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz3', this, false)"><span class="quiz-opt-letter">C</span><code>&lt;url&gt;</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz3', this, false)"><span class="quiz-opt-letter">D</span><code>&lt;href&gt;</code></button>
+      </div>
+      <div class="quiz-feedback" id="quiz3-fb"></div>
+    </div>
+  </div>
+
+  <div class="quiz-box" id="quiz4">
+    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quelle est la différence entre &lt;ul&gt; et &lt;ol&gt; ?</div></div></div>
+    <div class="quiz-body">
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQuiz('quiz4', this, false)"><span class="quiz-opt-letter">A</span><code>&lt;ul&gt;</code> est ordonnée, <code>&lt;ol&gt;</code> est non ordonnée.</button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz4', this, true)"><span class="quiz-opt-letter">B</span><code>&lt;ul&gt;</code> est non ordonnée (puces), <code>&lt;ol&gt;</code> est ordonnée (numéros).</button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz4', this, false)"><span class="quiz-opt-letter">C</span>Elles sont identiques — il n'y a pas de différence.</button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz4', this, false)"><span class="quiz-opt-letter">D</span><code>&lt;ul&gt;</code> est pour les images, <code>&lt;ol&gt;</code> pour le texte.</button>
+      </div>
+      <div class="quiz-feedback" id="quiz4-fb"></div>
+    </div>
+  </div>
+
+  <div class="quiz-box" id="quiz5">
+    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quel attribut est obligatoire pour la balise &lt;img&gt; ?</div></div></div>
+    <div class="quiz-body">
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQuiz('quiz5', this, false)"><span class="quiz-opt-letter">A</span><code>width</code> et <code>height</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz5', this, false)"><span class="quiz-opt-letter">B</span><code>id</code> et <code>class</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz5', this, true)"><span class="quiz-opt-letter">C</span><code>src</code> et <code>alt</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz5', this, false)"><span class="quiz-opt-letter">D</span><code>href</code> et <code>title</code></button>
+      </div>
+      <div class="quiz-feedback" id="quiz5-fb"></div>
+    </div>
+  </div>
+
+  <!-- Exercice final libre -->
+  <div class="sub-heading"><span class="sh-bar"></span>Exercice final — Crée ta propre page</div>
+  <div class="info-card">
+    C'est l'exercice final ! Construis une mini page de présentation personnelle en utilisant ce que tu as appris : un titre, un paragraphe, une liste, et au moins un lien.
+  </div>
+
+  <div class="lab-wrap">
+    <div class="lab-header"><div class="lab-title">🏆 Exercice final — Ma page de présentation</div><div class="lab-badge">Libre</div></div>
+    <div class="lab-body">
+      <div class="lab-editor">
+        <div class="lab-editor-label">Écris ton HTML ici</div>
+        <textarea id="lab-final" style="min-height:220px">&lt;h1&gt;Bonjour, je m'appelle [Ton Prénom]&lt;/h1&gt;
+
+&lt;p&gt;Je suis étudiant en Bac Sciences de l'informatique.&lt;/p&gt;
+
+&lt;h2&gt;Ce que j'ai appris en HTML :&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;La structure de base d'une page&lt;/li&gt;
+  &lt;li&gt;Les balises de texte&lt;/li&gt;
+  &lt;li&gt;Les liens et les images&lt;/li&gt;
+  &lt;li&gt;Les formulaires&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;
+  Visiter : &lt;a href="https://takiacademy.com" target="_blank"&gt;TakiAcademy&lt;/a&gt;
+&lt;/p&gt;</textarea>
+        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-final','result-final')">▶ Run</button><span class="run-hint">Personnalise ta page et clique Run !</span></div>
+      </div>
+      <div class="lab-preview">
+        <div class="lab-preview-label">Ta page</div>
+        <div class="lab-result" id="result-final"><em style="color:#aaa;font-size:0.85rem">Clique ▶ Run pour voir ta page</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Récapitulatif -->
+  <div class="sub-heading"><span class="sh-bar"></span>Récapitulatif — Ce que tu as appris</div>
+  <div class="concept-box">
+    <div class="cb-label">✅ Bilan du chapitre HTML5</div>
+    <p>
+      Tu sais maintenant ce qu'est HTML, comment fonctionne son squelette, et comment utiliser les balises essentielles :
+      <strong>titres, paragraphes, listes, images, liens, tableaux et formulaires</strong>.
+      Tu comprends aussi comment HTML collabore avec <strong>CSS</strong> (pour le style) et <strong>JavaScript</strong> (pour l'interactivité).
+      Tu es prêt pour passer à l'étape suivante : <strong>CSS3</strong>.
+    </p>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn-prev" onclick="goTo(4)">← HTML + CSS + JS</button>
+    <a href="CSS_Rapel.html" class="btn-next" style="opacity:0.5;">Next - CSS3 <span class="arrow">→</span></a>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<footer>
+  HTML5 — Apprendre · Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Yousri Ben Hariz
+</footer>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════ -->
+  <script src="js/HTML_Rappel.js"></script>
+</body>
+</html>

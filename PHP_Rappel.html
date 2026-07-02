@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>PHP — Tutoriel Complet</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/PHP_Rappel.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <a href="SQL_Rappel.html" class="back-link">← SQL</a>
+  <div class="header-inner">
+    <div class="badge">Bac Sciences Informatique · STI · 2024-2025</div>
+    <h1>Apprendre PHP</h1>
+    <p>Un guide pas à pas pour créer des pages web dynamiques côté serveur</p>
+  </div>
+</div>
+
+<!-- PROGRESS NAV -->
+<nav class="progress-nav">
+  <div class="progress-nav-inner">
+    <button class="pnav-item active" onclick="goTo(0)"><span class="pnav-num">1</span>C'est quoi PHP ?</button>
+    <button class="pnav-item" onclick="goTo(1)"><span class="pnav-num">2</span>Variables &amp; Types</button>
+    <button class="pnav-item" onclick="goTo(2)"><span class="pnav-num">3</span>Opérateurs</button>
+    <button class="pnav-item" onclick="goTo(3)"><span class="pnav-num">4</span>Fonctions &amp; Chaînes</button>
+    <button class="pnav-item" onclick="goTo(4)"><span class="pnav-num">5</span>Tableaux &amp; Dates</button>
+    <button class="pnav-item" onclick="goTo(5)"><span class="pnav-num">6</span>Formulaires &amp; Superglobales</button>
+    <button class="pnav-item" onclick="goTo(6)"><span class="pnav-num">7</span>PHP &amp; MySQL</button>
+    <button class="pnav-item" onclick="goTo(7)"><span class="pnav-num">8</span>Pratique &amp; Exercices</button>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- ╔══════════════════════════════════════╗
+     ║  PANEL 1 — C'EST QUOI PHP ?          ║
+     ╚══════════════════════════════════════╝ -->
+<div class="panel active" id="panel-0">
+
+  <div class="chapter-header">
+    <div class="chapter-label">Chapitre 1 · Introduction</div>
+    <h1 class="chapter-title">C'est quoi PHP ?</h1>
+    <p class="chapter-desc">HTML, CSS et JavaScript s'exécutent dans le navigateur. PHP, lui, s'exécute sur le <strong>serveur</strong> — avant que la page soit envoyée au visiteur.</p>
+  </div>
+
+  <div class="concept-box">
+    <div class="cb-label">// Définition</div>
+    <p><strong>PHP</strong> signifie <strong>Hypertext Preprocessor</strong>. C'est un langage de programmation <strong>côté serveur</strong> qui génère du HTML dynamique. Il peut recevoir des données d'un formulaire, communiquer avec une base de données MySQL, et renvoyer une page HTML personnalisée au navigateur.</p>
+  </div>
+
+  <div class="analogy">
+    <div class="a-label">💡 Le pont entre front-end et base de données</div>
+    <p>
+      <strong>HTML/CSS/JS</strong> → s'exécutent dans le navigateur (côté client).<br>
+      <strong>PHP</strong> → s'exécute sur le serveur Apache (via XAMPP).<br>
+      <strong>MySQL</strong> → stocke les données sur le serveur.<br><br>
+      PHP est le <strong>pont</strong> : il reçoit les données du formulaire HTML, interroge MySQL, et génère la page HTML de réponse.
+    </p>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Comment fonctionne PHP ?</div>
+
+  <div class="prop-grid">
+    <div class="prop-card">
+      <div class="prop-card-name">Fichier <code>.php</code></div>
+      <div class="prop-card-desc">Un fichier PHP contient du code PHP <strong>mélangé avec du HTML</strong>. Il a l'extension <code>.php</code> et doit être placé dans le dossier <code>htdocs</code> de XAMPP.</div>
+      <div class="prop-card-example">monsite/index.php</div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-card-name">Balises PHP</div>
+      <div class="prop-card-desc">Le code PHP doit être encadré par des balises d'ouverture et fermeture. Tout ce qui est en dehors est du HTML normal.</div>
+      <div class="prop-card-example">&lt;?php<br>&nbsp;&nbsp;// code PHP ici<br>?&gt;</div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-card-name"><code>echo</code></div>
+      <div class="prop-card-desc">La commande principale pour <strong>afficher</strong> du contenu (texte ou HTML) dans la page générée.</div>
+      <div class="prop-card-example">&lt;?php echo "Bonjour !"; ?&gt;<br>&lt;?php echo "&lt;b&gt;Texte gras&lt;/b&gt;"; ?&gt;</div>
+    </div>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>PHP mélangé avec HTML</div>
+
+  <div class="code-block">
+    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">index.php</div></div>
+    <pre><span class="tg">&lt;!DOCTYPE html&gt;</span>
+<span class="tg">&lt;html lang="fr"&gt;</span>
+<span class="tg">&lt;body&gt;</span>
+
+<span class="tg">&lt;h1&gt;</span><span class="tg">&lt;?php</span> <span class="kw">echo</span> <span class="str">"Bienvenue sur ma page !"</span>; <span class="tg">?&gt;&lt;/h1&gt;</span>
+
+<span class="tg">&lt;?php</span>
+  <span class="cm">// Variables PHP</span>
+  <span class="va">$prenom</span> <span class="op">=</span> <span class="str">"Ali"</span>;
+  <span class="va">$age</span>    <span class="op">=</span> <span class="num">17</span>;
+
+  <span class="cm">// Affichage mélangé HTML + PHP</span>
+  <span class="kw">echo</span> <span class="str">"&lt;p&gt;Bonjour "</span> <span class="op">.</span> <span class="va">$prenom</span> <span class="op">.</span> <span class="str">", tu as "</span> <span class="op">.</span> <span class="va">$age</span> <span class="op">.</span> <span class="str">" ans.&lt;/p&gt;"</span>;
+<span class="tg">?&gt;</span>
+
+<span class="tg">&lt;/body&gt;&lt;/html&gt;</span></pre>
+  </div>
+
+  <div class="lab-wrap">
+    <div class="lab-header"><div class="lab-title">🧪 PHP simulé — vois le résultat généré</div><div class="lab-badge">Live Preview</div></div>
+    <div class="lab-body">
+      <div class="lab-editor">
+        <div class="lab-editor-label">PHP simulé (echo → HTML)</div>
+        <textarea id="lab-intro">&lt;h2 style="color:#7e22ce"&gt;Page générée par PHP&lt;/h2&gt;
+&lt;p&gt;Voici ce que PHP enverrait au navigateur :&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Prénom :&lt;/strong&gt; Ali&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Âge :&lt;/strong&gt; 17 ans&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Classe :&lt;/strong&gt; Bac STI&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p style="color:#7e22ce;font-weight:bold"&gt;
+  Ce HTML a été généré dynamiquement par PHP côté serveur !
+&lt;/p&gt;</textarea>
+        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-intro','result-intro')">▶ Run</button><span class="run-hint">Modifie le HTML de sortie</span></div>
+      </div>
+      <div class="lab-preview">
+        <div class="lab-preview-label">Page reçue par le navigateur</div>
+        <div class="lab-result" id="result-intro"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz-box" id="quiz1">
+    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Question rapide</div><div class="quiz-head-sub">Vérifie ta compréhension</div></div></div>
+    <div class="quiz-body">
+      <div class="quiz-q">Où s'exécute PHP ?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,false)"><span class="quiz-opt-letter">A</span>Dans le navigateur du visiteur (côté client)</button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,true)"><span class="quiz-opt-letter">B</span>Sur le serveur web (côté serveur)</button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,false)"><span class="quiz-opt-letter">C</span>Dans la base de données MySQL</button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,false)"><span class="quiz-opt-letter">D</span>Dans un fichier CSS</button>
+      </div>
+      <div class="quiz-feedback" id="quiz1-fb"></div>
+    </div>
+  </div>
+
+  <div class="nav-buttons"><span></span><button class="btn-next" onclick="goTo(1)">Variables &amp; Types <span class="arrow">→</span></button></div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  PANEL 2 — VARIABLES & TYPES         ║
+     ╚══════════════════════════════════════╝ -->
+<div class="panel" id="panel-1">
+
+  <div class="chapter-header">
+    <div class="chapter-label">Chapitre 2 · Les données</div>
+    <h1 class="chapter-title">Variables &amp; Types de données</h1>
+    <p class="chapter-desc">En PHP, toutes les variables commencent par le symbole <code>$</code>. PHP est typé dynamiquement — le type est déterminé automatiquement selon la valeur.</p>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Déclarer et utiliser une variable</div>
+  <div class="code-block">
+    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">variables.php</div></div>
+    <pre><span class="tg">&lt;?php</span>
+<span class="cm">// Déclaration — toutes les variables commencent par $</span>
+<span class="va">$prenom</span> <span class="op">=</span> <span class="str">"Ali"</span>;        <span class="cm">// string</span>
+<span class="va">$age</span>    <span class="op">=</span> <span class="num">17</span>;          <span class="cm">// int</span>
+<span class="va">$note</span>   <span class="op">=</span> <span class="num">18.5</span>;        <span class="cm">// float</span>
+<span class="va">$reussi</span> <span class="op">=</span> <span class="kw">true</span>;        <span class="cm">// bool</span>
+<span class="va">$vide</span>   <span class="op">=</span> <span class="kw">null</span>;        <span class="cm">// null</span>
+<span class="va">$notes</span>  <span class="op">=</span> [<span class="num">14</span>, <span class="num">18</span>, <span class="num">11</span>]; <span class="cm">// array</span>
+
+<span class="cm">// Affichage avec echo</span>
+<span class="kw">echo</span> <span class="str">"Bonjour "</span> <span class="op">.</span> <span class="va">$prenom</span> <span class="op">.</span> <span class="str">", tu as "</span> <span class="op">.</span> <span class="va">$age</span> <span class="op">.</span> <span class="str">" ans."</span>;
+
+<span class="cm">// Le . est l'opérateur de concaténation en PHP</span>
+<span class="tg">?&gt;</span></pre>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Les types de données PHP</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Nom</th><th>Description</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td>int</td><td>Entier</td><td>Nombre entier positif ou négatif</td><td><code>$age = 17;</code></td></tr>
+        <tr><td>float</td><td>Réel</td><td>Nombre décimal</td><td><code>$note = 18.5;</code></td></tr>
+        <tr><td>string</td><td>Chaîne</td><td>Texte entre guillemets simples ou doubles</td><td><code>$nom = "Ali";</code></td></tr>
+        <tr><td>bool</td><td>Booléen</td><td>Vrai ou faux</td><td><code>$ok = true;</code></td></tr>
+        <tr><td>array</td><td>Tableau</td><td>Liste de valeurs indexées ou associatives</td><td><code>$t = [1, 2, 3];</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Opérateurs de transtypage</div>
+  <div class="info-card">
+    Le <strong>transtypage</strong> (cast) force la conversion d'une variable d'un type à un autre.
+  </div>
+  <div class="prop-grid">
+    <div class="prop-card">
+      <div class="prop-card-name"><code>(int)</code></div>
+      <div class="prop-card-desc">Convertit en entier.</div>
+      <div class="prop-card-example">(int)"42.9" → 42</div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-card-name"><code>(float)</code></div>
+      <div class="prop-card-desc">Convertit en nombre réel.</div>
+      <div class="prop-card-example">(float)"3.14" → 3.14</div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-card-name"><code>(string)</code></div>
+      <div class="prop-card-desc">Convertit en chaîne de caractères.</div>
+      <div class="prop-card-example">(string)42 → "42"</div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-card-name"><code>(bool)</code></div>
+      <div class="prop-card-desc">Convertit en booléen (0, "", null → false, le reste → true).</div>
+      <div class="prop-card-example">(bool)1 → true</div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-card-name"><code>(array)</code></div>
+      <div class="prop-card-desc">Convertit en tableau.</div>
+      <div class="prop-card-example">(array)"Ali" → ["Ali"]</div>
+    </div>
+  </div>
+
+  <div class="quiz-box" id="quiz2">
+    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Question rapide</div></div></div>
+    <div class="quiz-body">
+      <div class="quiz-q">Quel symbole précède obligatoirement le nom de toute variable PHP ?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,false)"><span class="quiz-opt-letter">A</span>&amp; (esperluette)</button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,false)"><span class="quiz-opt-letter">B</span>@ (arobase)</button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,true)"><span class="quiz-opt-letter">C</span>$ (dollar)</button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,false)"><span class="quiz-opt-letter">D</span># (dièse)</button>
+      </div>
+      <div class="quiz-feedback" id="quiz2-fb"></div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn-prev" onclick="goTo(0)">← C'est quoi PHP ?</button>
+    <button class="btn-next" onclick="goTo(2)">Opérateurs <span class="arrow">→</span></button>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  PANEL 3 — OPÉRATEURS               ║
+     ╚══════════════════════════════════════╝ -->
+<div class="panel" id="panel-2">
+
+  <div class="chapter-header">
+    <div class="chapter-label">Chapitre 3 · Calculs &amp; Comparaisons</div>
+    <h1 class="chapter-title">Les opérateurs PHP</h1>
+    <p class="chapter-desc">PHP dispose des mêmes catégories d'opérateurs que JavaScript, avec quelques particularités importantes.</p>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-heading"><span class="sh-bar"></span>Arithmétiques</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Op.</th><th>Rôle</th><th>Exemple</th></tr></thead>
+          <tbody>
+            <tr><td>+</td><td>Addition</td><td><code>5 + 3 = 8</code></td></tr>
+            <tr><td>-</td><td>Soustraction</td><td><code>10 - 4 = 6</code></td></tr>
+            <tr><td>*</td><td>Multiplication</td><td><code>3 * 4 = 12</code></td></tr>
+            <tr><td>/</td><td>Division</td><td><code>10 / 2 = 5</code></td></tr>
+            <tr><td>%</td><td>Modulo</td><td><code>10 % 3 = 1</code></td></tr>
+            <tr><td>.</td><td>Concaténation</td><td><code>"Ali"."!" → "Ali!"</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="sub-heading"><span class="sh-bar"></span>Comparaison</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Op.</th><th>Signification</th></tr></thead>
+          <tbody>
+            <tr><td>==</td><td>Égal à (valeur)</td></tr>
+            <tr><td>&lt;&gt;</td><td>Différent de</td></tr>
+            <tr><td>&gt;</td><td>Supérieur à</td></tr>
+            <tr><td>&gt;=</td><td>Supérieur ou égal à</td></tr>
+            <tr><td>&lt;</td><td>Inférieur à</td></tr>
+            <tr><td>&lt;=</td><td>Inférieur ou égal à</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Logiques &amp; Autres</div>
+  <div class="two-col">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Op.</th><th>Rôle</th></tr></thead>
+        <tbody>
+          <tr><td>&amp;&amp;</td><td>ET logique</td></tr>
+          <tr><td>||</td><td>OU logique</td></tr>
+          <tr><td>!</td><td>NON logique</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Op.</th><th>Rôle</th></tr></thead>
+        <tbody>
+          <tr><td>=</td><td>Affectation</td></tr>
+          <tr><td>.</td><td>Concaténation (unique PHP)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Structures de contrôle</div>
+  <div class="code-block">
+    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">controle.php</div></div>
+    <pre><span class="tg">&lt;?php</span>
+<span class="va">$note</span> <span class="op">=</span> <span class="num">15</span>;
+
+<span class="cm">// ─── if / elseif / else ───</span>
+<span class="kw">if</span> (<span class="va">$note</span> <span class="op">&gt;=</span> <span class="num">16</span>) {
+    <span class="kw">echo</span> <span class="str">"Très bien"</span>;
+} <span class="kw">elseif</span> (<span class="va">$note</span> <span class="op">&gt;=</span> <span class="num">14</span>) {
+    <span class="kw">echo</span> <span class="str">"Bien"</span>;
+} <span class="kw">elseif</span> (<span class="va">$note</span> <span class="op">&gt;=</span> <span class="num">12</span>) {
+    <span class="kw">echo</span> <span class="str">"Assez bien"</span>;
+} <span class="kw">else</span> {
+    <span class="kw">echo</span> <span class="str">"Passable"</span>;
+}
+
+<span class="cm">// ─── Boucle for ───</span>
+<span class="kw">for</span> (<span class="va">$i</span> <span class="op">=</span> <span class="num">1</span>; <span class="va">$i</span> <span class="op">&lt;=</span> <span class="num">5</span>; <span class="va">$i</span><span class="op">++</span>) {
+    <span class="kw">echo</span> <span class="str">"Ligne "</span> <span class="op">.</span> <span class="va">$i</span> <span class="op">.</span> <span class="str">"&lt;br&gt;"</span>;
+}
+
+<span class="cm">// ─── Boucle while ───</span>
+<span class="va">$n</span> <span class="op">=</span> <span class="num">0</span>;
+<span class="kw">while</span> (<span class="va">$n</span> <span class="op">&lt;</span> <span class="num">3</span>) {
+    <span class="kw">echo</span> <span class="str">"n = "</span> <span class="op">.</span> <span class="va">$n</span> <span class="op">.</span> <span class="str">"&lt;br&gt;"</span>;
+    <span class="va">$n</span><span class="op">++</span>;
+}
+
+<span class="cm">// ─── Boucle foreach (sur tableau) ───</span>
+<span class="va">$langages</span> <span class="op">=</span> [<span class="str">"HTML"</span>, <span class="str">"CSS"</span>, <span class="str">"PHP"</span>];
+<span class="kw">foreach</span> (<span class="va">$langages</span> <span class="kw">as</span> <span class="va">$lang</span>) {
+    <span class="kw">echo</span> <span class="str">"&lt;li&gt;"</span> <span class="op">.</span> <span class="va">$lang</span> <span class="op">.</span> <span class="str">"&lt;/li&gt;"</span>;
+}
+<span class="tg">?&gt;</span></pre>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn-prev" onclick="goTo(1)">← Variables &amp; Types</button>
+    <button class="btn-next" onclick="goTo(3)">Fonctions &amp; Chaînes <span class="arrow">→</span></button>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  PANEL 4 — FONCTIONS & CHAÎNES      ║
+     ╚══════════════════════════════════════╝ -->
+<div class="panel" id="panel-3">
+
+  <div class="chapter-header">
+    <div class="chapter-label">Chapitre 4 · Fonctions</div>
+    <h1 class="chapter-title">Fonctions &amp; Chaînes de caractères</h1>
+    <p class="chapter-desc">PHP dispose de centaines de fonctions intégrées. Voici les plus utiles pour les chaînes de caractères et les maths.</p>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Déclarer et appeler une fonction</div>
+  <div class="code-block">
+    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">fonctions.php</div></div>
+    <pre><span class="tg">&lt;?php</span>
+<span class="cm">// Déclaration d'une fonction</span>
+<span class="kw">function</span> <span class="fn">calculerMoyenne</span>(<span class="va">$notes</span>) {
+    <span class="va">$somme</span> <span class="op">=</span> <span class="num">0</span>;
+    <span class="kw">foreach</span> (<span class="va">$notes</span> <span class="kw">as</span> <span class="va">$n</span>) {
+        <span class="va">$somme</span> <span class="op">+=</span> <span class="va">$n</span>;
+    }
+    <span class="kw">return</span> <span class="va">$somme</span> <span class="op">/</span> <span class="fn">count</span>(<span class="va">$notes</span>);
+}
+
+<span class="cm">// Appel de la fonction</span>
+<span class="va">$notes</span> <span class="op">=</span> [<span class="num">14</span>, <span class="num">18</span>, <span class="num">11</span>, <span class="num">16</span>];
+<span class="va">$moy</span>   <span class="op">=</span> <span class="fn">calculerMoyenne</span>(<span class="va">$notes</span>);
+<span class="kw">echo</span> <span class="str">"Moyenne : "</span> <span class="op">.</span> <span class="va">$moy</span>;   <span class="cm">// → 14.75</span>
+<span class="tg">?&gt;</span></pre>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Fonctions sur les chaînes de caractères</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fonction</th><th>Description</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td>strlen($ch)</td><td>Retourne la longueur de la chaîne</td><td><code>strlen("Bonjour") → 7</code></td></tr>
+        <tr><td>substr($ch, d, f)</td><td>Retourne une sous-chaîne à partir de la position d</td><td><code>substr("Bonjour", 0, 3) → "Bon"</code></td></tr>
+        <tr><td>strpos($ch, $ch1)</td><td>Position de la 1ère occurrence de $ch1 dans $ch</td><td><code>strpos("Bonjour", "o") → 1</code></td></tr>
+        <tr><td>strcmp($ch1, $ch2)</td><td>Compare deux chaînes (&lt;0, 0, &gt;0)</td><td><code>strcmp("A","B") → -1</code></td></tr>
+        <tr><td>str_replace($ch1, $ch2, $ch)</td><td>Remplace toutes les occurrences de $ch1 par $ch2</td><td><code>str_replace("jour","soir","Bonjour") → "Bonsoir"</code></td></tr>
+        <tr><td>strtolower($ch)</td><td>Convertit en minuscules</td><td><code>strtolower("BONJOUR") → "bonjour"</code></td></tr>
+        <tr><td>strtoupper($ch)</td><td>Convertit en majuscules</td><td><code>strtoupper("bonjour") → "BONJOUR"</code></td></tr>
+        <tr><td>trim($ch)</td><td>Supprime les espaces en début et fin de chaîne</td><td><code>trim("  Ali  ") → "Ali"</code></td></tr>
+        <tr><td>chr($n)</td><td>Retourne le caractère dont le code ASCII est n</td><td><code>chr(65) → "A"</code></td></tr>
+        <tr><td>ord($ch)</td><td>Retourne le code ASCII du 1er caractère de $ch</td><td><code>ord("A") → 65</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Fonctions mathématiques</div>
+  <div class="prop-grid">
+    <div class="prop-card">
+      <div class="prop-card-name"><code>abs($n)</code></div>
+      <div class="prop-card-desc">Retourne la valeur absolue de $n.</div>
+      <div class="prop-card-example">abs(-5) → 5</div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-card-name"><code>sqrt($n)</code></div>
+      <div class="prop-card-desc">Retourne la racine carrée de $n.</div>
+      <div class="prop-card-example">sqrt(16) → 4</div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-card-name"><code>round($n)</code></div>
+      <div class="prop-card-desc">Arrondit $n à l'entier le plus proche.</div>
+      <div class="prop-card-example">round(4.6) → 5</div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-card-name"><code>rand($min, $max)</code></div>
+      <div class="prop-card-desc">Retourne un nombre entier aléatoire entre $min et $max.</div>
+      <div class="prop-card-example">rand(1, 6) → dé aléatoire</div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn-prev" onclick="goTo(2)">← Opérateurs</button>
+    <button class="btn-next" onclick="goTo(4)">Tableaux &amp; Dates <span class="arrow">→</span></button>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  PANEL 5 — TABLEAUX & DATES         ║
+     ╚══════════════════════════════════════╝ -->
+<div class="panel" id="panel-4">
+
+  <div class="chapter-header">
+    <div class="chapter-label">Chapitre 5 · Collections &amp; Temps</div>
+    <h1 class="chapter-title">Tableaux &amp; Fonctions de date</h1>
+    <p class="chapter-desc">Les tableaux PHP peuvent être indexés numériquement ou associatifs. Les fonctions de date permettent de manipuler les dates et heures.</p>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Les tableaux PHP</div>
+  <div class="code-block">
+    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">tableaux.php</div></div>
+    <pre><span class="tg">&lt;?php</span>
+<span class="cm">// Tableau indexé (numérique)</span>
+<span class="va">$notes</span> <span class="op">=</span> [<span class="num">14</span>, <span class="num">18</span>, <span class="num">11</span>, <span class="num">16</span>];
+<span class="kw">echo</span> <span class="va">$notes</span>[<span class="num">0</span>];       <span class="cm">// → 14 (indice commence à 0)</span>
+<span class="kw">echo</span> <span class="fn">count</span>(<span class="va">$notes</span>);   <span class="cm">// → 4 (nombre d'éléments)</span>
+
+<span class="cm">// Parcourir avec foreach</span>
+<span class="kw">foreach</span> (<span class="va">$notes</span> <span class="kw">as</span> <span class="va">$n</span>) {
+    <span class="kw">echo</span> <span class="va">$n</span> <span class="op">.</span> <span class="str">" "</span>;
+}
+
+<span class="cm">// Tableau associatif (clé => valeur)</span>
+<span class="va">$eleve</span> <span class="op">=</span> [
+    <span class="str">"nom"</span>    <span class="op">=&gt;</span> <span class="str">"Ali"</span>,
+    <span class="str">"age"</span>    <span class="op">=&gt;</span> <span class="num">17</span>,
+    <span class="str">"classe"</span> <span class="op">=&gt;</span> <span class="str">"Bac STI"</span>
+];
+<span class="kw">echo</span> <span class="va">$eleve</span>[<span class="str">"nom"</span>];    <span class="cm">// → Ali</span>
+<span class="kw">echo</span> <span class="va">$eleve</span>[<span class="str">"classe"</span>]; <span class="cm">// → Bac STI</span>
+
+<span class="cm">// Créer un tableau avec array()</span>
+<span class="va">$couleurs</span> <span class="op">=</span> <span class="fn">array</span>(<span class="str">"rouge"</span>, <span class="str">"vert"</span>, <span class="str">"bleu"</span>);
+<span class="tg">?&gt;</span></pre>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Fonctions sur les tableaux</div>
+  <div class="prop-grid">
+    <div class="prop-card">
+      <div class="prop-card-name"><code>count($t)</code></div>
+      <div class="prop-card-desc">Retourne le nombre d'éléments dans le tableau.</div>
+      <div class="prop-card-example">count([1,2,3]) → 3</div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-card-name"><code>array($v1, $v2…)</code></div>
+      <div class="prop-card-desc">Crée un tableau à partir d'une liste de valeurs.</div>
+      <div class="prop-card-example">array("a","b","c")</div>
+    </div>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Fonctions de Date et Heure</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fonction</th><th>Description</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td>date($format)</td><td>Retourne la date actuelle formatée selon $format</td><td><code>date("d/m/Y") → "15/06/2025"</code></td></tr>
+        <tr><td>time()</td><td>Retourne l'heure actuelle en <strong>timestamp</strong> (secondes depuis 01/01/1970)</td><td><code>time() → 1750000000</code></td></tr>
+        <tr><td>checkdate($m, $d, $y)</td><td>Vérifie si une date est valide. Retourne <code>true</code> ou <code>false</code>.</td><td><code>checkdate(2, 30, 2025) → false</code></td></tr>
+        <tr><td>strtotime($ch)</td><td>Transforme une chaîne représentant une date en timestamp</td><td><code>strtotime("2025-06-15")</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-card">
+    <strong>Formats de date courants :</strong> <code>d</code> = jour, <code>m</code> = mois, <code>Y</code> = année 4 chiffres, <code>H</code> = heure, <code>i</code> = minutes, <code>s</code> = secondes.<br>
+    Exemple : <code>date("d/m/Y H:i:s")</code> → <code>"15/06/2025 14:30:00"</code>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn-prev" onclick="goTo(3)">← Fonctions &amp; Chaînes</button>
+    <button class="btn-next" onclick="goTo(5)">Formulaires &amp; Superglobales <span class="arrow">→</span></button>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  PANEL 6 — FORMULAIRES & $_POST/$_GET║
+     ╚══════════════════════════════════════╝ -->
+<div class="panel" id="panel-5">
+
+  <div class="chapter-header">
+    <div class="chapter-label">Chapitre 6 · Interaction avec l'utilisateur</div>
+    <h1 class="chapter-title">Formulaires &amp; Variables superglobales</h1>
+    <p class="chapter-desc">PHP reçoit les données envoyées par les formulaires HTML via les superglobales <code>$_POST</code> et <code>$_GET</code>.</p>
+  </div>
+
+  <div class="concept-box">
+    <div class="cb-label">// Le cycle formulaire → PHP</div>
+    <p>
+      1. L'utilisateur remplit un formulaire HTML et clique <strong>Envoyer</strong>.<br>
+      2. Le navigateur envoie les données au serveur via <strong>HTTP POST ou GET</strong>.<br>
+      3. PHP reçoit ces données dans <strong>$_POST['nom_champ']</strong> ou <strong>$_GET['nom_champ']</strong>.<br>
+      4. PHP les traite et génère la réponse HTML.
+    </p>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>$_POST et $_GET</div>
+  <div class="two-col">
+    <div class="prop-card">
+      <div class="prop-card-name"><code>$_POST</code></div>
+      <div class="prop-card-desc">Reçoit les données envoyées via <strong>method="post"</strong>. Les données ne sont pas visibles dans l'URL. Utilisé pour les données sensibles (mots de passe, formulaires).</div>
+      <div class="prop-card-example">$nom = $_POST['nom'];<br>$email = $_POST['email'];</div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-card-name"><code>$_GET</code></div>
+      <div class="prop-card-desc">Reçoit les données envoyées via <strong>method="get"</strong> ou passées dans l'URL. Les données sont visibles dans l'URL. Utilisé pour les recherches, filtres.</div>
+      <div class="prop-card-example">// URL: page.php?id=5<br>$id = $_GET['id']; // → 5</div>
+    </div>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Exemple complet : formulaire → traitement PHP</div>
+  <div class="code-block">
+    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">formulaire.php</div></div>
+    <pre><span class="cm">&lt;!-- ── formulaire.html ── --&gt;</span>
+<span class="tg">&lt;form</span> action=<span class="str">"traitement.php"</span> method=<span class="str">"post"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;label&gt;</span>Nom : <span class="tg">&lt;input</span> type=<span class="str">"text"</span> name=<span class="str">"nom"</span> required<span class="tg">&gt;&lt;/label&gt;</span>
+  <span class="tg">&lt;label&gt;</span>Note : <span class="tg">&lt;input</span> type=<span class="str">"number"</span> name=<span class="str">"note"</span> min=<span class="str">"0"</span> max=<span class="str">"20"</span><span class="tg">&gt;&lt;/label&gt;</span>
+  <span class="tg">&lt;input</span> type=<span class="str">"submit"</span> value=<span class="str">"Envoyer"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;/form&gt;</span>
+
+<span class="cm">&lt;!-- ── traitement.php ── --&gt;</span>
+<span class="tg">&lt;?php</span>
+<span class="cm">// 1. Récupérer les données du formulaire</span>
+<span class="va">$nom</span>  <span class="op">=</span> <span class="va">$_POST</span>[<span class="str">'nom'</span>];
+<span class="va">$note</span> <span class="op">=</span> (<span class="kw">float</span>) <span class="va">$_POST</span>[<span class="str">'note'</span>];
+
+<span class="cm">// 2. Traiter et afficher</span>
+<span class="kw">if</span> (<span class="va">$note</span> <span class="op">&gt;=</span> <span class="num">10</span>) {
+    <span class="kw">echo</span> <span class="str">"&lt;p&gt;Félicitations "</span> <span class="op">.</span> <span class="va">$nom</span> <span class="op">.</span> <span class="str">" ! Note : "</span> <span class="op">.</span> <span class="va">$note</span> <span class="op">.</span> <span class="str">"/20&lt;/p&gt;"</span>;
+} <span class="kw">else</span> {
+    <span class="kw">echo</span> <span class="str">"&lt;p&gt;"</span> <span class="op">.</span> <span class="va">$nom</span> <span class="op">.</span> <span class="str">", note insuffisante : "</span> <span class="op">.</span> <span class="va">$note</span> <span class="op">.</span> <span class="str">"/20&lt;/p&gt;"</span>;
+}
+<span class="tg">?&gt;</span></pre>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Fonctions diverses utiles</div>
+  <div class="prop-grid">
+    <div class="prop-card">
+      <div class="prop-card-name"><code>isset($var)</code></div>
+      <div class="prop-card-desc">Vérifie si une variable est définie et non nulle. Indispensable avant d'utiliser <code>$_POST</code>.</div>
+      <div class="prop-card-example">if (isset($_POST['nom'])) { ... }</div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-card-name"><code>die($msg)</code></div>
+      <div class="prop-card-desc">Affiche $msg et <strong>arrête immédiatement</strong> l'exécution du script. Utilisé pour les erreurs critiques.</div>
+      <div class="prop-card-example">die("Connexion impossible !");</div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-card-name"><code>require($fichier)</code></div>
+      <div class="prop-card-desc">Inclut et exécute le fichier spécifié. Si le fichier n'existe pas, génère une erreur fatale.</div>
+      <div class="prop-card-example">require("connexion.php");</div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-card-name"><code>echo</code></div>
+      <div class="prop-card-desc">Affiche une ou plusieurs expressions. C'est la commande principale pour générer du HTML.</div>
+      <div class="prop-card-example">echo "Bonjour " . $nom;</div>
+    </div>
+  </div>
+
+  <div class="quiz-box" id="quiz3">
+    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Question rapide</div></div></div>
+    <div class="quiz-body">
+      <div class="quiz-q">Comment PHP récupère-t-il la valeur d'un champ nommé <code>email</code> envoyé via <code>method="post"</code> ?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,false)"><span class="quiz-opt-letter">A</span><code>$GET['email']</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,false)"><span class="quiz-opt-letter">B</span><code>$email</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,true)"><span class="quiz-opt-letter">C</span><code>$_POST['email']</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,false)"><span class="quiz-opt-letter">D</span><code>$_FORM['email']</code></button>
+      </div>
+      <div class="quiz-feedback" id="quiz3-fb"></div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn-prev" onclick="goTo(4)">← Tableaux &amp; Dates</button>
+    <button class="btn-next" onclick="goTo(6)">PHP &amp; MySQL <span class="arrow">→</span></button>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  PANEL 7 — PHP & MYSQL              ║
+     ╚══════════════════════════════════════╝ -->
+<div class="panel" id="panel-6">
+
+  <div class="chapter-header">
+    <div class="chapter-label">Chapitre 7 · Connexion à la base de données</div>
+    <h1 class="chapter-title">PHP &amp; MySQL (MySQLi)</h1>
+    <p class="chapter-desc">PHP communique avec MySQL via l'extension <strong>MySQLi</strong>. C'est la brique centrale d'un site dynamique : lire, insérer, modifier des données.</p>
+  </div>
+
+  <div class="concept-box">
+    <div class="cb-label">// Le cycle PHP ↔ MySQL</div>
+    <p>
+      1. PHP <strong>ouvre une connexion</strong> à MySQL avec <code>mysqli_connect()</code>.<br>
+      2. PHP <strong>envoie une requête SQL</strong> avec <code>mysqli_query()</code>.<br>
+      3. PHP <strong>récupère les résultats</strong> ligne par ligne avec <code>mysqli_fetch_array()</code>.<br>
+      4. PHP <strong>ferme la connexion</strong> avec <code>mysqli_close()</code>.
+    </p>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Fonctions MySQLi</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fonction</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>mysqli_connect($h,$u,$p,$db)</td><td>Établit une connexion à la base de données MySQL. Retourne un objet connexion ou <code>false</code>.</td></tr>
+        <tr><td>mysqli_query($conn, $sql)</td><td>Envoie une requête SQL à la base. Retourne un résultat ou <code>false</code>.</td></tr>
+        <tr><td>mysqli_fetch_array($res)</td><td>Retourne une ligne du résultat sous forme de tableau <strong>associatif et numérique</strong>.</td></tr>
+        <tr><td>mysqli_fetch_row($res)</td><td>Retourne une ligne du résultat sous forme de tableau <strong>numérique uniquement</strong>.</td></tr>
+        <tr><td>mysqli_num_rows($res)</td><td>Retourne le <strong>nombre de lignes</strong> retournées par un SELECT.</td></tr>
+        <tr><td>mysqli_affected_rows($conn)</td><td>Retourne le nombre de lignes affectées par INSERT, UPDATE ou DELETE.</td></tr>
+        <tr><td>mysqli_error($conn)</td><td>Retourne le message d'erreur de la dernière requête SQL exécutée.</td></tr>
+        <tr><td>mysqli_close($conn)</td><td>Ferme la connexion à la base de données.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Exemple complet : SELECT avec PHP</div>
+  <div class="code-block">
+    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">liste_eleves.php</div></div>
+    <pre><span class="tg">&lt;?php</span>
+<span class="cm">// 1. Connexion à MySQL</span>
+<span class="va">$conn</span> <span class="op">=</span> <span class="db">mysqli_connect</span>(<span class="str">"localhost"</span>, <span class="str">"root"</span>, <span class="str">""</span>, <span class="str">"ecole"</span>);
+
+<span class="kw">if</span> (<span class="op">!</span><span class="va">$conn</span>) {
+    <span class="fn">die</span>(<span class="str">"Connexion échouée : "</span> <span class="op">.</span> <span class="db">mysqli_connect_error</span>());
+}
+
+<span class="cm">// 2. Envoyer la requête SQL</span>
+<span class="va">$sql</span> <span class="op">=</span> <span class="str">"SELECT nom, prenom, note FROM eleve ORDER BY note DESC"</span>;
+<span class="va">$res</span> <span class="op">=</span> <span class="db">mysqli_query</span>(<span class="va">$conn</span>, <span class="va">$sql</span>);
+
+<span class="cm">// 3. Lire et afficher les résultats</span>
+<span class="kw">echo</span> <span class="str">"&lt;table border='1'&gt;&lt;tr&gt;&lt;th&gt;Nom&lt;/th&gt;&lt;th&gt;Prénom&lt;/th&gt;&lt;th&gt;Note&lt;/th&gt;&lt;/tr&gt;"</span>;
+
+<span class="kw">while</span> (<span class="va">$ligne</span> <span class="op">=</span> <span class="db">mysqli_fetch_array</span>(<span class="va">$res</span>)) {
+    <span class="kw">echo</span> <span class="str">"&lt;tr&gt;"</span>;
+    <span class="kw">echo</span> <span class="str">"&lt;td&gt;"</span> <span class="op">.</span> <span class="va">$ligne</span>[<span class="str">'nom'</span>]    <span class="op">.</span> <span class="str">"&lt;/td&gt;"</span>;
+    <span class="kw">echo</span> <span class="str">"&lt;td&gt;"</span> <span class="op">.</span> <span class="va">$ligne</span>[<span class="str">'prenom'</span>] <span class="op">.</span> <span class="str">"&lt;/td&gt;"</span>;
+    <span class="kw">echo</span> <span class="str">"&lt;td&gt;"</span> <span class="op">.</span> <span class="va">$ligne</span>[<span class="str">'note'</span>]   <span class="op">.</span> <span class="str">"&lt;/td&gt;"</span>;
+    <span class="kw">echo</span> <span class="str">"&lt;/tr&gt;"</span>;
+}
+<span class="kw">echo</span> <span class="str">"&lt;/table&gt;"</span>;
+
+<span class="cm">// 4. Fermer la connexion</span>
+<span class="db">mysqli_close</span>(<span class="va">$conn</span>);
+<span class="tg">?&gt;</span></pre>
+  </div>
+
+  <div class="sub-heading"><span class="sh-bar"></span>Exemple : INSERT depuis un formulaire</div>
+  <div class="code-block">
+    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">ajouter_eleve.php</div></div>
+    <pre><span class="tg">&lt;?php</span>
+<span class="kw">if</span> (<span class="fn">isset</span>(<span class="va">$_POST</span>[<span class="str">'nom'</span>])) {
+
+  <span class="cm">// Récupérer les données du formulaire</span>
+  <span class="va">$nom</span>       <span class="op">=</span> <span class="va">$_POST</span>[<span class="str">'nom'</span>];
+  <span class="va">$prenom</span>    <span class="op">=</span> <span class="va">$_POST</span>[<span class="str">'prenom'</span>];
+  <span class="va">$note</span>      <span class="op">=</span> (<span class="kw">float</span>) <span class="va">$_POST</span>[<span class="str">'note'</span>];
+  <span class="va">$id_classe</span> <span class="op">=</span> (<span class="kw">int</span>)   <span class="va">$_POST</span>[<span class="str">'id_classe'</span>];
+
+  <span class="cm">// Connexion</span>
+  <span class="va">$conn</span> <span class="op">=</span> <span class="db">mysqli_connect</span>(<span class="str">"localhost"</span>, <span class="str">"root"</span>, <span class="str">""</span>, <span class="str">"ecole"</span>);
+
+  <span class="cm">// Construire et exécuter l'INSERT</span>
+  <span class="va">$sql</span> <span class="op">=</span> <span class="str">"INSERT INTO eleve (nom, prenom, note, id_classe)
+          VALUES ('"</span> <span class="op">.</span><span class="va">$nom</span><span class="op">.</span><span class="str">"','"</span><span class="op">.</span><span class="va">$prenom</span><span class="op">.</span><span class="str">"',"</span><span class="op">.</span><span class="va">$note</span><span class="op">.</span><span class="str">","</span><span class="op">.</span><span class="va">$id_classe</span><span class="op">.</span><span class="str">")"</span>;
+  <span class="va">$res</span> <span class="op">=</span> <span class="db">mysqli_query</span>(<span class="va">$conn</span>, <span class="va">$sql</span>);
+
+  <span class="kw">if</span> (<span class="va">$res</span>) {
+      <span class="kw">echo</span> <span class="str">"Élève ajouté avec succès !"</span>;
+  } <span class="kw">else</span> {
+      <span class="kw">echo</span> <span class="str">"Erreur : "</span> <span class="op">.</span> <span class="db">mysqli_error</span>(<span class="va">$conn</span>);
+  }
+  <span class="db">mysqli_close</span>(<span class="va">$conn</span>);
+}
+<span class="tg">?&gt;</span></pre>
+  </div>
+
+  <div class="lab-wrap">
+    <div class="lab-header"><div class="lab-title">🧪 Simulateur PHP + MySQL — vois la page générée</div><div class="lab-badge">Live Preview</div></div>
+    <div class="lab-body">
+      <div class="lab-editor">
+        <div class="lab-editor-label">HTML généré par PHP (simulation)</div>
+        <textarea id="lab-mysql">&lt;style&gt;
+  table { border-collapse: collapse; width: 100%; font-family: Arial; }
+  th { background: #7e22ce; color: white; padding: 9px 14px; }
+  td { padding: 8px 14px; border-bottom: 1px solid #e2cdf7; }
+  tr:hover td { background: #f3e8ff; }
+  .badge { padding: 3px 10px; border-radius: 99px; font-size: 0.8rem; }
+  .ok { background: #e8f5e9; color: #1b6120; }
+  .ko { background: #ffebee; color: #b71c1c; }
+&lt;/style&gt;
+
+&lt;h3 style="color:#5b1080"&gt;📋 Liste des élèves — généré par PHP&lt;/h3&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Nom&lt;/th&gt;&lt;th&gt;Prénom&lt;/th&gt;&lt;th&gt;Note&lt;/th&gt;&lt;th&gt;Résultat&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Amri&lt;/td&gt;&lt;td&gt;Sara&lt;/td&gt;&lt;td&gt;18.00&lt;/td&gt;&lt;td&gt;&lt;span class="badge ok"&gt;Reçu&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Ben Ali&lt;/td&gt;&lt;td&gt;Youssef&lt;/td&gt;&lt;td&gt;15.50&lt;/td&gt;&lt;td&gt;&lt;span class="badge ok"&gt;Reçu&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Dali&lt;/td&gt;&lt;td&gt;Amina&lt;/td&gt;&lt;td&gt;12.50&lt;/td&gt;&lt;td&gt;&lt;span class="badge ok"&gt;Reçu&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Cherif&lt;/td&gt;&lt;td&gt;Mohamed&lt;/td&gt;&lt;td&gt;10.00&lt;/td&gt;&lt;td&gt;&lt;span class="badge ok"&gt;Reçu&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Amari&lt;/td&gt;&lt;td&gt;Khaled&lt;/td&gt;&lt;td&gt;9.00&lt;/td&gt;&lt;td&gt;&lt;span class="badge ko"&gt;Échoué&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</textarea>
+        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-mysql','result-mysql')">▶ Run</button><span class="run-hint">C'est ce que PHP génèrerait depuis MySQL !</span></div>
+      </div>
+      <div class="lab-preview">
+        <div class="lab-preview-label">Page reçue par le navigateur</div>
+        <div class="lab-result" id="result-mysql"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn-prev" onclick="goTo(5)">← Formulaires &amp; Superglobales</button>
+    <button class="btn-next" onclick="goTo(7)">Pratique &amp; Exercices <span class="arrow">→</span></button>
+  </div>
+</div>
+
+
+<!-- ╔════════════════════════════════════════╗
+     ║  PANEL 8 — PRATIQUE & EXERCICES       ║
+     ╚════════════════════════════════════════╝ -->
+<div class="panel" id="panel-7">
+
+  <div class="chapter-header">
+    <div class="chapter-label">Chapitre 8 · Mise en pratique</div>
+    <h1 class="chapter-title">Pratique &amp; Exercices</h1>
+    <p class="chapter-desc">Consolide tout ce que tu as appris avec ces exercices interactifs.</p>
+  </div>
+
+  <!-- Fill ex 1 -->
+  <div class="sub-heading"><span class="sh-bar"></span>Exercice 1 — Complète le code PHP</div>
+  <div class="fill-ex" id="ex1">
+    <div class="fill-ex-title">Complète les éléments manquants <span class="fe-badge">Exercice</span></div>
+    <div style="font-family:'Fira Code',monospace;font-size:0.82rem;line-height:2.4;background:var(--code-bg);padding:18px;border-radius:10px;border:1px solid var(--border);">
+      <span style="color:#a8ff78">&lt;?php</span><br>
+      <span style="color:#ffa657;font-style:italic;color:#4a2a6a">// Connexion à MySQL</span><br>
+      <span style="color:#ffa657">$conn</span> = <input class="fill-blank" id="ex1-1" style="width:140px" placeholder="???">(<span style="color:#a8ff78">"localhost"</span>, <span style="color:#a8ff78">"root"</span>, <span style="color:#a8ff78">""</span>, <span style="color:#a8ff78">"ecole"</span>);<br><br>
+      <span style="color:#4a2a6a;font-style:italic">// Requête SELECT</span><br>
+      <span style="color:#ffa657">$sql</span> = <span style="color:#a8ff78">"SELECT * FROM eleve"</span>;<br>
+      <span style="color:#ffa657">$res</span> = <input class="fill-blank" id="ex1-2" style="width:120px" placeholder="???">(<span style="color:#ffa657">$conn</span>, <span style="color:#ffa657">$sql</span>);<br><br>
+      <span style="color:#4a2a6a;font-style:italic">// Lire les résultats</span><br>
+      <span style="color:#d2a8ff">while</span> (<span style="color:#ffa657">$ligne</span> = <input class="fill-blank" id="ex1-3" style="width:180px" placeholder="???">(<span style="color:#ffa657">$res</span>)) {<br>
+      &nbsp;&nbsp;<span style="color:#d2a8ff">echo</span> <span style="color:#ffa657">$ligne</span>[<span style="color:#a8ff78">'nom'</span>] . <span style="color:#a8ff78">"&lt;br&gt;"</span>;<br>
+      }<br>
+      <span style="color:#a8ff78">?&gt;</span>
+    </div>
+    <button class="fill-check" onclick="checkEx1()">Vérifier</button>
+    <div class="fill-result" id="ex1-result"></div>
+  </div>
+
+  <!-- Quizzes -->
+  <div class="sub-heading"><span class="sh-bar"></span>Exercice 2 — Questions de compréhension</div>
+
+  <div class="quiz-box" id="quiz4">
+    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quel est l'opérateur de concaténation en PHP ?</div></div></div>
+    <div class="quiz-body">
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,false)"><span class="quiz-opt-letter">A</span><code>+</code> (comme en JavaScript)</button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,true)"><span class="quiz-opt-letter">B</span><code>.</code> (point)</button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,false)"><span class="quiz-opt-letter">C</span><code>&amp;</code> (esperluette)</button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,false)"><span class="quiz-opt-letter">D</span><code>,</code> (virgule)</button>
+      </div>
+      <div class="quiz-feedback" id="quiz4-fb"></div>
+    </div>
+  </div>
+
+  <div class="quiz-box" id="quiz5">
+    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quelle fonction PHP vérifie si une variable est définie ?</div></div></div>
+    <div class="quiz-body">
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,false)"><span class="quiz-opt-letter">A</span><code>defined()</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,false)"><span class="quiz-opt-letter">B</span><code>exists()</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,true)"><span class="quiz-opt-letter">C</span><code>isset()</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,false)"><span class="quiz-opt-letter">D</span><code>check()</code></button>
+      </div>
+      <div class="quiz-feedback" id="quiz5-fb"></div>
+    </div>
+  </div>
+
+  <div class="quiz-box" id="quiz6">
+    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quelle fonction MySQLi retourne le nombre de lignes d'un résultat SELECT ?</div></div></div>
+    <div class="quiz-body">
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQuiz('quiz6',this,false)"><span class="quiz-opt-letter">A</span><code>mysqli_affected_rows()</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz6',this,false)"><span class="quiz-opt-letter">B</span><code>mysqli_count()</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz6',this,true)"><span class="quiz-opt-letter">C</span><code>mysqli_num_rows()</code></button>
+        <button class="quiz-opt" onclick="checkQuiz('quiz6',this,false)"><span class="quiz-opt-letter">D</span><code>mysqli_length()</code></button>
+      </div>
+      <div class="quiz-feedback" id="quiz6-fb"></div>
+    </div>
+  </div>
+
+  <!-- Exercice final -->
+  <div class="sub-heading"><span class="sh-bar"></span>Exercice final — Page de résultats complète</div>
+  <div class="info-card">
+    Voici la page HTML qu'un script PHP complet génèrerait : il récupère les données du formulaire, vérifie si l'élève est admis et affiche la liste depuis MySQL. Modifie le HTML de sortie et clique Run pour visualiser.
+  </div>
+
+  <div class="lab-wrap">
+    <div class="lab-header"><div class="lab-title">🏆 Exercice final — Page de résultats PHP simulée</div><div class="lab-badge">Libre</div></div>
+    <div class="lab-body">
+      <div class="lab-editor">
+        <div class="lab-editor-label">HTML de sortie (simulé)</div>
+        <textarea id="lab-final" style="min-height:280px">&lt;style&gt;
+  body { font-family: Arial; background: #faf5ff; padding: 16px; }
+  h2 { color: #5b1080; margin-bottom: 16px; }
+  .carte { background: white; border: 2px solid #e2cdf7;
+    border-radius: 14px; padding: 20px; max-width: 360px;
+    margin-bottom: 18px; }
+  .label { font-size: 0.8rem; color: #6b4d8a; font-weight: bold;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .valeur { font-size: 1.1rem; font-weight: bold; color: #1a0a2e; }
+  .badge { display: inline-block; padding: 5px 14px;
+    border-radius: 99px; font-weight: bold; font-size: 0.85rem;
+    margin-top: 12px; }
+  .admis { background: #e8f5e9; color: #1b6120;
+    border: 1px solid #1b9e50; }
+  .refuse { background: #ffebee; color: #b71c1c;
+    border: 1px solid #ff5252; }
+&lt;/style&gt;
+
+&lt;h2&gt;📊 Résultat de l'inscription&lt;/h2&gt;
+
+&lt;div class="carte"&gt;
+  &lt;div class="label"&gt;Nom complet&lt;/div&gt;
+  &lt;div class="valeur"&gt;Ali Ben Salem&lt;/div&gt;
+
+  &lt;div class="label" style="margin-top:10px"&gt;Note&lt;/div&gt;
+  &lt;div class="valeur"&gt;16.50 / 20&lt;/div&gt;
+
+  &lt;div class="label" style="margin-top:10px"&gt;Classe&lt;/div&gt;
+  &lt;div class="valeur"&gt;Bac STI&lt;/div&gt;
+
+  &lt;div&gt;
+    &lt;span class="badge admis"&gt;✓ Admis — Bien&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;p style="color:#6b4d8a;font-size:0.85rem"&gt;
+  ✅ Données insérées dans la base MySQL avec succès.
+&lt;/p&gt;</textarea>
+        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-final','result-final')">▶ Run</button><span class="run-hint">Personnalise la page de résultats !</span></div>
+      </div>
+      <div class="lab-preview">
+        <div class="lab-preview-label">Page générée</div>
+        <div class="lab-result" id="result-final"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bilan -->
+  <div class="sub-heading"><span class="sh-bar"></span>Récapitulatif — Ce que tu as appris</div>
+  <div class="concept-box">
+    <div class="cb-label">✅ Bilan PHP</div>
+    <p>
+      Tu maîtrises maintenant les bases de PHP : le rôle de PHP comme langage <strong>côté serveur</strong>, les <strong>variables</strong> (toutes commencent par <code>$</code>) et les <strong>5 types</strong>, le <strong>transtypage</strong>, les <strong>opérateurs</strong> (y compris le <code>.</code> pour concaténer), les structures <strong>if/elseif/else</strong>, les boucles <strong>for/while/foreach</strong>, les <strong>fonctions</strong> sur chaînes et maths, les <strong>tableaux</strong> (indexés et associatifs), les <strong>fonctions de date</strong>, la récupération des données via <strong>$_POST/$_GET</strong>, les fonctions utiles (<strong>isset, die, require</strong>), et la connexion à MySQL via <strong>MySQLi</strong>.
+    </p>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn-prev" onclick="goTo(6)">← PHP &amp; MySQL</button>
+    <a href="Projects.html" class="btn-next">Next - Projects Ideas<span class="arrow">→</span></a>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<footer>
+  PHP — Apprendre · Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Yousri Ben Hariz
+</footer>
+
+  <script src="js/PHP_Rappel.js"></script>
+</body>
+</html>
