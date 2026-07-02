@@ -1,116 +1,160 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-<meta charset="UTF-8">
-<title>Learn STI</title>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/index.css">
 
+<head>
+  <meta charset="UTF-8">
+  <title>Learn STI</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Sora:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
 
-<div class="header">
-  <div class="header-inner">
+  <div class="header">
+    <div class="header-inner">
 
-    <div class="badge">Bac Sciences Informatique · STI · 2024-2025</div>
+      <div class="badge">Bac Sciences Informatique · STI · 2024-2025</div>
 
-    <h1>Learn <span class="accent">STI</span></h1>
-    <p class="header-subtitle">Toutes les annexes du programme en un seul endroit</p>
+      <h1>Learn <span class="accent">STI</span></h1>
+      <p class="header-subtitle">Toutes les annexes du programme en un seul endroit</p>
 
-    <div class="nav-pills">
-      <div class="nav-row">
-        <a href="00-introduction.html" target="_blank" class="nav-pill intro">
-          <span class="pill-dot"></span>Introduction
-        </a>
-        <a href="06-projets.html" target="_blank" class="nav-pill projets">
-          <span class="pill-dot"></span>Projets
-        </a>
-      </div>
-      
-      <div class="nav-row">
-        <div class="nav-group">
-          <div class="group-title">HTML5</div>
-          <div class="group-buttons">
-            <a href="01-html5.html" target="_blank" class="nav-pill html">
-              <span class="pill-dot"></span>Cours
+      <div class="nav-container">
+        <div class="nav-section">
+          <div class="nav-section-title">Général</div>
+          <div class="nav-buttons-row">
+            <a href="00-introduction.html" target="_blank" class="nav-btn btn-intro">
+              <span class="btn-icon">📚</span>
+              <span class="btn-text">Introduction</span>
             </a>
-            <a href="01-html5-rappel.html" target="_blank" class="nav-pill html-rappel">
-              <span class="pill-dot"></span>Fiche
+            <a href="06-projets.html" target="_blank" class="nav-btn btn-projets">
+              <span class="btn-icon">🚀</span>
+              <span class="btn-text">Projets</span>
             </a>
           </div>
         </div>
-        
-        <div class="nav-group">
-          <div class="group-title">CSS3</div>
-          <div class="group-buttons">
-            <a href="02-css3.html" target="_blank" class="nav-pill css">
-              <span class="pill-dot"></span>Cours
-            </a>
-            <a href="02-css3-rappel.html" target="_blank" class="nav-pill css-rappel">
-              <span class="pill-dot"></span>Fiche
-            </a>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Technologies</div>
+          <div class="tech-grid-nav">
+            <div class="tech-card-nav">
+              <div class="tech-icon-wrapper">
+                <img src="images/html-5.svg" alt="HTML5" class="tech-icon">
+              </div>
+              <div class="tech-header html-header">
+                <div class="tech-name">HTML5</div>
+                <div class="tech-buttons">
+                  <a href="01-html5.html" target="_blank" class="tech-btn html-btn">
+                    Cours
+                  </a>
+                  <a href="01-html5-rappel.html" target="_blank" class="tech-btn html-rappel-btn">
+                    Fiche
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="tech-card-nav">
+              <div class="tech-icon-wrapper">
+                <img src="images/css-3.svg" alt="CSS3" class="tech-icon">
+              </div>
+              <div class="tech-header css-header">
+                <div class="tech-name">CSS3</div>
+                <div class="tech-buttons">
+                  <a href="02-css3.html" target="_blank" class="tech-btn css-btn">
+                    Cours
+                  </a>
+                  <a href="02-css3-rappel.html" target="_blank" class="tech-btn css-rappel-btn">
+                    Fiche
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="tech-card-nav">
+              <div class="tech-icon-wrapper">
+                <img src="images/js.svg" alt="JavaScript" class="tech-icon">
+              </div>
+              <div class="tech-header js-header">
+                <div class="tech-name">JavaScript</div>
+                <div class="tech-buttons">
+                  <a href="03-javascript.html" target="_blank" class="tech-btn js-btn">
+                    Cours
+                  </a>
+                  <a href="03-javascript-rappel.html" target="_blank" class="tech-btn js-rappel-btn">
+                    Fiche
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        
-        <div class="nav-group">
-          <div class="group-title">JavaScript</div>
-          <div class="group-buttons">
-            <a href="03-javascript.html" target="_blank" class="nav-pill js">
-              <span class="pill-dot"></span>Cours
-            </a>
-            <a href="03-javascript-rappel.html" target="_blank" class="nav-pill js-rappel">
-              <span class="pill-dot"></span>Fiche
-            </a>
-          </div>
-        </div>
-      </div>
-      
-      <div class="nav-row">
-        <div class="nav-group">
-          <div class="group-title">SQL</div>
-          <div class="group-buttons">
-            <a href="04-sql.html" target="_blank" class="nav-pill sql">
-              <span class="pill-dot"></span>Cours
-            </a>
-            <a href="04-sql-rappel.html" target="_blank" class="nav-pill sql-rappel">
-              <span class="pill-dot"></span>Fiche
-            </a>
-          </div>
-        </div>
-        
-        <div class="nav-group">
-          <div class="group-title">PHP</div>
-          <div class="group-buttons">
-            <a href="05-php.html" target="_blank" class="nav-pill php">
-              <span class="pill-dot"></span>Cours
-            </a>
-            <a href="05-php-rappel.html" target="_blank" class="nav-pill php-rappel">
-              <span class="pill-dot"></span>Fiche
-            </a>
+
+        <div class="nav-section">
+          <div class="tech-grid-nav">
+            <div class="tech-card-nav">
+              <div class="tech-icon-wrapper">
+                <img src="images/database.svg" alt="SQL" class="tech-icon">
+              </div>
+              <div class="tech-header sql-header">
+                <div class="tech-name">SQL</div>
+                <div class="tech-buttons">
+                  <a href="04-sql.html" target="_blank" class="tech-btn sql-btn">
+                    Cours
+                  </a>
+                  <a href="04-sql-rappel.html" target="_blank" class="tech-btn sql-rappel-btn">
+                    Fiche
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="tech-card-nav">
+              <div class="tech-icon-wrapper">
+                <img src="images/php.svg" alt="PHP" class="tech-icon">
+              </div>
+              <div class="tech-header php-header">
+                <div class="tech-name">PHP</div>
+                <div class="tech-buttons">
+                  <a href="05-php.html" target="_blank" class="tech-btn php-btn">
+                    Cours
+                  </a>
+                  <a href="05-php-rappel.html" target="_blank" class="tech-btn php-rappel-btn">
+                    Fiche
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
     <div class="header-meta">
-      <div class="meta-chip"><strong>Prof :</strong><br>Mme Houda Moslah</div>
+      <div class="meta-chip"><strong>Prof :</strong> Mme Houda Moslah</div>
       <span class="meta-sep">|</span>
-      <div class="meta-chip"><strong>Dev :</strong><br>Yousri Ben Hariz</div>
+      <div class="meta-chip"><strong>Dev :</strong> Yousri Ben Hariz</div>
     </div>
 
   </div>
-</div>
+  </div>
 
-<main>
-  <p class="cta-label">// Prêt à commencer ?</p>
-  <a href="00-introduction.html" class="btn-start">
-    Commencer <i class="arrow">&#8594;</i>
-  </a>
-</main>
+  <main>
+    <div class="cta-container">
+      <p class="cta-label">// Prêt à commencer ?</p>
+      <a href="00-introduction.html" class="btn-start">
+        <span>Commencer</span>
+        <i class="arrow">&#8594;</i>
+      </a>
+    </div>
+  </main>
 
-<footer>
-  Learn STI &nbsp;·&nbsp; Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique
-</footer>
+  <footer>
+    Learn STI &nbsp;·&nbsp; Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique
+  </footer>
 
+  <script src="js/theme-manager.js"></script>
 </body>
+
 </html>
