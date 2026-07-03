@@ -4,11 +4,11 @@ Plateforme éducative pour le programme **Bac Sciences de l'Informatique · STI 
 
 ## 🌐 Live View
 
-https://yousri25.github.io/Learn-STI
+https://manimanis.github.io/Learn-STI/
 
 ## 📂 Repository
 
-https://github.com/yousri25/Learn-STI
+https://github.com/manimanis/Learn-STI
 
 ## 📚 Contenu
 
@@ -42,10 +42,11 @@ Ce projet a été créé pour fournir un accès centralisé à toutes les annexe
 
 ## 👥 Équipe
 
-**Professeur :** Mme Houda Moslah
+**Professeurs :** Mme Houda Moslah / M Mohamed Anis MANI
 
 **Développement :** Yousri Ben Hariz
 - https://github.com/yousri25
+- https://github.com/manimanis
 
 ---
 
