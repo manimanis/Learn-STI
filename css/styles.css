@@ -30,8 +30,10 @@
   --js-c: #a07000;
   --js-bg: #fffde8;
   --js-bd: #ffd54f;
+  --sql: #1b6120;
   --sql-c: #1b6120;
   --sql-bg: #e8f5e9;
+  --sql-light: #e8f5e9;
   --sql-bd: #81c784;
   --php-c: #5b1080;
   --php-bg: #f3e5f5;
@@ -511,24 +513,24 @@ main {
 }
 
 .tech-grid-nav {
-	display: flex;
-	justify-content: space-around;
-	gap: 14px;
-	max-width: 1000px;
-	margin: 0 auto;
-	width: 100%;
+  display: flex;
+  justify-content: space-around;
+  gap: 14px;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
 }
 
 .tech-card-nav {
-	background: rgba(255, 255, 255, 0.12);
-	border: 1.5px solid rgba(255, 255, 255, 0.25);
-	border-radius: 12px;
-	padding: 16px;
-	transition: all .2s;
-	display: flex;
-	flex-wrap: wrap;
-	width: 33%;
-	gap: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all .2s;
+  display: flex;
+  flex-wrap: wrap;
+  width: 33%;
+  gap: 10px;
 }
 
 .tech-card-nav:hover {
@@ -538,16 +540,16 @@ main {
 }
 
 .tech-header {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	width: calc(100% - 106px);
-	flex-direction: column;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 106px);
+  flex-direction: column;
 }
 
 .tech-icon {
-	width: 96px;
-	height: 96px;
+  width: 96px;
+  height: 96px;
 }
 
 .tech-name {
@@ -558,16 +560,30 @@ main {
   letter-spacing: 0.5px;
 }
 
-.html-header { border-bottom-color: rgba(255, 183, 77, 0.5); }
-.css-header { border-bottom-color: rgba(100, 181, 246, 0.5); }
-.js-header { border-bottom-color: rgba(255, 213, 79, 0.5); }
-.sql-header { border-bottom-color: rgba(129, 199, 132, 0.5); }
-.php-header { border-bottom-color: rgba(186, 104, 200, 0.5); }
+.html-header {
+  border-bottom-color: rgba(255, 183, 77, 0.5);
+}
+
+.css-header {
+  border-bottom-color: rgba(100, 181, 246, 0.5);
+}
+
+.js-header {
+  border-bottom-color: rgba(255, 213, 79, 0.5);
+}
+
+.sql-header {
+  border-bottom-color: rgba(129, 199, 132, 0.5);
+}
+
+.php-header {
+  border-bottom-color: rgba(186, 104, 200, 0.5);
+}
 
 .tech-buttons {
-	display: flex;
-	gap: 8px;
-	width: 100%;
+  display: flex;
+  gap: 8px;
+  width: 100%;
 }
 
 .tech-btn {
@@ -591,16 +607,55 @@ main {
   transform: translateY(-1px);
 }
 
-.html-btn { background: rgba(200, 64, 0, 0.3); border-color: rgba(255, 183, 77, 0.5); }
-.html-rappel-btn { background: rgba(200, 64, 0, 0.2); border-color: rgba(255, 183, 77, 0.4); }
-.css-btn { background: rgba(18, 85, 160, 0.35); border-color: rgba(100, 181, 246, 0.5); }
-.css-rappel-btn { background: rgba(18, 85, 160, 0.25); border-color: rgba(100, 181, 246, 0.4); }
-.js-btn { background: rgba(160, 112, 0, 0.3); border-color: rgba(255, 213, 79, 0.5); }
-.js-rappel-btn { background: rgba(160, 112, 0, 0.2); border-color: rgba(255, 213, 79, 0.4); }
-.sql-btn { background: rgba(27, 97, 32, 0.3); border-color: rgba(129, 199, 132, 0.5); }
-.sql-rappel-btn { background: rgba(27, 97, 32, 0.2); border-color: rgba(129, 199, 132, 0.4); }
-.php-btn { background: rgba(91, 16, 128, 0.3); border-color: rgba(186, 104, 200, 0.5); }
-.php-rappel-btn { background: rgba(91, 16, 128, 0.2); border-color: rgba(186, 104, 200, 0.4); }
+.html-btn {
+  background: rgba(200, 64, 0, 0.3);
+  border-color: rgba(255, 183, 77, 0.5);
+}
+
+.html-rappel-btn {
+  background: rgba(200, 64, 0, 0.2);
+  border-color: rgba(255, 183, 77, 0.4);
+}
+
+.css-btn {
+  background: rgba(18, 85, 160, 0.35);
+  border-color: rgba(100, 181, 246, 0.5);
+}
+
+.css-rappel-btn {
+  background: rgba(18, 85, 160, 0.25);
+  border-color: rgba(100, 181, 246, 0.4);
+}
+
+.js-btn {
+  background: rgba(160, 112, 0, 0.3);
+  border-color: rgba(255, 213, 79, 0.5);
+}
+
+.js-rappel-btn {
+  background: rgba(160, 112, 0, 0.2);
+  border-color: rgba(255, 213, 79, 0.4);
+}
+
+.sql-btn {
+  background: rgba(27, 97, 32, 0.3);
+  border-color: rgba(129, 199, 132, 0.5);
+}
+
+.sql-rappel-btn {
+  background: rgba(27, 97, 32, 0.2);
+  border-color: rgba(129, 199, 132, 0.4);
+}
+
+.php-btn {
+  background: rgba(91, 16, 128, 0.3);
+  border-color: rgba(186, 104, 200, 0.5);
+}
+
+.php-rappel-btn {
+  background: rgba(91, 16, 128, 0.2);
+  border-color: rgba(186, 104, 200, 0.4);
+}
 
 .toc a {
   text-decoration: none;
@@ -862,6 +917,141 @@ code {
   margin-bottom: 6px;
 }
 
+/* ─── FAREWELL ─── */
+.farewell {
+  background: linear-gradient(135deg, #0d3f7a 0%, #1255a0 40%, #7b1fa2 100%);
+  border-radius: var(--radius);
+  padding: 48px 32px;
+  text-align: center;
+  margin: 40px auto 20px;
+  box-shadow: 0 8px 40px rgba(18, 85, 160, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.farewell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .04) 0px, rgba(255, 255, 255, .04) 1px, transparent 1px, transparent 24px);
+  pointer-events: none;
+}
+
+.farewell-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.farewell h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.farewell-sub {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.8;
+  margin-bottom: 28px;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* quote box inside farewell */
+.farewell .quote-box {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-left: 4px solid #ffd54f;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.farewell .quote-text {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+.farewell .quote-author {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'Fira Code', monospace;
+  font-weight: 600;
+}
+
+/* tips grid */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.tip-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 18px;
+  transition: transform .18s, background .18s;
+}
+
+.tip-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.tip-icon {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.tip-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.tip-text {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.55;
+}
+
+/* farewell CTA button */
+.farewell-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 36px;
+  background: #ffd54f;
+  color: #1a2535;
+  text-decoration: none;
+  border-radius: 99px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  font-family: 'Sora', sans-serif;
+  transition: all .2s;
+  box-shadow: 0 4px 20px rgba(255, 213, 79, 0.3);
+}
+
+.farewell-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(255, 213, 79, 0.45);
+  background: #ffe082;
+}
+
 /* ─── FOOTER ─── */
 footer {
   text-align: center;
@@ -898,10 +1088,12 @@ footer {
 
 .progress-nav-inner {
   display: flex;
-  align-items: stretch;
-  max-width: 1100px;
+  flex-wrap: wrap;
+  max-width: 1120px;
   margin: 0 auto;
-  gap: 0;
+  gap: 5px;
+  justify-content: center;
+  align-content: center;
 }
 
 .pnav-item {
@@ -1268,6 +1460,40 @@ footer {
 .col {
   color: #ff9e6d;
 }
+
+/* SQL/JS/PHP syntax highlighting in dark code blocks */
+.kw { color: #79c0ff; }   /* keywords: SELECT, CREATE, if, function, let */
+.tb { color: #d2a8ff; }   /* table/column names */
+.dt { color: #ffa657; }   /* data types: INT, VARCHAR, DECIMAL */
+.num { color: #ffd580; }  /* numbers */
+.str { color: #a8ff78; }  /* strings */
+.op { color: #ffb3de; }   /* operators: =, +, -, > */
+.fn { color: #ffc58a; }   /* functions: COUNT, AVG, echo */
+
+.va, .var { color: #ffd580; }  /* PHP variables $nom, $sql */
+.db { color: #6cb8ff; }        /* MySQL functions: mysqli_connect */
+
+.sq { color: #79c0ff; }   /* SQL keywords (alternate) */
+.st { color: #d2a8ff; }   /* SQL table names (alternate) */
+.sv { color: #a8ff78; }   /* SQL string values (alternate) */
+.sn { color: #ffd580; }   /* SQL numbers (alternate) */
+
+.jk { color: #79c0ff; }   /* JS keywords: function, let, if */
+.jf { color: #ffc58a; }   /* JS functions: Number, getElementById */
+.jn { color: #ffd580; }   /* JS numbers */
+.js { color: #a8ff78; }   /* JS strings */
+
+.nb { color: #ffd580; }   /* numbers (alternate) */
+.tag { color: #79c0ff; font-weight: 700; }  /* HTML/PHP tags */
+.echo { color: #a8ff78; } /* PHP echo */
+.sql { color: #a8ff78; }  /* SQL strings inside PHP */
+
+.mt { color: #ffc58a; }   /* JS methods: alert, write, log, getElementById */
+.ob { color: #6cb8ff; }   /* JS objects: document, console, Math */
+.tg { color: #79c0ff; font-weight: 700; }  /* HTML/PHP tags in code blocks: <h1>, <?php, ?> */
+.pn { color: #ffd580; }   /* PHP variables (alias of .va/.var): $conn, $nom, $sql */
+.ph { color: #79c0ff; }   /* PHP keywords/functions (alias of .kw): if, while, echo, isset, mysqli_connect */
+.pv { color: #a8ff78; }   /* PHP string values (alias of .str): "localhost", "root" */
 
 /* interactive lab */
 .lab-wrap {
@@ -1937,12 +2163,12 @@ footer {
 }
 
 .tech-name {
-	font-family: 'Fira Code', monospace;
-	font-size: 1.5rem;
-	font-weight: 800;
-	color: var(--text);
-	margin-bottom: 8px;
-	width: 100%;
+  font-family: 'Fira Code', monospace;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 8px;
+  width: 100%;
 }
 
 .tech-dot {
@@ -2841,6 +3067,132 @@ footer {
 }
 
 /* ─────────────────────────────────────
+     DB DIAGRAM
+  ───────────────────────────────────── */
+.db-diagram {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+}
+
+.db-diagram-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+
+.db-tables {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.db-table {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 220px;
+  flex: 1;
+  max-width: 300px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform .18s, border-color .18s;
+}
+
+.db-table:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue);
+}
+
+.db-table-name {
+  background: var(--blue);
+  color: #fff;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 10px 14px;
+  letter-spacing: 0.3px;
+}
+
+.db-col {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  border-bottom: 1px solid var(--border);
+  transition: background .12s;
+}
+
+.db-col:last-child {
+  border-bottom: none;
+}
+
+.db-col:hover {
+  background: var(--blue-glow);
+}
+
+.db-pk,
+.db-fk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 20px;
+  border-radius: 5px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+
+.db-pk {
+  background: #e0fff6;
+  color: #00614a;
+  border: 1px solid #00c896;
+}
+
+.db-fk {
+  background: #fff7e0;
+  color: #a07000;
+  border: 1px solid #ffd54f;
+}
+
+.db-col-name {
+  color: var(--text);
+  font-weight: 600;
+  flex: 1;
+}
+
+.db-col-type {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.db-arrow {
+  font-size: 1.5rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  padding-top: 40px;
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────
      HTML5 PAGE STYLES
   ───────────────────────────────────── */
 
@@ -3074,4 +3426,3 @@ footer {
     flex-shrink: 0;
   }
 }
-

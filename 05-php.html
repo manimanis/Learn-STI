@@ -21,14 +21,14 @@
 <!-- PROGRESS NAV -->
 <nav class="progress-nav">
   <div class="progress-nav-inner">
-    <button class="pnav-item active" onclick="goTo(0)"><span class="pnav-num">1</span>C'est quoi PHP ?</button>
-    <button class="pnav-item" onclick="goTo(1)"><span class="pnav-num">2</span>Variables &amp; Types</button>
-    <button class="pnav-item" onclick="goTo(2)"><span class="pnav-num">3</span>Opérateurs</button>
-    <button class="pnav-item" onclick="goTo(3)"><span class="pnav-num">4</span>Fonctions &amp; Chaînes</button>
-    <button class="pnav-item" onclick="goTo(4)"><span class="pnav-num">5</span>Tableaux &amp; Dates</button>
-    <button class="pnav-item" onclick="goTo(5)"><span class="pnav-num">6</span>Formulaires &amp; Superglobales</button>
-    <button class="pnav-item" onclick="goTo(6)"><span class="pnav-num">7</span>PHP &amp; MySQL</button>
-    <button class="pnav-item" onclick="goTo(7)"><span class="pnav-num">8</span>Pratique &amp; Exercices</button>
+    <button class="pnav-item active"><span class="pnav-num">1</span>C'est quoi PHP ?</button>
+    <button class="pnav-item"><span class="pnav-num">2</span>Variables &amp; Types</button>
+    <button class="pnav-item"><span class="pnav-num">3</span>Opérateurs</button>
+    <button class="pnav-item"><span class="pnav-num">4</span>Fonctions &amp; Chaînes</button>
+    <button class="pnav-item"><span class="pnav-num">5</span>Tableaux &amp; Dates</button>
+    <button class="pnav-item"><span class="pnav-num">6</span>Formulaires &amp; Superglobales</button>
+    <button class="pnav-item"><span class="pnav-num">7</span>PHP &amp; MySQL</button>
+    <button class="pnav-item"><span class="pnav-num">8</span>Pratique &amp; Exercices</button>
   </div>
 </nav>
 
@@ -37,7 +37,7 @@
 <!-- ╔══════════════════════════════════════╗
      ║  PANEL 1 — C'EST QUOI PHP ?          ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel active" id="panel-0">
+<div class="panel active">
 
   <div class="chapter-header">
     <div class="chapter-label">Chapitre 1 · Introduction</div>
@@ -128,28 +128,28 @@
     </div>
   </div>
 
-  <div class="quiz-box" id="quiz1">
+  <div class="quiz-box">
     <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Question rapide</div><div class="quiz-head-sub">Vérifie ta compréhension</div></div></div>
     <div class="quiz-body">
       <div class="quiz-q">Où s'exécute PHP ?</div>
       <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,false)"><span class="quiz-opt-letter">A</span>Dans le navigateur du visiteur (côté client)</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,true)"><span class="quiz-opt-letter">B</span>Sur le serveur web (côté serveur)</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,false)"><span class="quiz-opt-letter">C</span>Dans la base de données MySQL</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,false)"><span class="quiz-opt-letter">D</span>Dans un fichier CSS</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span>Dans le navigateur du visiteur (côté client)</button>
+        <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">B</span>Sur le serveur web (côté serveur)</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">C</span>Dans la base de données MySQL</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">D</span>Dans un fichier CSS</button>
       </div>
       <div class="quiz-feedback" id="quiz1-fb"></div>
     </div>
   </div>
 
-  <div class="nav-buttons"><span></span><button class="btn-next" onclick="goTo(1)">Variables &amp; Types <span class="arrow">→</span></button></div>
+  <div class="nav-buttons"><span></span><button class="btn-next">Variables &amp; Types <span class="arrow">→</span></button></div>
 </div>
 
 
 <!-- ╔══════════════════════════════════════╗
      ║  PANEL 2 — VARIABLES & TYPES         ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-1">
+<div class="panel">
 
   <div class="chapter-header">
     <div class="chapter-label">Chapitre 2 · Les données</div>
@@ -222,23 +222,23 @@
     </div>
   </div>
 
-  <div class="quiz-box" id="quiz2">
+  <div class="quiz-box">
     <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Question rapide</div></div></div>
     <div class="quiz-body">
       <div class="quiz-q">Quel symbole précède obligatoirement le nom de toute variable PHP ?</div>
       <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,false)"><span class="quiz-opt-letter">A</span>&amp; (esperluette)</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,false)"><span class="quiz-opt-letter">B</span>@ (arobase)</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,true)"><span class="quiz-opt-letter">C</span>$ (dollar)</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,false)"><span class="quiz-opt-letter">D</span># (dièse)</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span>&amp; (esperluette)</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">B</span>@ (arobase)</button>
+        <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">C</span>$ (dollar)</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">D</span># (dièse)</button>
       </div>
       <div class="quiz-feedback" id="quiz2-fb"></div>
     </div>
   </div>
 
   <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(0)">← C'est quoi PHP ?</button>
-    <button class="btn-next" onclick="goTo(2)">Opérateurs <span class="arrow">→</span></button>
+    <button class="btn-prev">← C'est quoi PHP ?</button>
+    <button class="btn-next">Opérateurs <span class="arrow">→</span></button>
   </div>
 </div>
 
@@ -246,7 +246,7 @@
 <!-- ╔══════════════════════════════════════╗
      ║  PANEL 3 — OPÉRATEURS               ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-2">
+<div class="panel">
 
   <div class="chapter-header">
     <div class="chapter-label">Chapitre 3 · Calculs &amp; Comparaisons</div>
@@ -350,8 +350,8 @@
   </div>
 
   <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(1)">← Variables &amp; Types</button>
-    <button class="btn-next" onclick="goTo(3)">Fonctions &amp; Chaînes <span class="arrow">→</span></button>
+    <button class="btn-prev">← Variables &amp; Types</button>
+    <button class="btn-next">Fonctions &amp; Chaînes <span class="arrow">→</span></button>
   </div>
 </div>
 
@@ -359,7 +359,7 @@
 <!-- ╔══════════════════════════════════════╗
      ║  PANEL 4 — FONCTIONS & CHAÎNES      ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-3">
+<div class="panel">
 
   <div class="chapter-header">
     <div class="chapter-label">Chapitre 4 · Fonctions</div>
@@ -431,8 +431,8 @@
   </div>
 
   <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(2)">← Opérateurs</button>
-    <button class="btn-next" onclick="goTo(4)">Tableaux &amp; Dates <span class="arrow">→</span></button>
+    <button class="btn-prev">← Opérateurs</button>
+    <button class="btn-next">Tableaux &amp; Dates <span class="arrow">→</span></button>
   </div>
 </div>
 
@@ -440,7 +440,7 @@
 <!-- ╔══════════════════════════════════════╗
      ║  PANEL 5 — TABLEAUX & DATES         ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-4">
+<div class="panel">
 
   <div class="chapter-header">
     <div class="chapter-label">Chapitre 5 · Collections &amp; Temps</div>
@@ -509,8 +509,8 @@
   </div>
 
   <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(3)">← Fonctions &amp; Chaînes</button>
-    <button class="btn-next" onclick="goTo(5)">Formulaires &amp; Superglobales <span class="arrow">→</span></button>
+    <button class="btn-prev">← Fonctions &amp; Chaînes</button>
+    <button class="btn-next">Formulaires &amp; Superglobales <span class="arrow">→</span></button>
   </div>
 </div>
 
@@ -518,7 +518,7 @@
 <!-- ╔══════════════════════════════════════╗
      ║  PANEL 6 — FORMULAIRES & $_POST/$_GET║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-5">
+<div class="panel">
 
   <div class="chapter-header">
     <div class="chapter-label">Chapitre 6 · Interaction avec l'utilisateur</div>
@@ -599,23 +599,23 @@
     </div>
   </div>
 
-  <div class="quiz-box" id="quiz3">
+  <div class="quiz-box">
     <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Question rapide</div></div></div>
     <div class="quiz-body">
       <div class="quiz-q">Comment PHP récupère-t-il la valeur d'un champ nommé <code>email</code> envoyé via <code>method="post"</code> ?</div>
       <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,false)"><span class="quiz-opt-letter">A</span><code>$GET['email']</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,false)"><span class="quiz-opt-letter">B</span><code>$email</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,true)"><span class="quiz-opt-letter">C</span><code>$_POST['email']</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,false)"><span class="quiz-opt-letter">D</span><code>$_FORM['email']</code></button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span><code>$GET['email']</code></button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">B</span><code>$email</code></button>
+        <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">C</span><code>$_POST['email']</code></button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">D</span><code>$_FORM['email']</code></button>
       </div>
       <div class="quiz-feedback" id="quiz3-fb"></div>
     </div>
   </div>
 
   <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(4)">← Tableaux &amp; Dates</button>
-    <button class="btn-next" onclick="goTo(6)">PHP &amp; MySQL <span class="arrow">→</span></button>
+    <button class="btn-prev">← Tableaux &amp; Dates</button>
+    <button class="btn-next">PHP &amp; MySQL <span class="arrow">→</span></button>
   </div>
 </div>
 
@@ -623,7 +623,7 @@
 <!-- ╔══════════════════════════════════════╗
      ║  PANEL 7 — PHP & MYSQL              ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-6">
+<div class="panel">
 
   <div class="chapter-header">
     <div class="chapter-label">Chapitre 7 · Connexion à la base de données</div>
@@ -758,8 +758,8 @@
   </div>
 
   <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(5)">← Formulaires &amp; Superglobales</button>
-    <button class="btn-next" onclick="goTo(7)">Pratique &amp; Exercices <span class="arrow">→</span></button>
+    <button class="btn-prev">← Formulaires &amp; Superglobales</button>
+    <button class="btn-next">Pratique &amp; Exercices <span class="arrow">→</span></button>
   </div>
 </div>
 
@@ -767,7 +767,7 @@
 <!-- ╔════════════════════════════════════════╗
      ║  PANEL 8 — PRATIQUE & EXERCICES       ║
      ╚════════════════════════════════════════╝ -->
-<div class="panel" id="panel-7">
+<div class="panel">
 
   <div class="chapter-header">
     <div class="chapter-label">Chapitre 8 · Mise en pratique</div>
@@ -777,62 +777,62 @@
 
   <!-- Fill ex 1 -->
   <div class="sub-heading"><span class="sh-bar"></span>Exercice 1 — Complète le code PHP</div>
-  <div class="fill-ex" id="ex1">
+  <div class="fill-ex">
     <div class="fill-ex-title">Complète les éléments manquants <span class="fe-badge">Exercice</span></div>
     <div style="font-family:'Fira Code',monospace;font-size:0.82rem;line-height:2.4;background:var(--code-bg);padding:18px;border-radius:10px;border:1px solid var(--border);">
       <span style="color:#a8ff78">&lt;?php</span><br>
       <span style="color:#ffa657;font-style:italic;color:#4a2a6a">// Connexion à MySQL</span><br>
-      <span style="color:#ffa657">$conn</span> = <input class="fill-blank" id="ex1-1" style="width:140px" placeholder="???">(<span style="color:#a8ff78">"localhost"</span>, <span style="color:#a8ff78">"root"</span>, <span style="color:#a8ff78">""</span>, <span style="color:#a8ff78">"ecole"</span>);<br><br>
+      <span style="color:#ffa657">$conn</span> = <input class="fill-blank" data-question="1" style="width:140px" placeholder="???">(<span style="color:#a8ff78">"localhost"</span>, <span style="color:#a8ff78">"root"</span>, <span style="color:#a8ff78">""</span>, <span style="color:#a8ff78">"ecole"</span>);<br><br>
       <span style="color:#4a2a6a;font-style:italic">// Requête SELECT</span><br>
       <span style="color:#ffa657">$sql</span> = <span style="color:#a8ff78">"SELECT * FROM eleve"</span>;<br>
-      <span style="color:#ffa657">$res</span> = <input class="fill-blank" id="ex1-2" style="width:120px" placeholder="???">(<span style="color:#ffa657">$conn</span>, <span style="color:#ffa657">$sql</span>);<br><br>
+      <span style="color:#ffa657">$res</span> = <input class="fill-blank" data-question="2" style="width:120px" placeholder="???">(<span style="color:#ffa657">$conn</span>, <span style="color:#ffa657">$sql</span>);<br><br>
       <span style="color:#4a2a6a;font-style:italic">// Lire les résultats</span><br>
-      <span style="color:#d2a8ff">while</span> (<span style="color:#ffa657">$ligne</span> = <input class="fill-blank" id="ex1-3" style="width:180px" placeholder="???">(<span style="color:#ffa657">$res</span>)) {<br>
+      <span style="color:#d2a8ff">while</span> (<span style="color:#ffa657">$ligne</span> = <input class="fill-blank" data-question="3" style="width:180px" placeholder="???">(<span style="color:#ffa657">$res</span>)) {<br>
       &nbsp;&nbsp;<span style="color:#d2a8ff">echo</span> <span style="color:#ffa657">$ligne</span>[<span style="color:#a8ff78">'nom'</span>] . <span style="color:#a8ff78">"&lt;br&gt;"</span>;<br>
       }<br>
       <span style="color:#a8ff78">?&gt;</span>
     </div>
-    <button class="fill-check" onclick="checkEx1()">Vérifier</button>
+    <button class="fill-check">Vérifier</button>
     <div class="fill-result" id="ex1-result"></div>
   </div>
 
   <!-- Quizzes -->
   <div class="sub-heading"><span class="sh-bar"></span>Exercice 2 — Questions de compréhension</div>
 
-  <div class="quiz-box" id="quiz4">
+  <div class="quiz-box">
     <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quel est l'opérateur de concaténation en PHP ?</div></div></div>
     <div class="quiz-body">
       <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,false)"><span class="quiz-opt-letter">A</span><code>+</code> (comme en JavaScript)</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,true)"><span class="quiz-opt-letter">B</span><code>.</code> (point)</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,false)"><span class="quiz-opt-letter">C</span><code>&amp;</code> (esperluette)</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,false)"><span class="quiz-opt-letter">D</span><code>,</code> (virgule)</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span><code>+</code> (comme en JavaScript)</button>
+        <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">B</span><code>.</code> (point)</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">C</span><code>&amp;</code> (esperluette)</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">D</span><code>,</code> (virgule)</button>
       </div>
       <div class="quiz-feedback" id="quiz4-fb"></div>
     </div>
   </div>
 
-  <div class="quiz-box" id="quiz5">
+  <div class="quiz-box">
     <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quelle fonction PHP vérifie si une variable est définie ?</div></div></div>
     <div class="quiz-body">
       <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,false)"><span class="quiz-opt-letter">A</span><code>defined()</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,false)"><span class="quiz-opt-letter">B</span><code>exists()</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,true)"><span class="quiz-opt-letter">C</span><code>isset()</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,false)"><span class="quiz-opt-letter">D</span><code>check()</code></button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span><code>defined()</code></button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">B</span><code>exists()</code></button>
+        <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">C</span><code>isset()</code></button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">D</span><code>check()</code></button>
       </div>
       <div class="quiz-feedback" id="quiz5-fb"></div>
     </div>
   </div>
 
-  <div class="quiz-box" id="quiz6">
+  <div class="quiz-box">
     <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quelle fonction MySQLi retourne le nombre de lignes d'un résultat SELECT ?</div></div></div>
     <div class="quiz-body">
       <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz6',this,false)"><span class="quiz-opt-letter">A</span><code>mysqli_affected_rows()</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz6',this,false)"><span class="quiz-opt-letter">B</span><code>mysqli_count()</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz6',this,true)"><span class="quiz-opt-letter">C</span><code>mysqli_num_rows()</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz6',this,false)"><span class="quiz-opt-letter">D</span><code>mysqli_length()</code></button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span><code>mysqli_affected_rows()</code></button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">B</span><code>mysqli_count()</code></button>
+        <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">C</span><code>mysqli_num_rows()</code></button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">D</span><code>mysqli_length()</code></button>
       </div>
       <div class="quiz-feedback" id="quiz6-fb"></div>
     </div>
@@ -906,7 +906,7 @@
   </div>
 
   <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(6)">← PHP &amp; MySQL</button>
+    <button class="btn-prev">← PHP &amp; MySQL</button>
     <a href="06-projets.html" class="btn-next">Next - Projects Ideas<span class="arrow">→</span></a>
   </div>
 </div>
@@ -914,10 +914,11 @@
 </div><!-- /page -->
 
 <footer>
-  PHP — Apprendre · Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Yousri Ben Hariz
+  PHP — Apprendre · Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Ben Hariz | Mani
 </footer>
 
-  <script src="js/PHP_Rappel.js"></script>
+  <script src="js/controles.js"></script>
+  <script src="js/05-php.js"></script>
   <script src="js/theme-manager.js"></script>
 </body>
 </html>

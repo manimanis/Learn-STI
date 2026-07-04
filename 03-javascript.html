@@ -21,14 +21,14 @@
 <!-- PROGRESS NAV -->
 <nav class="progress-nav">
   <div class="progress-nav-inner">
-    <button class="pnav-item active" onclick="goTo(0)"><span class="pnav-num">1</span>C'est quoi JS ?</button>
-    <button class="pnav-item" onclick="goTo(1)"><span class="pnav-num">2</span>Variables &amp; Types</button>
-    <button class="pnav-item" onclick="goTo(2)"><span class="pnav-num">3</span>Opérateurs</button>
-    <button class="pnav-item" onclick="goTo(3)"><span class="pnav-num">4</span>Fonctions &amp; DOM</button>
-    <button class="pnav-item" onclick="goTo(4)"><span class="pnav-num">5</span>Chaînes &amp; Maths</button>
-    <button class="pnav-item" onclick="goTo(5)"><span class="pnav-num">6</span>Tableaux &amp; Dates</button>
-    <button class="pnav-item" onclick="goTo(6)"><span class="pnav-num">7</span>Événements HTML</button>
-    <button class="pnav-item" onclick="goTo(7)"><span class="pnav-num">8</span>Pratique &amp; Exercices</button>
+    <button class="pnav-item active"><span class="pnav-num">1</span>C'est quoi JS ?</button>
+    <button class="pnav-item"><span class="pnav-num">2</span>Variables &amp; Types</button>
+    <button class="pnav-item"><span class="pnav-num">3</span>Opérateurs</button>
+    <button class="pnav-item"><span class="pnav-num">4</span>Fonctions &amp; DOM</button>
+    <button class="pnav-item"><span class="pnav-num">5</span>Chaînes &amp; Maths</button>
+    <button class="pnav-item"><span class="pnav-num">6</span>Tableaux &amp; Dates</button>
+    <button class="pnav-item"><span class="pnav-num">7</span>Événements HTML</button>
+    <button class="pnav-item"><span class="pnav-num">8</span>Pratique &amp; Exercices</button>
   </div>
 </nav>
 
@@ -37,7 +37,7 @@
 <!-- ╔════════════════════════════════════╗
      ║  PANEL 1 — C'EST QUOI JS ?        ║
      ╚════════════════════════════════════╝ -->
-<div class="panel active" id="panel-0">
+<div class="panel active">
 
   <div class="chapter-header">
     <div class="chapter-label">Chapitre 1 · Introduction</div>
@@ -123,28 +123,28 @@
     </div>
   </div>
 
-  <div class="quiz-box" id="quiz1">
+  <div class="quiz-box">
     <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Question rapide</div><div class="quiz-head-sub">Vérifie ta compréhension</div></div></div>
     <div class="quiz-body">
       <div class="quiz-q">Quel rôle joue JavaScript dans une page web ?</div>
       <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,false)"><span class="quiz-opt-letter">A</span>Définir la structure (titres, paragraphes, images)</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,false)"><span class="quiz-opt-letter">B</span>Gérer les couleurs et la mise en forme visuelle</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,true)"><span class="quiz-opt-letter">C</span>Rendre la page interactive et dynamique</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,false)"><span class="quiz-opt-letter">D</span>Stocker les données dans la base de données</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span>Définir la structure (titres, paragraphes, images)</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">B</span>Gérer les couleurs et la mise en forme visuelle</button>
+        <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">C</span>Rendre la page interactive et dynamique</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">D</span>Stocker les données dans la base de données</button>
       </div>
       <div class="quiz-feedback" id="quiz1-fb"></div>
     </div>
   </div>
 
-  <div class="nav-buttons"><span></span><button class="btn-next" onclick="goTo(1)">Variables &amp; Types <span class="arrow">→</span></button></div>
+  <div class="nav-buttons"><span></span><button class="btn-next">Variables &amp; Types <span class="arrow">→</span></button></div>
 </div>
 
 
 <!-- ╔══════════════════════════════════════╗
      ║  PANEL 2 — VARIABLES & TYPES        ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-1">
+<div class="panel">
 
   <div class="chapter-header">
     <div class="chapter-label">Chapitre 2 · Les données</div>
@@ -257,8 +257,8 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
   </div>
 
   <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(0)">← C'est quoi JS ?</button>
-    <button class="btn-next" onclick="goTo(2)">Opérateurs <span class="arrow">→</span></button>
+    <button class="btn-prev">← C'est quoi JS ?</button>
+    <button class="btn-next">Opérateurs <span class="arrow">→</span></button>
   </div>
 </div>
 
@@ -266,7 +266,7 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
 <!-- ╔══════════════════════════════════════╗
      ║  PANEL 3 — OPÉRATEURS               ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-2">
+<div class="panel">
 
   <div class="chapter-header">
     <div class="chapter-label">Chapitre 3 · Calculs &amp; Comparaisons</div>
@@ -393,8 +393,8 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
   </div>
 
   <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(1)">← Variables &amp; Types</button>
-    <button class="btn-next" onclick="goTo(3)">Fonctions &amp; DOM <span class="arrow">→</span></button>
+    <button class="btn-prev">← Variables &amp; Types</button>
+    <button class="btn-next">Fonctions &amp; DOM <span class="arrow">→</span></button>
   </div>
 </div>
 
@@ -402,7 +402,7 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
 <!-- ╔══════════════════════════════════════╗
      ║  PANEL 4 — FONCTIONS & DOM          ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-3">
+<div class="panel">
 
   <div class="chapter-header">
     <div class="chapter-label">Chapitre 4 · Fonctions &amp; DOM</div>
@@ -496,23 +496,23 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
     </div>
   </div>
 
-  <div class="quiz-box" id="quiz2">
+  <div class="quiz-box">
     <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Question rapide</div></div></div>
     <div class="quiz-body">
       <div class="quiz-q">Pour modifier le contenu HTML d'un élément ayant <code>id="msg"</code>, on écrit :</div>
       <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,false)"><span class="quiz-opt-letter">A</span><code>document.getElement("msg").text = "…"</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,true)"><span class="quiz-opt-letter">B</span><code>document.getElementById("msg").innerHTML = "…"</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,false)"><span class="quiz-opt-letter">C</span><code>document.getElementById("msg").value = "…"</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,false)"><span class="quiz-opt-letter">D</span><code>getElementById("msg").html = "…"</code></button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span><code>document.getElement("msg").text = "…"</code></button>
+        <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">B</span><code>document.getElementById("msg").innerHTML = "…"</code></button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">C</span><code>document.getElementById("msg").value = "…"</code></button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">D</span><code>getElementById("msg").html = "…"</code></button>
       </div>
       <div class="quiz-feedback" id="quiz2-fb"></div>
     </div>
   </div>
 
   <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(2)">← Opérateurs</button>
-    <button class="btn-next" onclick="goTo(4)">Chaînes &amp; Maths <span class="arrow">→</span></button>
+    <button class="btn-prev">← Opérateurs</button>
+    <button class="btn-next">Chaînes &amp; Maths <span class="arrow">→</span></button>
   </div>
 </div>
 
@@ -520,7 +520,7 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
 <!-- ╔══════════════════════════════════════╗
      ║  PANEL 5 — CHAÎNES & MATHS          ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-4">
+<div class="panel">
 
   <div class="chapter-header">
     <div class="chapter-label">Chapitre 5 · Objets intégrés</div>
@@ -610,8 +610,8 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
   </div>
 
   <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(3)">← Fonctions &amp; DOM</button>
-    <button class="btn-next" onclick="goTo(5)">Tableaux &amp; Dates <span class="arrow">→</span></button>
+    <button class="btn-prev">← Fonctions &amp; DOM</button>
+    <button class="btn-next">Tableaux &amp; Dates <span class="arrow">→</span></button>
   </div>
 </div>
 
@@ -619,7 +619,7 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
 <!-- ╔══════════════════════════════════════╗
      ║  PANEL 6 — TABLEAUX & DATES         ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-5">
+<div class="panel">
 
   <div class="chapter-header">
     <div class="chapter-label">Chapitre 6 · Collections &amp; Temps</div>
@@ -725,8 +725,8 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
   </div>
 
   <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(4)">← Chaînes &amp; Maths</button>
-    <button class="btn-next" onclick="goTo(6)">Événements HTML <span class="arrow">→</span></button>
+    <button class="btn-prev">← Chaînes &amp; Maths</button>
+    <button class="btn-next">Événements HTML <span class="arrow">→</span></button>
   </div>
 </div>
 
@@ -734,7 +734,7 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
 <!-- ╔══════════════════════════════════════╗
      ║  PANEL 7 — ÉVÉNEMENTS HTML          ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-6">
+<div class="panel">
 
   <div class="chapter-header">
     <div class="chapter-label">Chapitre 7 · Réactivité</div>
@@ -818,8 +818,8 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
   </div>
 
   <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(5)">← Tableaux &amp; Dates</button>
-    <button class="btn-next" onclick="goTo(7)">Pratique &amp; Exercices <span class="arrow">→</span></button>
+    <button class="btn-prev">← Tableaux &amp; Dates</button>
+    <button class="btn-next">Pratique &amp; Exercices <span class="arrow">→</span></button>
   </div>
 </div>
 
@@ -827,7 +827,7 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
 <!-- ╔════════════════════════════════════════╗
      ║  PANEL 8 — PRATIQUE & EXERCICES       ║
      ╚════════════════════════════════════════╝ -->
-<div class="panel" id="panel-7">
+<div class="panel">
 
   <div class="chapter-header">
     <div class="chapter-label">Chapitre 8 · Mise en pratique</div>
@@ -837,58 +837,58 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
 
   <!-- Fill in -->
   <div class="sub-heading"><span class="sh-bar"></span>Exercice 1 — Complète le code</div>
-  <div class="fill-ex" id="ex1">
+  <div class="fill-ex">
     <div class="fill-ex-title">Complète les déclarations manquantes <span class="fe-badge">Exercice</span></div>
     <div style="font-family:'Fira Code',monospace;font-size:0.83rem;line-height:2.4;background:var(--code-bg);padding:18px;border-radius:10px;border:1px solid var(--border);">
       <span style="color:#ff9e6d">let</span> nom <span style="color:#ffb3de">=</span> <span style="color:#a8ff78">"Ali"</span>;<br>
       <span style="color:#ff9e6d">let</span> note <span style="color:#ffb3de">=</span> <span style="color:#ffd580">16</span>;<br><br>
       <span style="color:#5a5020">// Afficher dans l'élément id="res"</span><br>
-      <span style="color:#79c0ff">document</span>.<input class="fill-blank" id="ex1-1" style="width:140px" placeholder="???">(<span style="color:#a8ff78">"res"</span>)
-      .<input class="fill-blank" id="ex1-2" style="width:110px" placeholder="???"> <span style="color:#ffb3de">=</span> nom <span style="color:#ffb3de">+</span> <span style="color:#a8ff78">" : "</span> <span style="color:#ffb3de">+</span> note;<br><br>
+      <span style="color:#79c0ff">document</span>.<input class="fill-blank" data-question="1" style="width:140px" placeholder="???">(<span style="color:#a8ff78">"res"</span>)
+      .<input class="fill-blank" data-question="2" style="width:110px" placeholder="???"> <span style="color:#ffb3de">=</span> nom <span style="color:#ffb3de">+</span> <span style="color:#a8ff78">" : "</span> <span style="color:#ffb3de">+</span> note;<br><br>
       <span style="color:#5a5020">// Changer la couleur de l'élément</span><br>
-      <span style="color:#79c0ff">document</span>.getElementById(<span style="color:#a8ff78">"res"</span>).style.<input class="fill-blank" id="ex1-3" style="width:80px" placeholder="???"> <span style="color:#ffb3de">=</span> <span style="color:#a8ff78">"green"</span>;
+      <span style="color:#79c0ff">document</span>.getElementById(<span style="color:#a8ff78">"res"</span>).style.<input class="fill-blank" data-question="3" style="width:80px" placeholder="???"> <span style="color:#ffb3de">=</span> <span style="color:#a8ff78">"green"</span>;
     </div>
-    <button class="fill-check" onclick="checkEx1()">Vérifier</button>
-    <div class="fill-result" id="ex1-result"></div>
+    <button class="fill-check">Vérifier</button>
+    <div class="fill-result"></div>
   </div>
 
   <!-- Quizzes -->
   <div class="sub-heading"><span class="sh-bar"></span>Exercice 2 — Questions de compréhension</div>
 
-  <div class="quiz-box" id="quiz3">
+  <div class="quiz-box">
     <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quelle est la valeur de <code>Math.round(4.5)</code> ?</div></div></div>
     <div class="quiz-body">
       <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,false)"><span class="quiz-opt-letter">A</span>4</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,true)"><span class="quiz-opt-letter">B</span>5</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,false)"><span class="quiz-opt-letter">C</span>4.5</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,false)"><span class="quiz-opt-letter">D</span>NaN</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span>4</button>
+        <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">B</span>5</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">C</span>4.5</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">D</span>NaN</button>
       </div>
       <div class="quiz-feedback" id="quiz3-fb"></div>
     </div>
   </div>
 
-  <div class="quiz-box" id="quiz4">
+  <div class="quiz-box">
     <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quel événement se déclenche en temps réel à chaque frappe dans un champ texte ?</div></div></div>
     <div class="quiz-body">
       <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,false)"><span class="quiz-opt-letter">A</span><code>onchange</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,false)"><span class="quiz-opt-letter">B</span><code>onkeydown</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,true)"><span class="quiz-opt-letter">C</span><code>oninput</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,false)"><span class="quiz-opt-letter">D</span><code>onfocus</code></button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span><code>onchange</code></button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">B</span><code>onkeydown</code></button>
+        <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">C</span><code>oninput</code></button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">D</span><code>onfocus</code></button>
       </div>
       <div class="quiz-feedback" id="quiz4-fb"></div>
     </div>
   </div>
 
-  <div class="quiz-box" id="quiz5">
+  <div class="quiz-box">
     <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quel est l'indice du premier élément d'un tableau JS ?</div></div></div>
     <div class="quiz-body">
       <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,false)"><span class="quiz-opt-letter">A</span>1</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,true)"><span class="quiz-opt-letter">B</span>0</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,false)"><span class="quiz-opt-letter">C</span>-1</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,false)"><span class="quiz-opt-letter">D</span>Dépend du tableau</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span>1</button>
+        <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">B</span>0</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">C</span>-1</button>
+        <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">D</span>Dépend du tableau</button>
       </div>
       <div class="quiz-feedback" id="quiz5-fb"></div>
     </div>
@@ -973,7 +973,7 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
   </div>
 
   <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(6)">← Événements HTML</button>
+    <button class="btn-prev">← Événements HTML</button>
     <a href="04-sql.html" class="btn-next" style="opacity:0.5;">Next - SQL<span class="arrow">→</span></a>
   </div>
 </div>
@@ -981,10 +981,11 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
 </div><!-- /page -->
 
 <footer>
-  JavaScript — Apprendre · Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Yousri Ben Hariz
+  JavaScript — Apprendre · Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Ben Hariz | Mani
 </footer>
 
-  <script src="js/JS_Rappel.js"></script>
+  <script src="js/controles.js"></script>
+  <script src="js/03-javascript.js"></script>
   <script src="js/theme-manager.js"></script>
 </body>
 </html>

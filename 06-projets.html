@@ -1,105 +1,114 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-<meta charset="UTF-8">
-<title>Projets — Bac STI</title>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <title>Projets — Bac STI</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Sora:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
 
-<!-- HEADER -->
-<div class="header">
-  <a href="04-sql.html" class="back-link">← SQL</a>
-  <div class="header-inner">
-    <div class="badge">Bac Sciences Informatique · STI · 2024-2025</div>
-    <h1>Projets Pratiques</h1>
-    <p>Mets en pratique tout ce que tu as appris — du HTML pur jusqu'à l'application web complète avec base de données</p>
-  </div>
-</div>
-
-<!-- LEVEL NAV -->
-<nav class="level-nav">
-  <div class="level-nav-inner">
-    <button class="lnav-btn active" data-level="1" onclick="goToLevel(0)">
-      <span class="lnav-dot"></span>Niveau 1 — HTML + CSS
-    </button>
-    <button class="lnav-btn" data-level="2" onclick="goToLevel(1)">
-      <span class="lnav-dot"></span>Niveau 2 — + JavaScript
-    </button>
-    <button class="lnav-btn" data-level="3" onclick="goToLevel(2)">
-      <span class="lnav-dot"></span>Niveau 3 — + SQL &amp; XAMPP
-    </button>
-    <button class="lnav-btn" data-level="4" onclick="goToLevel(3)">
-      <span class="lnav-dot"></span>Niveau 4 — Application complète
-    </button>
-    <button class="lnav-btn" data-level="5" onclick="goToLevel(4)">
-      <span class="lnav-dot"></span>✦ Au revoir
-    </button>
-  </div>
-</nav>
-
-<div class="page">
-
-<!-- ══════════════════════════════════════
-     LEVEL 1 — HTML + CSS
-══════════════════════════════════════ -->
-<div class="level-panel active" id="level-0">
-
-  <div class="level-header l1">
-    <div class="level-num">🎨</div>
-    <div class="level-info">
-      <h2>Niveau 1 — HTML5 + CSS3</h2>
-      <p>Ces projets utilisent uniquement HTML et CSS. Pas de JavaScript, pas de serveur. L'objectif est de maîtriser la structure et la mise en forme d'une page statique.</p>
-      <div class="level-stack">
-        <span class="stack-chip chip-html">HTML5</span>
-        <span class="stack-chip chip-css">CSS3</span>
-      </div>
+  <!-- HEADER -->
+  <div class="header">
+    <a href="04-sql.html" class="back-link">← SQL</a>
+    <div class="header-inner">
+      <div class="badge">Bac Sciences Informatique · STI · 2024-2025</div>
+      <h1>Projets Pratiques</h1>
+      <p>Mets en pratique tout ce que tu as appris — du HTML pur jusqu'à l'application web complète avec base de données
+      </p>
     </div>
   </div>
 
-  <div class="section-title"><span class="section-icon">①</span>Projets HTML + CSS</div>
-  <div class="info-card">Clique sur <strong>"▶ Voir le code"</strong> pour afficher la correction de chaque projet.</div>
+  <!-- LEVEL NAV -->
+  <nav class="progress-nav">
+    <div class="progress-nav-inner">
+      <button class="pnav-item active" data-level="1">
+        <span class="pnav-num">1</span>Niveau 1 — HTML + CSS
+      </button>
+      <button class="pnav-item" data-level="2">
+        <span class="pnav-num">2</span>Niveau 2 — + JavaScript
+      </button>
+      <button class="pnav-item" data-level="3">
+        <span class="pnav-num">3</span>Niveau 3 — + SQL &amp; XAMPP
+      </button>
+      <button class="pnav-item" data-level="4">
+        <span class="pnav-num">4</span>Niveau 4 — Application complète
+      </button>
+      <button class="pnav-item" data-level="5">
+        <span class="pnav-num">5</span>✦ Au revoir
+      </button>
+    </div>
+  </nav>
 
-  <div class="projects-grid">
+  <div class="page">
 
-    <!-- P1-1 : CV -->
-    <div class="project-card l1">
-      <div class="project-head">
-        <div class="project-icon">📄</div>
-        <div class="project-meta">
-          <div class="project-title">CV Personnel</div>
-          <div class="project-desc">Crée une page de curriculum vitae personnel avec photo, informations, compétences et expériences.</div>
-        </div>
-        <span class="project-diff diff-easy">Facile</span>
-      </div>
-      <div class="project-skills">
-        <span class="skill-tag">Balises sémantiques</span>
-        <span class="skill-tag">Flexbox</span>
-        <span class="skill-tag">Couleurs</span>
-        <span class="skill-tag">Typographie</span>
-      </div>
-      <div class="project-objectives">
-        <div class="obj-label">Objectifs</div>
-        <ul class="obj-list">
-          <li>Utiliser les balises sémantiques : header, main, section, aside, footer</li>
-          <li>Créer une mise en page à deux colonnes avec Flexbox</li>
-          <li>Styliser titres, listes et informations de contact</li>
-          <li>Ajouter une photo avec border-radius et box-shadow</li>
-        </ul>
-      </div>
-      <div class="project-code-section">
-        <button class="show-code-btn" onclick="toggleCode(this)">
-          ▶ Voir le code — Correction
-          <span class="btn-arrow">▼</span>
-        </button>
-        <div class="code-reveal">
-          <div class="code-tabs">
-            <button class="code-tab-btn active" onclick="switchTab(this,'cv-html')">index.html</button>
-            <button class="code-tab-btn" onclick="switchTab(this,'cv-css')">style.css</button>
+    <!-- ══════════════════════════════════════
+     LEVEL 1 — HTML + CSS
+══════════════════════════════════════ -->
+    <div class="panel active">
+
+      <div class="level-header l1">
+        <div class="level-num">🎨</div>
+        <div class="level-info">
+          <h2>Niveau 1 — HTML5 + CSS3</h2>
+          <p>Ces projets utilisent uniquement HTML et CSS. Pas de JavaScript, pas de serveur. L'objectif est de
+            maîtriser la structure et la mise en forme d'une page statique.</p>
+          <div class="level-stack">
+            <span class="stack-chip chip-html">HTML5</span>
+            <span class="stack-chip chip-css">CSS3</span>
           </div>
-          <div id="cv-html" class="code-pane active">
-            <div class="code-block"><pre><span class="cm">&lt;!-- index.html --&gt;</span>
+        </div>
+      </div>
+
+      <div class="section-title"><span class="section-icon">①</span>Projets HTML + CSS</div>
+      <div class="info-card">Clique sur <strong>"▶ Voir le code"</strong> pour afficher la correction de chaque projet.
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- P1-1 : CV -->
+        <div class="project-card l1">
+          <div class="project-head">
+            <div class="project-icon">📄</div>
+            <div class="project-meta">
+              <div class="project-title">CV Personnel</div>
+              <div class="project-desc">Crée une page de curriculum vitae personnel avec photo, informations,
+                compétences et expériences.</div>
+            </div>
+            <span class="project-diff diff-easy">Facile</span>
+          </div>
+          <div class="project-skills">
+            <span class="skill-tag">Balises sémantiques</span>
+            <span class="skill-tag">Flexbox</span>
+            <span class="skill-tag">Couleurs</span>
+            <span class="skill-tag">Typographie</span>
+          </div>
+          <div class="project-objectives">
+            <div class="obj-label">Objectifs</div>
+            <ul class="obj-list">
+              <li>Utiliser les balises sémantiques : header, main, section, aside, footer</li>
+              <li>Créer une mise en page à deux colonnes avec Flexbox</li>
+              <li>Styliser titres, listes et informations de contact</li>
+              <li>Ajouter une photo avec border-radius et box-shadow</li>
+            </ul>
+          </div>
+          <div class="project-code-section">
+            <button class="show-code-btn">
+              ▶ Voir le code — Correction
+              <span class="btn-arrow">▼</span>
+            </button>
+            <div class="code-reveal">
+              <div class="code-tabs">
+                <button class="code-tab-btn active">index.html</button>
+                <button class="code-tab-btn">style.css</button>
+              </div>
+              <div class="code-pane active">
+                <div class="code-block">
+                  <pre><span class="cm">&lt;!-- index.html --&gt;</span>
 <span class="ht">&lt;!DOCTYPE html&gt;</span>
 <span class="ht">&lt;html</span> <span class="ha">lang</span>=<span class="hv">"fr"</span><span class="ht">&gt;</span>
 <span class="ht">&lt;head&gt;</span>
@@ -145,10 +154,12 @@
     <span class="ht">&lt;/main&gt;</span>
 
   <span class="ht">&lt;/div&gt;</span>
-<span class="ht">&lt;/body&gt;&lt;/html&gt;</span></pre></div>
-          </div>
-          <div id="cv-css" class="code-pane">
-            <div class="code-block"><pre><span class="cm">/* style.css */</span>
+<span class="ht">&lt;/body&gt;&lt;/html&gt;</span></pre>
+                </div>
+              </div>
+              <div class="code-pane">
+                <div class="code-block">
+                  <pre><span class="cm">/* style.css */</span>
 <span class="cs">*</span> { <span class="cp">box-sizing</span>: <span class="cv">border-box</span>; <span class="cp">margin</span>: <span class="cv">0</span>; <span class="cp">padding</span>: <span class="cv">0</span>; }
 <span class="cs">body</span> { <span class="cp">font-family</span>: <span class="cv">Arial, sans-serif</span>; <span class="cp">background</span>: <span class="cv">#f0f0f0</span>; }
 
@@ -189,49 +200,52 @@
   <span class="cp">padding-left</span>: <span class="cv">10px</span>;
   <span class="cp">margin</span>: <span class="cv">20px 0 10px</span>;
 }
-<span class="cs">.col-droite p</span> { <span class="cp">font-size</span>: <span class="cv">0.88rem</span>; <span class="cp">color</span>: <span class="cv">#555</span>; <span class="cp">line-height</span>: <span class="cv">1.6</span>; }</pre></div>
+<span class="cs">.col-droite p</span> { <span class="cp">font-size</span>: <span class="cv">0.88rem</span>; <span class="cp">color</span>: <span class="cv">#555</span>; <span class="cp">line-height</span>: <span class="cv">1.6</span>; }</pre>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- P1-2 : Page produit -->
-    <div class="project-card l1">
-      <div class="project-head">
-        <div class="project-icon">🛒</div>
-        <div class="project-meta">
-          <div class="project-title">Page Produit</div>
-          <div class="project-desc">Crée une page de présentation d'un produit (téléphone, livre, chaussure…) avec image, description, prix et un bouton stylisé.</div>
-        </div>
-        <span class="project-diff diff-easy">Facile</span>
-      </div>
-      <div class="project-skills">
-        <span class="skill-tag">Box model</span>
-        <span class="skill-tag">Border-radius</span>
-        <span class="skill-tag">Hover</span>
-        <span class="skill-tag">Grid</span>
-      </div>
-      <div class="project-objectives">
-        <div class="obj-label">Objectifs</div>
-        <ul class="obj-list">
-          <li>Créer une carte produit avec image, titre, prix et description</li>
-          <li>Utiliser CSS Grid pour aligner plusieurs cartes</li>
-          <li>Styliser un bouton avec :hover et transition</li>
-          <li>Gérer les espaces avec padding et margin</li>
-        </ul>
-      </div>
-      <div class="project-code-section">
-        <button class="show-code-btn" onclick="toggleCode(this)">
-          ▶ Voir le code — Correction
-          <span class="btn-arrow">▼</span>
-        </button>
-        <div class="code-reveal">
-          <div class="code-tabs">
-            <button class="code-tab-btn active" onclick="switchTab(this,'prod-html')">index.html</button>
-            <button class="code-tab-btn" onclick="switchTab(this,'prod-css')">style.css</button>
+        <!-- P1-2 : Page produit -->
+        <div class="project-card l1">
+          <div class="project-head">
+            <div class="project-icon">🛒</div>
+            <div class="project-meta">
+              <div class="project-title">Page Produit</div>
+              <div class="project-desc">Crée une page de présentation d'un produit (téléphone, livre, chaussure…) avec
+                image, description, prix et un bouton stylisé.</div>
+            </div>
+            <span class="project-diff diff-easy">Facile</span>
           </div>
-          <div id="prod-html" class="code-pane active">
-            <div class="code-block"><pre><span class="ht">&lt;body&gt;</span>
+          <div class="project-skills">
+            <span class="skill-tag">Box model</span>
+            <span class="skill-tag">Border-radius</span>
+            <span class="skill-tag">Hover</span>
+            <span class="skill-tag">Grid</span>
+          </div>
+          <div class="project-objectives">
+            <div class="obj-label">Objectifs</div>
+            <ul class="obj-list">
+              <li>Créer une carte produit avec image, titre, prix et description</li>
+              <li>Utiliser CSS Grid pour aligner plusieurs cartes</li>
+              <li>Styliser un bouton avec :hover et transition</li>
+              <li>Gérer les espaces avec padding et margin</li>
+            </ul>
+          </div>
+          <div class="project-code-section">
+            <button class="show-code-btn">
+              ▶ Voir le code — Correction
+              <span class="btn-arrow">▼</span>
+            </button>
+            <div class="code-reveal">
+              <div class="code-tabs">
+                <button class="code-tab-btn active">index.html</button>
+                <button class="code-tab-btn">style.css</button>
+              </div>
+              <div class="code-pane active">
+                <div class="code-block">
+                  <pre><span class="ht">&lt;body&gt;</span>
   <span class="ht">&lt;h1</span> <span class="ha">class</span>=<span class="hv">"titre-page"</span><span class="ht">&gt;</span>Notre Catalogue<span class="ht">&lt;/h1&gt;</span>
   <span class="ht">&lt;div</span> <span class="ha">class</span>=<span class="hv">"catalogue"</span><span class="ht">&gt;</span>
 
@@ -248,10 +262,12 @@
     <span class="cm">&lt;!-- Répéter pour d'autres produits --&gt;</span>
 
   <span class="ht">&lt;/div&gt;</span>
-<span class="ht">&lt;/body&gt;</span></pre></div>
-          </div>
-          <div id="prod-css" class="code-pane">
-            <div class="code-block"><pre><span class="cs">.titre-page</span> { <span class="cp">text-align</span>: <span class="cv">center</span>; <span class="cp">padding</span>: <span class="cv">24px</span>; <span class="cp">color</span>: <span class="cv">#333</span>; }
+<span class="ht">&lt;/body&gt;</span></pre>
+                </div>
+              </div>
+              <div class="code-pane">
+                <div class="code-block">
+                  <pre><span class="cs">.titre-page</span> { <span class="cp">text-align</span>: <span class="cv">center</span>; <span class="cp">padding</span>: <span class="cv">24px</span>; <span class="cp">color</span>: <span class="cv">#333</span>; }
 
 <span class="cs">.catalogue</span> {
   <span class="cp">display</span>: <span class="cv">grid</span>;
@@ -286,75 +302,80 @@
   <span class="cp">cursor</span>: <span class="cv">pointer</span>; <span class="cp">font-size</span>: <span class="cv">0.9rem</span>;
   <span class="cp">transition</span>: <span class="cv">background 0.2s</span>;
 }
-<span class="cs">.btn-acheter:hover</span> { <span class="cp">background</span>: <span class="cv">#145018</span>; }</pre></div>
+<span class="cs">.btn-acheter:hover</span> { <span class="cp">background</span>: <span class="cv">#145018</span>; }</pre>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+
+      </div><!-- /projects-grid -->
     </div>
 
-  </div><!-- /projects-grid -->
-</div>
 
-
-<!-- ══════════════════════════════════════
+    <!-- ══════════════════════════════════════
      LEVEL 2 — HTML + CSS + JS
 ══════════════════════════════════════ -->
-<div class="level-panel" id="level-1">
+    <div class="panel">
 
-  <div class="level-header l2">
-    <div class="level-num">⚡</div>
-    <div class="level-info">
-      <h2>Niveau 2 — HTML + CSS + JavaScript</h2>
-      <p>Ces projets ajoutent l'interactivité avec JavaScript : réaction aux clics, calculs en direct, validation de formulaires, manipulation du DOM.</p>
-      <div class="level-stack">
-        <span class="stack-chip chip-html">HTML5</span>
-        <span class="stack-chip chip-css">CSS3</span>
-        <span class="stack-chip chip-js">JavaScript</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-title"><span class="section-icon">②</span>Projets HTML + CSS + JavaScript</div>
-  <div class="info-card">Clique sur <strong>"▶ Voir le code"</strong> pour afficher la correction de chaque projet.</div>
-
-  <div class="projects-grid">
-
-    <!-- P2-1 : Calculatrice -->
-    <div class="project-card l2">
-      <div class="project-head">
-        <div class="project-icon">🧮</div>
-        <div class="project-meta">
-          <div class="project-title">Calculatrice de notes</div>
-          <div class="project-desc">L'élève saisit ses notes, le programme calcule automatiquement la moyenne et affiche la mention correspondante.</div>
-        </div>
-        <span class="project-diff diff-easy">Facile</span>
-      </div>
-      <div class="project-skills">
-        <span class="skill-tag">getElementById</span>
-        <span class="skill-tag">innerHTML</span>
-        <span class="skill-tag">Calculs JS</span>
-        <span class="skill-tag">Conditions if/else</span>
-      </div>
-      <div class="project-objectives">
-        <div class="obj-label">Objectifs</div>
-        <ul class="obj-list">
-          <li>Récupérer les valeurs de plusieurs champs input avec <code>value</code></li>
-          <li>Convertir en nombre avec <code>Number()</code> ou <code>parseFloat()</code></li>
-          <li>Calculer la moyenne et l'afficher avec <code>innerHTML</code></li>
-          <li>Afficher la mention selon la note avec if/else if</li>
-        </ul>
-      </div>
-      <div class="project-code-section">
-        <button class="show-code-btn" onclick="toggleCode(this)">
-          ▶ Voir le code — Correction
-          <span class="btn-arrow">▼</span>
-        </button>
-        <div class="code-reveal">
-          <div class="code-tabs">
-            <button class="code-tab-btn active" onclick="switchTab(this,'calc-html')">index.html</button>
+      <div class="level-header l2">
+        <div class="level-num">⚡</div>
+        <div class="level-info">
+          <h2>Niveau 2 — HTML + CSS + JavaScript</h2>
+          <p>Ces projets ajoutent l'interactivité avec JavaScript : réaction aux clics, calculs en direct, validation de
+            formulaires, manipulation du DOM.</p>
+          <div class="level-stack">
+            <span class="stack-chip chip-html">HTML5</span>
+            <span class="stack-chip chip-css">CSS3</span>
+            <span class="stack-chip chip-js">JavaScript</span>
           </div>
-          <div id="calc-html" class="code-pane active">
-            <div class="code-block"><pre><span class="ht">&lt;!DOCTYPE html&gt;&lt;html</span> <span class="ha">lang</span>=<span class="hv">"fr"</span><span class="ht">&gt;</span>
+        </div>
+      </div>
+
+      <div class="section-title"><span class="section-icon">②</span>Projets HTML + CSS + JavaScript</div>
+      <div class="info-card">Clique sur <strong>"▶ Voir le code"</strong> pour afficher la correction de chaque projet.
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- P2-1 : Calculatrice -->
+        <div class="project-card l2">
+          <div class="project-head">
+            <div class="project-icon">🧮</div>
+            <div class="project-meta">
+              <div class="project-title">Calculatrice de notes</div>
+              <div class="project-desc">L'élève saisit ses notes, le programme calcule automatiquement la moyenne et
+                affiche la mention correspondante.</div>
+            </div>
+            <span class="project-diff diff-easy">Facile</span>
+          </div>
+          <div class="project-skills">
+            <span class="skill-tag">getElementById</span>
+            <span class="skill-tag">innerHTML</span>
+            <span class="skill-tag">Calculs JS</span>
+            <span class="skill-tag">Conditions if/else</span>
+          </div>
+          <div class="project-objectives">
+            <div class="obj-label">Objectifs</div>
+            <ul class="obj-list">
+              <li>Récupérer les valeurs de plusieurs champs input avec <code>value</code></li>
+              <li>Convertir en nombre avec <code>Number()</code> ou <code>parseFloat()</code></li>
+              <li>Calculer la moyenne et l'afficher avec <code>innerHTML</code></li>
+              <li>Afficher la mention selon la note avec if/else if</li>
+            </ul>
+          </div>
+          <div class="project-code-section">
+            <button class="show-code-btn">
+              ▶ Voir le code — Correction
+              <span class="btn-arrow">▼</span>
+            </button>
+            <div class="code-reveal">
+              <div class="code-tabs">
+                <button class="code-tab-btn active">index.html</button>
+              </div>
+              <div class="code-pane active">
+                <div class="code-block">
+                  <pre><span class="ht">&lt;!DOCTYPE html&gt;&lt;html</span> <span class="ha">lang</span>=<span class="hv">"fr"</span><span class="ht">&gt;</span>
 <span class="ht">&lt;head&gt;&lt;meta</span> <span class="ha">charset</span>=<span class="hv">"UTF-8"</span><span class="ht">&gt;&lt;title&gt;</span>Calculatrice<span class="ht">&lt;/title&gt;</span>
 <span class="ht">&lt;style&gt;</span>
   <span class="cs">body</span>   { <span class="cp">font-family</span>: <span class="cv">Arial</span>; <span class="cp">background</span>: <span class="cv">#f5f5f5</span>; <span class="cp">display</span>: <span class="cv">flex</span>; <span class="cp">justify-content</span>: <span class="cv">center</span>; <span class="cp">padding</span>: <span class="cv">40px 20px</span>; }
@@ -393,48 +414,51 @@
   el.style.display = <span class="js">"block"</span>;
   el.innerHTML = <span class="js">"Moyenne : "</span> + moy.toFixed(<span class="jn">2</span>) + <span class="js">"/20 — "</span> + mention;
 }
-<span class="ht">&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</span></pre></div>
+<span class="ht">&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</span></pre>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- P2-2 : Formulaire validé -->
-    <div class="project-card l2">
-      <div class="project-head">
-        <div class="project-icon">📝</div>
-        <div class="project-meta">
-          <div class="project-title">Formulaire d'inscription validé</div>
-          <div class="project-desc">Un formulaire d'inscription avec validation JavaScript côté client : champs obligatoires, email, mot de passe confirmé.</div>
-        </div>
-        <span class="project-diff diff-medium">Moyen</span>
-      </div>
-      <div class="project-skills">
-        <span class="skill-tag">onsubmit</span>
-        <span class="skill-tag">Validation</span>
-        <span class="skill-tag">isNaN()</span>
-        <span class="skill-tag">Messages d'erreur</span>
-      </div>
-      <div class="project-objectives">
-        <div class="obj-label">Objectifs</div>
-        <ul class="obj-list">
-          <li>Intercepter la soumission du formulaire avec <code>onsubmit="return valider()"</code></li>
-          <li>Vérifier que les champs ne sont pas vides</li>
-          <li>Vérifier que les deux mots de passe correspondent</li>
-          <li>Afficher les messages d'erreur en rouge ou un message de succès</li>
-        </ul>
-      </div>
-      <div class="project-code-section">
-        <button class="show-code-btn" onclick="toggleCode(this)">
-          ▶ Voir le code — Correction
-          <span class="btn-arrow">▼</span>
-        </button>
-        <div class="code-reveal">
-          <div class="code-tabs">
-            <button class="code-tab-btn active" onclick="switchTab(this,'form-html')">index.html</button>
+        <!-- P2-2 : Formulaire validé -->
+        <div class="project-card l2">
+          <div class="project-head">
+            <div class="project-icon">📝</div>
+            <div class="project-meta">
+              <div class="project-title">Formulaire d'inscription validé</div>
+              <div class="project-desc">Un formulaire d'inscription avec validation JavaScript côté client : champs
+                obligatoires, email, mot de passe confirmé.</div>
+            </div>
+            <span class="project-diff diff-medium">Moyen</span>
           </div>
-          <div id="form-html" class="code-pane active">
-            <div class="code-block"><pre><span class="ht">&lt;form</span> <span class="ha">onsubmit</span>=<span class="hv">"return valider()"</span><span class="ht">&gt;</span>
+          <div class="project-skills">
+            <span class="skill-tag">onsubmit</span>
+            <span class="skill-tag">Validation</span>
+            <span class="skill-tag">isNaN()</span>
+            <span class="skill-tag">Messages d'erreur</span>
+          </div>
+          <div class="project-objectives">
+            <div class="obj-label">Objectifs</div>
+            <ul class="obj-list">
+              <li>Intercepter la soumission du formulaire avec <code>onsubmit="return valider()"</code></li>
+              <li>Vérifier que les champs ne sont pas vides</li>
+              <li>Vérifier que les deux mots de passe correspondent</li>
+              <li>Afficher les messages d'erreur en rouge ou un message de succès</li>
+            </ul>
+          </div>
+          <div class="project-code-section">
+            <button class="show-code-btn">
+              ▶ Voir le code — Correction
+              <span class="btn-arrow">▼</span>
+            </button>
+            <div class="code-reveal">
+              <div class="code-tabs">
+                <button class="code-tab-btn active">index.html</button>
+              </div>
+              <div class="code-pane active">
+                <div class="code-block">
+                  <pre><span class="ht">&lt;form</span> <span class="ha">onsubmit</span>=<span class="hv">"return valider()"</span><span class="ht">&gt;</span>
   <span class="ht">&lt;input</span> <span class="ha">type</span>=<span class="hv">"text"</span>     <span class="ha">id</span>=<span class="hv">"nom"</span>   <span class="ha">placeholder</span>=<span class="hv">"Nom complet"</span><span class="ht">&gt;</span>
   <span class="ht">&lt;input</span> <span class="ha">type</span>=<span class="hv">"email"</span>    <span class="ha">id</span>=<span class="hv">"email"</span> <span class="ha">placeholder</span>=<span class="hv">"Email"</span><span class="ht">&gt;</span>
   <span class="ht">&lt;input</span> <span class="ha">type</span>=<span class="hv">"password"</span> <span class="ha">id</span>=<span class="hv">"pass1"</span> <span class="ha">placeholder</span>=<span class="hv">"Mot de passe"</span><span class="ht">&gt;</span>
@@ -465,76 +489,81 @@
   msg.style.color = <span class="js">"green"</span>;
   <span class="jk">return false</span>; <span class="cm">// empêche rechargement pour démo</span>
 }
-<span class="ht">&lt;/script&gt;</span></pre></div>
+<span class="ht">&lt;/script&gt;</span></pre>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+
       </div>
     </div>
 
-  </div>
-</div>
 
-
-<!-- ══════════════════════════════════════
+    <!-- ══════════════════════════════════════
      LEVEL 3 — + SQL & XAMPP
 ══════════════════════════════════════ -->
-<div class="level-panel" id="level-2">
+    <div class="panel">
 
-  <div class="level-header l3">
-    <div class="level-num">🗄️</div>
-    <div class="level-info">
-      <h2>Niveau 3 — SQL &amp; XAMPP (Base de données)</h2>
-      <p>Ces projets concernent la conception et la manipulation d'une base de données MySQL via phpMyAdmin. Pas encore de PHP — on travaille directement en SQL.</p>
-      <div class="level-stack">
-        <span class="stack-chip chip-xampp">XAMPP</span>
-        <span class="stack-chip chip-sql">SQL / MySQL</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-title"><span class="section-icon">③</span>Projets SQL &amp; Base de données</div>
-  <div class="info-card">Ces projets se réalisent dans <strong>phpMyAdmin</strong> (ou directement dans le terminal MySQL). Clique sur <strong>"▶ Voir le code"</strong> pour la correction.</div>
-
-  <div class="projects-grid">
-
-    <!-- P3-1 : Bibliothèque -->
-    <div class="project-card l3">
-      <div class="project-head">
-        <div class="project-icon">📚</div>
-        <div class="project-meta">
-          <div class="project-title">Base de données Bibliothèque</div>
-          <div class="project-desc">Conçois et crée une base de données pour gérer les livres et auteurs d'une bibliothèque.</div>
-        </div>
-        <span class="project-diff diff-medium">Moyen</span>
-      </div>
-      <div class="project-skills">
-        <span class="skill-tag">CREATE TABLE</span>
-        <span class="skill-tag">FOREIGN KEY</span>
-        <span class="skill-tag">INSERT INTO</span>
-        <span class="skill-tag">SELECT + JOIN</span>
-      </div>
-      <div class="project-objectives">
-        <div class="obj-label">Objectifs</div>
-        <ul class="obj-list">
-          <li>Créer deux tables liées : <code>auteur</code> et <code>livre</code></li>
-          <li>Définir les types, contraintes et clé étrangère</li>
-          <li>Insérer des enregistrements de test</li>
-          <li>Écrire des requêtes SELECT avec jointure, filtre et tri</li>
-        </ul>
-      </div>
-      <div class="project-code-section">
-        <button class="show-code-btn" onclick="toggleCode(this)">
-          ▶ Voir le code — Correction
-          <span class="btn-arrow">▼</span>
-        </button>
-        <div class="code-reveal">
-          <div class="code-tabs">
-            <button class="code-tab-btn active" onclick="switchTab(this,'bib-create')">CREATE</button>
-            <button class="code-tab-btn" onclick="switchTab(this,'bib-insert')">INSERT</button>
-            <button class="code-tab-btn" onclick="switchTab(this,'bib-select')">SELECT</button>
+      <div class="level-header l3">
+        <div class="level-num">🗄️</div>
+        <div class="level-info">
+          <h2>Niveau 3 — SQL &amp; XAMPP (Base de données)</h2>
+          <p>Ces projets concernent la conception et la manipulation d'une base de données MySQL via phpMyAdmin. Pas
+            encore de PHP — on travaille directement en SQL.</p>
+          <div class="level-stack">
+            <span class="stack-chip chip-xampp">XAMPP</span>
+            <span class="stack-chip chip-sql">SQL / MySQL</span>
           </div>
-          <div id="bib-create" class="code-pane active">
-            <div class="code-block"><pre><span class="cm">-- Créer la base</span>
+        </div>
+      </div>
+
+      <div class="section-title"><span class="section-icon">③</span>Projets SQL &amp; Base de données</div>
+      <div class="info-card">Ces projets se réalisent dans <strong>phpMyAdmin</strong> (ou directement dans le terminal
+        MySQL). Clique sur <strong>"▶ Voir le code"</strong> pour la correction.</div>
+
+      <div class="projects-grid">
+
+        <!-- P3-1 : Bibliothèque -->
+        <div class="project-card l3">
+          <div class="project-head">
+            <div class="project-icon">📚</div>
+            <div class="project-meta">
+              <div class="project-title">Base de données Bibliothèque</div>
+              <div class="project-desc">Conçois et crée une base de données pour gérer les livres et auteurs d'une
+                bibliothèque.</div>
+            </div>
+            <span class="project-diff diff-medium">Moyen</span>
+          </div>
+          <div class="project-skills">
+            <span class="skill-tag">CREATE TABLE</span>
+            <span class="skill-tag">FOREIGN KEY</span>
+            <span class="skill-tag">INSERT INTO</span>
+            <span class="skill-tag">SELECT + JOIN</span>
+          </div>
+          <div class="project-objectives">
+            <div class="obj-label">Objectifs</div>
+            <ul class="obj-list">
+              <li>Créer deux tables liées : <code>auteur</code> et <code>livre</code></li>
+              <li>Définir les types, contraintes et clé étrangère</li>
+              <li>Insérer des enregistrements de test</li>
+              <li>Écrire des requêtes SELECT avec jointure, filtre et tri</li>
+            </ul>
+          </div>
+          <div class="project-code-section">
+            <button class="show-code-btn">
+              ▶ Voir le code — Correction
+              <span class="btn-arrow">▼</span>
+            </button>
+            <div class="code-reveal">
+              <div class="code-tabs">
+                <button class="code-tab-btn active">CREATE</button>
+                <button class="code-tab-btn">INSERT</button>
+                <button class="code-tab-btn">SELECT</button>
+              </div>
+              <div class="code-pane active">
+                <div class="code-block">
+                  <pre><span class="cm">-- Créer la base</span>
 <span class="sq">CREATE DATABASE</span> <span class="st">bibliotheque</span>;
 
 <span class="cm">-- Table auteur</span>
@@ -554,10 +583,12 @@
   <span class="sq">FOREIGN KEY</span> (<span class="st">id_auteur</span>)
     <span class="sq">REFERENCES</span> <span class="st">auteur</span>(<span class="st">id_auteur</span>)
     <span class="sq">ON DELETE CASCADE</span>
-);</pre></div>
-          </div>
-          <div id="bib-insert" class="code-pane">
-            <div class="code-block"><pre><span class="sq">INSERT INTO</span> <span class="st">auteur</span> (<span class="st">nom</span>, <span class="st">nationalite</span>) <span class="sq">VALUES</span>
+);</pre>
+                </div>
+              </div>
+              <div class="code-pane">
+                <div class="code-block">
+                  <pre><span class="sq">INSERT INTO</span> <span class="st">auteur</span> (<span class="st">nom</span>, <span class="st">nationalite</span>) <span class="sq">VALUES</span>
   (<span class="sv">'Tahar Ben Jelloun'</span>, <span class="sv">'Marocain'</span>),
   (<span class="sv">'Albert Camus'</span>,      <span class="sv">'Français'</span>),
   (<span class="sv">'Mahmoud Darwich'</span>,   <span class="sv">'Palestinien'</span>);
@@ -566,10 +597,12 @@
   (<span class="sv">'La Nuit Sacrée'</span>,    <span class="sn">1987</span>, <span class="sv">'Roman'</span>,  <span class="sn">1</span>),
   (<span class="sv">'L\'Étranger'</span>,        <span class="sn">1942</span>, <span class="sv">'Roman'</span>,  <span class="sn">2</span>),
   (<span class="sv">'La Peste'</span>,          <span class="sn">1947</span>, <span class="sv">'Roman'</span>,  <span class="sn">2</span>),
-  (<span class="sv">'Journal d\'un arbre'</span>, <span class="sn">1973</span>, <span class="sv">'Poésie'</span>, <span class="sn">3</span>);</pre></div>
-          </div>
-          <div id="bib-select" class="code-pane">
-            <div class="code-block"><pre><span class="cm">-- Tous les livres avec le nom de l'auteur</span>
+  (<span class="sv">'Journal d\'un arbre'</span>, <span class="sn">1973</span>, <span class="sv">'Poésie'</span>, <span class="sn">3</span>);</pre>
+                </div>
+              </div>
+              <div class="code-pane">
+                <div class="code-block">
+                  <pre><span class="cm">-- Tous les livres avec le nom de l'auteur</span>
 <span class="sq">SELECT</span>   <span class="st">l</span>.<span class="st">titre</span>, <span class="st">l</span>.<span class="st">annee</span>, <span class="st">a</span>.<span class="st">nom</span>
 <span class="sq">FROM</span>     <span class="st">livre</span> <span class="sq">AS</span> <span class="st">l</span>, <span class="st">auteur</span> <span class="sq">AS</span> <span class="st">a</span>
 <span class="sq">WHERE</span>    <span class="st">l</span>.<span class="st">id_auteur</span> = <span class="st">a</span>.<span class="st">id_auteur</span>
@@ -585,49 +618,52 @@
 <span class="sq">SELECT</span>   <span class="st">a</span>.<span class="st">nom</span>, <span class="sq">COUNT</span>(<span class="st">l</span>.<span class="st">id_livre</span>) <span class="sq">AS</span> <span class="sv">"Nb livres"</span>
 <span class="sq">FROM</span>     <span class="st">livre</span> <span class="sq">AS</span> <span class="st">l</span>, <span class="st">auteur</span> <span class="sq">AS</span> <span class="st">a</span>
 <span class="sq">WHERE</span>    <span class="st">l</span>.<span class="st">id_auteur</span> = <span class="st">a</span>.<span class="st">id_auteur</span>
-<span class="sq">GROUP BY</span> <span class="st">a</span>.<span class="st">nom</span>;</pre></div>
+<span class="sq">GROUP BY</span> <span class="st">a</span>.<span class="st">nom</span>;</pre>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- P3-2 : Gestion école -->
-    <div class="project-card l3">
-      <div class="project-head">
-        <div class="project-icon">🏫</div>
-        <div class="project-meta">
-          <div class="project-title">Gestion des élèves</div>
-          <div class="project-desc">Base de données scolaire : classes, élèves et notes avec requêtes de statistiques par classe.</div>
-        </div>
-        <span class="project-diff diff-hard">Difficile</span>
-      </div>
-      <div class="project-skills">
-        <span class="skill-tag">Relations PK/FK</span>
-        <span class="skill-tag">AVG / MAX / MIN</span>
-        <span class="skill-tag">GROUP BY + HAVING</span>
-        <span class="skill-tag">ORDER BY</span>
-      </div>
-      <div class="project-objectives">
-        <div class="obj-label">Objectifs</div>
-        <ul class="obj-list">
-          <li>Créer 3 tables liées : classe, eleve, note</li>
-          <li>Calculer la moyenne, le max et le min par classe</li>
-          <li>Lister les élèves admis (moyenne ≥ 10)</li>
-          <li>Trouver les classes avec une moyenne générale ≥ 12</li>
-        </ul>
-      </div>
-      <div class="project-code-section">
-        <button class="show-code-btn" onclick="toggleCode(this)">
-          ▶ Voir le code — Correction
-          <span class="btn-arrow">▼</span>
-        </button>
-        <div class="code-reveal">
-          <div class="code-tabs">
-            <button class="code-tab-btn active" onclick="switchTab(this,'ec-create')">CREATE</button>
-            <button class="code-tab-btn" onclick="switchTab(this,'ec-stats')">Statistiques</button>
+        <!-- P3-2 : Gestion école -->
+        <div class="project-card l3">
+          <div class="project-head">
+            <div class="project-icon">🏫</div>
+            <div class="project-meta">
+              <div class="project-title">Gestion des élèves</div>
+              <div class="project-desc">Base de données scolaire : classes, élèves et notes avec requêtes de
+                statistiques par classe.</div>
+            </div>
+            <span class="project-diff diff-hard">Difficile</span>
           </div>
-          <div id="ec-create" class="code-pane active">
-            <div class="code-block"><pre><span class="sq">CREATE TABLE</span> <span class="st">classe</span> (
+          <div class="project-skills">
+            <span class="skill-tag">Relations PK/FK</span>
+            <span class="skill-tag">AVG / MAX / MIN</span>
+            <span class="skill-tag">GROUP BY + HAVING</span>
+            <span class="skill-tag">ORDER BY</span>
+          </div>
+          <div class="project-objectives">
+            <div class="obj-label">Objectifs</div>
+            <ul class="obj-list">
+              <li>Créer 3 tables liées : classe, eleve, note</li>
+              <li>Calculer la moyenne, le max et le min par classe</li>
+              <li>Lister les élèves admis (moyenne ≥ 10)</li>
+              <li>Trouver les classes avec une moyenne générale ≥ 12</li>
+            </ul>
+          </div>
+          <div class="project-code-section">
+            <button class="show-code-btn">
+              ▶ Voir le code — Correction
+              <span class="btn-arrow">▼</span>
+            </button>
+            <div class="code-reveal">
+              <div class="code-tabs">
+                <button class="code-tab-btn active">CREATE</button>
+                <button class="code-tab-btn">Statistiques</button>
+              </div>
+              <div class="code-pane active">
+                <div class="code-block">
+                  <pre><span class="sq">CREATE TABLE</span> <span class="st">classe</span> (
   <span class="st">id_classe</span> <span class="sq">INT PRIMARY KEY AUTO_INCREMENT</span>,
   <span class="st">libelle</span>   <span class="sq">VARCHAR</span>(<span class="sn">30</span>) <span class="sq">NOT NULL</span>
 );
@@ -646,10 +682,12 @@
   <span class="st">valeur</span>    <span class="sq">DECIMAL</span>(<span class="sn">4</span>,<span class="sn">2</span>) <span class="sq">CHECK</span> (<span class="st">valeur</span> <span class="sq">BETWEEN</span> <span class="sn">0</span> <span class="sq">AND</span> <span class="sn">20</span>),
   <span class="st">id_eleve</span>  <span class="sq">INT</span>,
   <span class="sq">FOREIGN KEY</span> (<span class="st">id_eleve</span>) <span class="sq">REFERENCES</span> <span class="st">eleve</span>(<span class="st">id_eleve</span>)
-);</pre></div>
-          </div>
-          <div id="ec-stats" class="code-pane">
-            <div class="code-block"><pre><span class="cm">-- Moyenne par élève</span>
+);</pre>
+                </div>
+              </div>
+              <div class="code-pane">
+                <div class="code-block">
+                  <pre><span class="cm">-- Moyenne par élève</span>
 <span class="sq">SELECT</span>   <span class="st">e</span>.<span class="st">nom</span>, <span class="st">e</span>.<span class="st">prenom</span>, <span class="sq">AVG</span>(<span class="st">n</span>.<span class="st">valeur</span>) <span class="sq">AS</span> <span class="sv">"Moyenne"</span>
 <span class="sq">FROM</span>     <span class="st">eleve</span> <span class="st">e</span>, <span class="st">note</span> <span class="st">n</span>
 <span class="sq">WHERE</span>    <span class="st">e</span>.<span class="st">id_eleve</span> = <span class="st">n</span>.<span class="st">id_eleve</span>
@@ -666,89 +704,96 @@
 <span class="sq">WHERE</span>    <span class="st">c</span>.<span class="st">id_classe</span> = <span class="st">e</span>.<span class="st">id_classe</span>
 <span class="sq">AND</span>      <span class="st">e</span>.<span class="st">id_eleve</span>  = <span class="st">n</span>.<span class="st">id_eleve</span>
 <span class="sq">GROUP BY</span> <span class="st">c</span>.<span class="st">id_classe</span>
-<span class="sq">HAVING</span>   <span class="sq">AVG</span>(<span class="st">n</span>.<span class="st">valeur</span>) &gt;= <span class="sn">12</span>;</pre></div>
+<span class="sq">HAVING</span>   <span class="sq">AVG</span>(<span class="st">n</span>.<span class="st">valeur</span>) &gt;= <span class="sn">12</span>;</pre>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+
       </div>
     </div>
 
-  </div>
-</div>
 
-
-<!-- ══════════════════════════════════════
+    <!-- ══════════════════════════════════════
      LEVEL 4 — APPLICATION COMPLÈTE
 ══════════════════════════════════════ -->
-<div class="level-panel" id="level-3">
+    <div class="panel">
 
-  <div class="level-header l4">
-    <div class="level-num">🚀</div>
-    <div class="level-info">
-      <h2>Niveau 4 — Application web complète</h2>
-      <p>Ces projets combinent toutes les technologies : HTML/CSS pour l'interface, JavaScript pour la validation côté client, PHP pour le traitement serveur, et MySQL pour le stockage des données.</p>
-      <div class="level-stack">
-        <span class="stack-chip chip-html">HTML5</span>
-        <span class="stack-chip chip-css">CSS3</span>
-        <span class="stack-chip chip-js">JavaScript</span>
-        <span class="stack-chip chip-php">PHP</span>
-        <span class="stack-chip chip-sql">MySQL</span>
-        <span class="stack-chip chip-xampp">XAMPP</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-title"><span class="section-icon">④</span>Projets Application Complète</div>
-  <div class="info-card">Ces projets nécessitent <strong>XAMPP démarré</strong> (Apache + MySQL). Les fichiers PHP se placent dans le dossier <code>htdocs/</code>. Accès via <code>http://localhost/monprojet/</code></div>
-
-  <div class="projects-grid">
-
-    <!-- P4-1 : Livre d'or -->
-    <div class="project-card l4">
-      <div class="project-head">
-        <div class="project-icon">📖</div>
-        <div class="project-meta">
-          <div class="project-title">Livre d'or (Guestbook)</div>
-          <div class="project-desc">Un formulaire HTML envoie un message en PHP qui l'enregistre en MySQL. La page affiche ensuite tous les messages.</div>
-        </div>
-        <span class="project-diff diff-medium">Moyen</span>
-      </div>
-      <div class="project-skills">
-        <span class="skill-tag">$_POST</span>
-        <span class="skill-tag">mysqli_connect</span>
-        <span class="skill-tag">INSERT + SELECT</span>
-        <span class="skill-tag">mysqli_fetch_array</span>
-      </div>
-      <div class="project-objectives">
-        <div class="obj-label">Objectifs</div>
-        <ul class="obj-list">
-          <li>Créer la table <code>message(id, nom, texte, date_envoi)</code></li>
-          <li>Créer un formulaire HTML avec méthode POST</li>
-          <li>PHP reçoit $_POST, insère en base avec mysqli</li>
-          <li>PHP lit tous les messages et les affiche dans la page</li>
-        </ul>
-      </div>
-      <div class="project-code-section">
-        <button class="show-code-btn" onclick="toggleCode(this)">
-          ▶ Voir le code — Correction
-          <span class="btn-arrow">▼</span>
-        </button>
-        <div class="code-reveal">
-          <div class="code-tabs">
-            <button class="code-tab-btn active" onclick="switchTab(this,'go-sql')">SQL</button>
-            <button class="code-tab-btn" onclick="switchTab(this,'go-php')">index.php</button>
+      <div class="level-header l4">
+        <div class="level-num">🚀</div>
+        <div class="level-info">
+          <h2>Niveau 4 — Application web complète</h2>
+          <p>Ces projets combinent toutes les technologies : HTML/CSS pour l'interface, JavaScript pour la validation
+            côté client, PHP pour le traitement serveur, et MySQL pour le stockage des données.</p>
+          <div class="level-stack">
+            <span class="stack-chip chip-html">HTML5</span>
+            <span class="stack-chip chip-css">CSS3</span>
+            <span class="stack-chip chip-js">JavaScript</span>
+            <span class="stack-chip chip-php">PHP</span>
+            <span class="stack-chip chip-sql">MySQL</span>
+            <span class="stack-chip chip-xampp">XAMPP</span>
           </div>
-          <div id="go-sql" class="code-pane active">
-            <div class="code-block"><pre><span class="sq">CREATE DATABASE</span> <span class="st">guestbook</span>;
+        </div>
+      </div>
+
+      <div class="section-title"><span class="section-icon">④</span>Projets Application Complète</div>
+      <div class="info-card">Ces projets nécessitent <strong>XAMPP démarré</strong> (Apache + MySQL). Les fichiers PHP
+        se placent dans le dossier <code>htdocs/</code>. Accès via <code>http://localhost/monprojet/</code></div>
+
+      <div class="projects-grid">
+
+        <!-- P4-1 : Livre d'or -->
+        <div class="project-card l4">
+          <div class="project-head">
+            <div class="project-icon">📖</div>
+            <div class="project-meta">
+              <div class="project-title">Livre d'or (Guestbook)</div>
+              <div class="project-desc">Un formulaire HTML envoie un message en PHP qui l'enregistre en MySQL. La page
+                affiche ensuite tous les messages.</div>
+            </div>
+            <span class="project-diff diff-medium">Moyen</span>
+          </div>
+          <div class="project-skills">
+            <span class="skill-tag">$_POST</span>
+            <span class="skill-tag">mysqli_connect</span>
+            <span class="skill-tag">INSERT + SELECT</span>
+            <span class="skill-tag">mysqli_fetch_array</span>
+          </div>
+          <div class="project-objectives">
+            <div class="obj-label">Objectifs</div>
+            <ul class="obj-list">
+              <li>Créer la table <code>message(id, nom, texte, date_envoi)</code></li>
+              <li>Créer un formulaire HTML avec méthode POST</li>
+              <li>PHP reçoit $_POST, insère en base avec mysqli</li>
+              <li>PHP lit tous les messages et les affiche dans la page</li>
+            </ul>
+          </div>
+          <div class="project-code-section">
+            <button class="show-code-btn">
+              ▶ Voir le code — Correction
+              <span class="btn-arrow">▼</span>
+            </button>
+            <div class="code-reveal">
+              <div class="code-tabs">
+                <button class="code-tab-btn active">SQL</button>
+                <button class="code-tab-btn">index.php</button>
+              </div>
+              <div class="code-pane active">
+                <div class="code-block">
+                  <pre><span class="sq">CREATE DATABASE</span> <span class="st">guestbook</span>;
 
 <span class="sq">CREATE TABLE</span> <span class="st">message</span> (
   <span class="st">id</span>         <span class="sq">INT PRIMARY KEY AUTO_INCREMENT</span>,
   <span class="st">nom</span>        <span class="sq">VARCHAR</span>(<span class="sn">80</span>)  <span class="sq">NOT NULL</span>,
   <span class="st">texte</span>      <span class="sq">TEXT</span>         <span class="sq">NOT NULL</span>,
   <span class="st">date_envoi</span> <span class="sq">DATETIME DEFAULT</span> <span class="sq">NOW</span>()
-);</pre></div>
-          </div>
-          <div id="go-php" class="code-pane">
-            <div class="code-block"><pre><span class="cm">&lt;?php</span>
+);</pre>
+                </div>
+              </div>
+              <div class="code-pane">
+                <div class="code-block">
+                  <pre><span class="cm">&lt;?php</span>
 <span class="cm">// Connexion à la base de données</span>
 <span class="pn">$conn</span> = <span class="ph">mysqli_connect</span>(<span class="pv">"localhost"</span>, <span class="pv">"root"</span>, <span class="pv">""</span>, <span class="pv">"guestbook"</span>);
 
@@ -783,59 +828,64 @@
   }
   <span class="ph">mysqli_close</span>(<span class="pn">$conn</span>);
   <span class="cm">?&gt;</span>
-<span class="ht">&lt;/body&gt;&lt;/html&gt;</span></pre></div>
+<span class="ht">&lt;/body&gt;&lt;/html&gt;</span></pre>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- P4-2 : Gestion étudiants -->
-    <div class="project-card l4">
-      <div class="project-head">
-        <div class="project-icon">🎓</div>
-        <div class="project-meta">
-          <div class="project-title">CRUD Étudiants</div>
-          <div class="project-desc">Application complète de gestion d'étudiants : ajouter, afficher dans un tableau, et supprimer des enregistrements via PHP et MySQL.</div>
-        </div>
-        <span class="project-diff diff-hard">Difficile</span>
-      </div>
-      <div class="project-skills">
-        <span class="skill-tag">CRUD complet</span>
-        <span class="skill-tag">$_GET / $_POST</span>
-        <span class="skill-tag">Tableau HTML dynamique</span>
-        <span class="skill-tag">DELETE avec id</span>
-      </div>
-      <div class="project-objectives">
-        <div class="obj-label">Objectifs</div>
-        <ul class="obj-list">
-          <li>Créer la table <code>etudiant(id, nom, prenom, note)</code></li>
-          <li>Formulaire HTML POST → PHP insère en base</li>
-          <li>PHP lit tous les étudiants et génère un tableau HTML</li>
-          <li>Lien "Supprimer" passe l'id en GET → PHP exécute DELETE</li>
-        </ul>
-      </div>
-      <div class="project-code-section">
-        <button class="show-code-btn" onclick="toggleCode(this)">
-          ▶ Voir le code — Correction
-          <span class="btn-arrow">▼</span>
-        </button>
-        <div class="code-reveal">
-          <div class="code-tabs">
-            <button class="code-tab-btn active" onclick="switchTab(this,'crud-sql')">SQL</button>
-            <button class="code-tab-btn" onclick="switchTab(this,'crud-php')">index.php</button>
+        <!-- P4-2 : Gestion étudiants -->
+        <div class="project-card l4">
+          <div class="project-head">
+            <div class="project-icon">🎓</div>
+            <div class="project-meta">
+              <div class="project-title">CRUD Étudiants</div>
+              <div class="project-desc">Application complète de gestion d'étudiants : ajouter, afficher dans un tableau,
+                et supprimer des enregistrements via PHP et MySQL.</div>
+            </div>
+            <span class="project-diff diff-hard">Difficile</span>
           </div>
-          <div id="crud-sql" class="code-pane active">
-            <div class="code-block"><pre><span class="sq">CREATE DATABASE</span> <span class="st">gestion_etudiants</span>;
+          <div class="project-skills">
+            <span class="skill-tag">CRUD complet</span>
+            <span class="skill-tag">$_GET / $_POST</span>
+            <span class="skill-tag">Tableau HTML dynamique</span>
+            <span class="skill-tag">DELETE avec id</span>
+          </div>
+          <div class="project-objectives">
+            <div class="obj-label">Objectifs</div>
+            <ul class="obj-list">
+              <li>Créer la table <code>etudiant(id, nom, prenom, note)</code></li>
+              <li>Formulaire HTML POST → PHP insère en base</li>
+              <li>PHP lit tous les étudiants et génère un tableau HTML</li>
+              <li>Lien "Supprimer" passe l'id en GET → PHP exécute DELETE</li>
+            </ul>
+          </div>
+          <div class="project-code-section">
+            <button class="show-code-btn">
+              ▶ Voir le code — Correction
+              <span class="btn-arrow">▼</span>
+            </button>
+            <div class="code-reveal">
+              <div class="code-tabs">
+                <button class="code-tab-btn active">SQL</button>
+                <button class="code-tab-btn">index.php</button>
+              </div>
+              <div class="code-pane active">
+                <div class="code-block">
+                  <pre><span class="sq">CREATE DATABASE</span> <span class="st">gestion_etudiants</span>;
 
 <span class="sq">CREATE TABLE</span> <span class="st">etudiant</span> (
   <span class="st">id</span>     <span class="sq">INT PRIMARY KEY AUTO_INCREMENT</span>,
   <span class="st">nom</span>    <span class="sq">VARCHAR</span>(<span class="sn">60</span>)  <span class="sq">NOT NULL</span>,
   <span class="st">prenom</span> <span class="sq">VARCHAR</span>(<span class="sn">60</span>)  <span class="sq">NOT NULL</span>,
   <span class="st">note</span>   <span class="sq">DECIMAL</span>(<span class="sn">4</span>,<span class="sn">2</span>) <span class="sq">CHECK</span> (<span class="st">note</span> <span class="sq">BETWEEN</span> <span class="sn">0</span> <span class="sq">AND</span> <span class="sn">20</span>)
-);</pre></div>
-          </div>
-          <div id="crud-php" class="code-pane">
-            <div class="code-block"><pre><span class="cm">&lt;?php</span>
+);</pre>
+                </div>
+              </div>
+              <div class="code-pane">
+                <div class="code-block">
+                  <pre><span class="cm">&lt;?php</span>
 <span class="pn">$conn</span> = <span class="ph">mysqli_connect</span>(<span class="pv">"localhost"</span>, <span class="pv">"root"</span>, <span class="pv">""</span>, <span class="pv">"gestion_etudiants"</span>);
 
 <span class="cm">// Ajout</span>
@@ -884,104 +934,118 @@
   <span class="cm">?&gt;</span>
   <span class="ht">&lt;/tbody&gt;</span>
 <span class="ht">&lt;/table&gt;</span>
-<span class="ht">&lt;/body&gt;&lt;/html&gt;</span></pre></div>
+<span class="ht">&lt;/body&gt;&lt;/html&gt;</span></pre>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+
       </div>
     </div>
 
-  </div>
-</div>
 
-
-<!-- ══════════════════════════════════════
+    <!-- ══════════════════════════════════════
      LEVEL 5 — AU REVOIR
 ══════════════════════════════════════ -->
-<div class="level-panel" id="level-4">
+    <div class="panel">
 
-  <div class="farewell">
-    <div class="farewell-inner">
+      <div class="farewell">
+        <div class="farewell-inner">
 
-      <div style="font-size:3.5rem;margin-bottom:16px;">🎓</div>
-      <h2>Félicitations — Tu as tout appris !</h2>
-      <p class="farewell-sub">
-        Tu as parcouru HTML5, CSS3, JavaScript, SQL et PHP. Tu sais maintenant construire des pages web, les styliser, les rendre interactives, les connecter à une base de données et les piloter avec PHP. C'est exactement ce qu'il faut pour réussir ton Bac STI.
-      </p>
+          <div style="font-size:3.5rem;margin-bottom:16px;">🎓</div>
+          <h2>Félicitations — Tu as tout appris !</h2>
+          <p class="farewell-sub">
+            Tu as parcouru HTML5, CSS3, JavaScript, SQL et PHP. Tu sais maintenant construire des pages web, les
+            styliser, les rendre interactives, les connecter à une base de données et les piloter avec PHP. C'est
+            exactement ce qu'il faut pour réussir ton Bac STI.
+          </p>
 
-      <div class="quote-box">
-        <div class="quote-text">"La seule façon d'apprendre à programmer, c'est d'écrire des programmes."</div>
-        <div class="quote-author">— Dennis Ritchie, créateur du langage C</div>
+          <div class="quote-box">
+            <div class="quote-text">"La seule façon d'apprendre à programmer, c'est d'écrire des programmes."</div>
+            <div class="quote-author">— Dennis Ritchie, créateur du langage C</div>
+          </div>
+
+          <div class="tips-grid">
+            <div class="tip-card">
+              <div class="tip-icon">🔁</div>
+              <div class="tip-title">Pratique tous les jours</div>
+              <div class="tip-text">Même 20 minutes par jour suffisent. Recode les projets sans regarder la correction.
+                C'est en faisant qu'on apprend.</div>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">🐛</div>
+              <div class="tip-title">Les erreurs sont normales</div>
+              <div class="tip-text">Chaque développeur professionnel fait des erreurs chaque jour. Lire le message
+                d'erreur et comprendre pourquoi, c'est la vraie compétence.</div>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">📐</div>
+              <div class="tip-title">Comprends avant de copier</div>
+              <div class="tip-text">Avant de coller du code, lis-le ligne par ligne. Pose-toi la question : que fait
+                cette ligne exactement ? Pourquoi ?</div>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">🏗️</div>
+              <div class="tip-title">Construis tes propres projets</div>
+              <div class="tip-text">Les projets du cours sont des exercices. Invente tes propres idées : un site pour ta
+                classe, un mini-jeu, une liste de courses — tout compte.</div>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">📝</div>
+              <div class="tip-title">Prépare le Bac avec méthode</div>
+              <div class="tip-text">Relis les annexes régulièrement. Entraîne-toi sur des sujets passés. Maîtrise bien
+                les jointures SQL et les formulaires PHP, souvent demandés.</div>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">🌐</div>
+              <div class="tip-title">Le web évolue — reste curieux</div>
+              <div class="tip-text">HTML, CSS, JS, PHP et SQL sont des bases solides et stables. Avec ces fondations, tu
+                pourras apprendre facilement n'importe quel framework plus tard.</div>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">🤝</div>
+              <div class="tip-title">Entraide et partage</div>
+              <div class="tip-text">Explique ce que tu as compris à tes camarades. Enseigner est la meilleure façon de
+                consolider ses propres connaissances.</div>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">💪</div>
+              <div class="tip-title">Tu peux le faire</div>
+              <div class="tip-text">Le développement web n'est pas réservé aux génies. C'est une compétence qui
+                s'apprend avec de la patience et de la persévérance. Tu en es la preuve.</div>
+            </div>
+          </div>
+
+          <div class="quote-box" style="margin-bottom:32px;">
+            <div class="quote-text">"Le code est comme de l'humour. Quand vous devez l'expliquer, c'est mauvais signe."
+            </div>
+            <div class="quote-author">— Cory House</div>
+          </div>
+
+          <div style="font-size:1rem;color:rgba(255,255,255,0.85);margin-bottom:28px;line-height:1.8">
+            Bonne chance pour ton Bac STI. 🍀<br>
+            <strong style="color:#fff;">Nous sommes fiers de toi !</strong>
+          </div>
+
+          <a href="00-introduction.html" class="farewell-cta">
+            ↩ Recommencer depuis le début
+          </a>
+
+        </div>
       </div>
-
-      <div class="tips-grid">
-        <div class="tip-card">
-          <div class="tip-icon">🔁</div>
-          <div class="tip-title">Pratique tous les jours</div>
-          <div class="tip-text">Même 20 minutes par jour suffisent. Recode les projets sans regarder la correction. C'est en faisant qu'on apprend.</div>
-        </div>
-        <div class="tip-card">
-          <div class="tip-icon">🐛</div>
-          <div class="tip-title">Les erreurs sont normales</div>
-          <div class="tip-text">Chaque développeur professionnel fait des erreurs chaque jour. Lire le message d'erreur et comprendre pourquoi, c'est la vraie compétence.</div>
-        </div>
-        <div class="tip-card">
-          <div class="tip-icon">📐</div>
-          <div class="tip-title">Comprends avant de copier</div>
-          <div class="tip-text">Avant de coller du code, lis-le ligne par ligne. Pose-toi la question : que fait cette ligne exactement ? Pourquoi ?</div>
-        </div>
-        <div class="tip-card">
-          <div class="tip-icon">🏗️</div>
-          <div class="tip-title">Construis tes propres projets</div>
-          <div class="tip-text">Les projets du cours sont des exercices. Invente tes propres idées : un site pour ta classe, un mini-jeu, une liste de courses — tout compte.</div>
-        </div>
-        <div class="tip-card">
-          <div class="tip-icon">📝</div>
-          <div class="tip-title">Prépare le Bac avec méthode</div>
-          <div class="tip-text">Relis les annexes régulièrement. Entraîne-toi sur des sujets passés. Maîtrise bien les jointures SQL et les formulaires PHP, souvent demandés.</div>
-        </div>
-        <div class="tip-card">
-          <div class="tip-icon">🌐</div>
-          <div class="tip-title">Le web évolue — reste curieux</div>
-          <div class="tip-text">HTML, CSS, JS, PHP et SQL sont des bases solides et stables. Avec ces fondations, tu pourras apprendre facilement n'importe quel framework plus tard.</div>
-        </div>
-        <div class="tip-card">
-          <div class="tip-icon">🤝</div>
-          <div class="tip-title">Entraide et partage</div>
-          <div class="tip-text">Explique ce que tu as compris à tes camarades. Enseigner est la meilleure façon de consolider ses propres connaissances.</div>
-        </div>
-        <div class="tip-card">
-          <div class="tip-icon">💪</div>
-          <div class="tip-title">Tu peux le faire</div>
-          <div class="tip-text">Le développement web n'est pas réservé aux génies. C'est une compétence qui s'apprend avec de la patience et de la persévérance. Tu en es la preuve.</div>
-        </div>
-      </div>
-
-      <div class="quote-box" style="margin-bottom:32px;">
-        <div class="quote-text">"Le code est comme de l'humour. Quand vous devez l'expliquer, c'est mauvais signe."</div>
-        <div class="quote-author">— Cory House</div>
-      </div>
-
-      <div style="font-size:1rem;color:rgba(255,255,255,0.85);margin-bottom:28px;line-height:1.8">
-        Bonne chance pour ton Bac STI 2024-2025. 🍀<br>
-        <strong style="color:#fff;">Madame Houda est fier de toi !</strong>
-      </div>
-
-      <a href="00-introduction.html" class="farewell-cta">
-        ↩ Recommencer depuis le début
-      </a>
 
     </div>
-  </div>
 
-</div>
+  </div><!-- /page -->
 
-</div><!-- /page -->
+  <footer>
+    Projets Pratiques · Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Ben Hariz | Mani
+  </footer>
 
-<footer>
-  Projets Pratiques · Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Yousri Ben Hariz
-</footer>
-
-  <script src="js/Projects.js"></script>
+  <script src="js/controles.js"></script>
+  <script src="js/06-projets.js"></script>
   <script src="js/theme-manager.js"></script>
 </body>
+
 </html>

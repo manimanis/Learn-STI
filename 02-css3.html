@@ -1,87 +1,103 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-<meta charset="UTF-8">
-<title>CSS3 — Tutoriel Complet</title>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <title>CSS3 — Tutoriel Complet</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Sora:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
 
-<!-- HEADER -->
-<div class="header">
-  <a href="01-html5.html" class="back-link">← HTML5</a>
-  <div class="header-inner">
-    <div class="badge">Bac Sciences Informatique · STI · 2024-2025</div>
-    <h1>Apprendre CSS3</h1>
-    <p>Un guide pas à pas pour styliser et mettre en forme tes pages web</p>
+  <!-- HEADER -->
+  <div class="header">
+    <a href="01-html5.html" class="back-link">← HTML5</a>
+    <div class="header-inner">
+      <div class="badge">Bac Sciences Informatique · STI · 2024-2025</div>
+      <h1>Apprendre CSS3</h1>
+      <p>Un guide pas à pas pour styliser et mettre en forme tes pages web</p>
+    </div>
   </div>
-</div>
 
-<!-- PROGRESS NAV -->
-<nav class="progress-nav">
-  <div class="progress-nav-inner">
-    <button class="pnav-item active" onclick="goTo(0)"><span class="pnav-num">1</span>C'est quoi CSS ?</button>
-    <button class="pnav-item" onclick="goTo(1)"><span class="pnav-num">2</span>Les sélecteurs</button>
-    <button class="pnav-item" onclick="goTo(2)"><span class="pnav-num">3</span>Texte &amp; Couleurs</button>
-    <button class="pnav-item" onclick="goTo(3)"><span class="pnav-num">4</span>Le modèle de boîte</button>
-    <button class="pnav-item" onclick="goTo(4)"><span class="pnav-num">5</span>Mise en page</button>
-    <button class="pnav-item" onclick="goTo(5)"><span class="pnav-num">6</span>Transitions &amp; Animations</button>
-    <button class="pnav-item" onclick="goTo(6)"><span class="pnav-num">7</span>Pratique &amp; Exercices</button>
-  </div>
-</nav>
+  <!-- PROGRESS NAV -->
+  <nav class="progress-nav">
+    <div class="progress-nav-inner">
+      <button class="pnav-item active"><span class="pnav-num">1</span>C'est quoi CSS ?</button>
+      <button class="pnav-item"><span class="pnav-num">2</span>Les sélecteurs</button>
+      <button class="pnav-item"><span class="pnav-num">3</span>Texte &amp; Couleurs</button>
+      <button class="pnav-item"><span class="pnav-num">4</span>Le modèle de boîte</button>
+      <button class="pnav-item"><span class="pnav-num">5</span>Mise en page</button>
+      <button class="pnav-item"><span class="pnav-num">6</span>Transitions &amp; Animations</button>
+      <button class="pnav-item"><span class="pnav-num">7</span>Pratique &amp; Exercices</button>
+    </div>
+  </nav>
 
-<div class="page">
+  <div class="page">
 
-<!-- ╔═══════════════════════════════════╗
+    <!-- ╔═══════════════════════════════════╗
      ║  PANEL 1 — C'EST QUOI CSS ?      ║
      ╚═══════════════════════════════════╝ -->
-<div class="panel active" id="panel-0">
+    <div class="panel active">
 
-  <div class="chapter-header">
-    <div class="chapter-label">Chapitre 1 · Introduction</div>
-    <h1 class="chapter-title">C'est quoi CSS ?</h1>
-    <p class="chapter-desc">HTML crée la structure, mais la page est encore sans couleur ni style. CSS est là pour lui donner vie.</p>
-  </div>
+      <div class="chapter-header">
+        <div class="chapter-label">Chapitre 1 · Introduction</div>
+        <h1 class="chapter-title">C'est quoi CSS ?</h1>
+        <p class="chapter-desc">HTML crée la structure, mais la page est encore sans couleur ni style. CSS est là pour
+          lui donner vie.</p>
+      </div>
 
-  <div class="concept-box">
-    <div class="cb-label">// Définition</div>
-    <p><strong>CSS</strong> signifie <strong>Cascading Style Sheets</strong> (feuilles de style en cascade). C'est le langage qui contrôle l'<strong>apparence visuelle</strong> de tous les éléments HTML : couleurs, polices, tailles, espacements, disposition…</p>
-  </div>
+      <div class="concept-box">
+        <div class="cb-label">// Définition</div>
+        <p><strong>CSS</strong> signifie <strong>Cascading Style Sheets</strong> (feuilles de style en cascade). C'est
+          le langage qui contrôle l'<strong>apparence visuelle</strong> de tous les éléments HTML : couleurs, polices,
+          tailles, espacements, disposition…</p>
+      </div>
 
-  <div class="analogy">
-    <div class="a-label">💡 Analogie</div>
-    <p>Si HTML est le <strong>squelette</strong> d'une maison (murs, portes, fenêtres), CSS est la <strong>décoration intérieure</strong> : la peinture, les meubles, les couleurs, les rideaux. La structure reste la même, mais l'apparence change complètement.</p>
-  </div>
+      <div class="analogy">
+        <div class="a-label">💡 Analogie</div>
+        <p>Si HTML est le <strong>squelette</strong> d'une maison (murs, portes, fenêtres), CSS est la
+          <strong>décoration intérieure</strong> : la peinture, les meubles, les couleurs, les rideaux. La structure
+          reste la même, mais l'apparence change complètement.</p>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>Les 3 façons d'appliquer du CSS</div>
+      <div class="sub-heading"><span class="sh-bar"></span>Les 3 façons d'appliquer du CSS</div>
 
-  <div class="prop-grid">
-    <div class="prop-card">
-      <div class="prop-card-name">CSS Inline <span class="pc-type">dans la balise</span></div>
-      <div class="prop-card-desc">Directement dans l'attribut <code>style</code> d'un élément HTML. À éviter — mélange structure et style.</div>
-      <div class="prop-card-example">&lt;p style="color: red;"&gt;Texte&lt;/p&gt;</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name">CSS Interne <span class="pc-type">dans le &lt;head&gt;</span></div>
-      <div class="prop-card-desc">Dans une balise <code>&lt;style&gt;</code> dans le <code>&lt;head&gt;</code>. Pratique pour une seule page.</div>
-      <div class="prop-card-example">&lt;style&gt;<br>&nbsp;&nbsp;p { color: red; }<br>&lt;/style&gt;</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name">CSS Externe <span class="pc-type">fichier séparé ✅</span></div>
-      <div class="prop-card-desc">Dans un fichier <code>style.css</code> lié avec <code>&lt;link&gt;</code>. Méthode <strong>recommandée</strong> — réutilisable sur toutes les pages.</div>
-      <div class="prop-card-example">&lt;link rel="stylesheet" href="style.css"&gt;</div>
-    </div>
-  </div>
+      <div class="prop-grid">
+        <div class="prop-card">
+          <div class="prop-card-name">CSS Inline <span class="pc-type">dans la balise</span></div>
+          <div class="prop-card-desc">Directement dans l'attribut <code>style</code> d'un élément HTML. À éviter —
+            mélange structure et style.</div>
+          <div class="prop-card-example">&lt;p style="color: red;"&gt;Texte&lt;/p&gt;</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name">CSS Interne <span class="pc-type">dans le &lt;head&gt;</span></div>
+          <div class="prop-card-desc">Dans une balise <code>&lt;style&gt;</code> dans le <code>&lt;head&gt;</code>.
+            Pratique pour une seule page.</div>
+          <div class="prop-card-example">&lt;style&gt;<br>&nbsp;&nbsp;p { color: red; }<br>&lt;/style&gt;</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name">CSS Externe <span class="pc-type">fichier séparé ✅</span></div>
+          <div class="prop-card-desc">Dans un fichier <code>style.css</code> lié avec <code>&lt;link&gt;</code>. Méthode
+            <strong>recommandée</strong> — réutilisable sur toutes les pages.</div>
+          <div class="prop-card-example">&lt;link rel="stylesheet" href="style.css"&gt;</div>
+        </div>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>La syntaxe CSS</div>
-  <div class="info-card">
-    Une règle CSS se compose d'un <strong>sélecteur</strong> (qui cibler) et d'un <strong>bloc de déclarations</strong> entre accolades. Chaque déclaration est une paire <strong>propriété : valeur ;</strong>
-  </div>
+      <div class="sub-heading"><span class="sh-bar"></span>La syntaxe CSS</div>
+      <div class="info-card">
+        Une règle CSS se compose d'un <strong>sélecteur</strong> (qui cibler) et d'un <strong>bloc de
+          déclarations</strong> entre accolades. Chaque déclaration est une paire <strong>propriété : valeur ;</strong>
+      </div>
 
-  <div class="code-block">
-    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">style.css</div></div>
-    <pre><span class="cm">/* Sélecteur  { propriété: valeur; } */</span>
+      <div class="code-block">
+        <div class="code-block-bar">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <div class="code-block-filename">style.css</div>
+        </div>
+        <pre><span class="cm">/* Sélecteur  { propriété: valeur; } */</span>
 
 <span class="sel">h1</span> <span class="punc">{</span>
   <span class="prop">color</span><span class="punc">:</span> <span class="col">#1255a0</span><span class="punc">;</span>        <span class="cm">/* couleur du texte */</span>
@@ -94,16 +110,19 @@
   <span class="prop">line-height</span><span class="punc">:</span> <span class="val">1.6</span><span class="punc">;</span>
   <span class="prop">font-family</span><span class="punc">:</span> <span class="val">Arial, sans-serif</span><span class="punc">;</span>
 <span class="punc">}</span></pre>
-  </div>
+      </div>
 
-  <!-- Lab -->
-  <div class="sub-heading"><span class="sh-bar"></span>Essaie par toi-même</div>
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Éditeur live — modifie le CSS et clique Run</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">HTML + CSS</div>
-        <textarea id="lab-intro">&lt;style&gt;
+      <!-- Lab -->
+      <div class="sub-heading"><span class="sh-bar"></span>Essaie par toi-même</div>
+      <div class="lab-wrap">
+        <div class="lab-header">
+          <div class="lab-title">🧪 Éditeur live — modifie le CSS et clique Run</div>
+          <div class="lab-badge">Live Preview</div>
+        </div>
+        <div class="lab-body">
+          <div class="lab-editor">
+            <div class="lab-editor-label">HTML + CSS</div>
+            <textarea id="lab-intro">&lt;style&gt;
   h2 { color: #1255a0; font-size: 1.5rem; }
   p  { color: #555; font-family: Arial; }
   .rouge { color: red; font-weight: bold; }
@@ -112,90 +131,158 @@
 &lt;h2&gt;Mon titre CSS&lt;/h2&gt;
 &lt;p&gt;Ce texte est stylisé par CSS.&lt;/p&gt;
 &lt;p class="rouge"&gt;Ce texte est rouge et gras.&lt;/p&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-intro','result-intro')">▶ Run</button><span class="run-hint">Modifie les couleurs et clique Run !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-intro">
-          <h2 class="ex-h2">Mon titre CSS</h2>
-          <p class="ex-p">Ce texte est stylisé par CSS.</p>
-          <p class="ex-r">Ce texte est rouge et gras.</p>
+            <div class="lab-run"><button class="run-btn" onclick="runLab('lab-intro','result-intro')">▶
+                Run</button><span class="run-hint">Modifie les couleurs et clique Run !</span></div>
+          </div>
+          <div class="lab-preview">
+            <div class="lab-preview-label">Résultat</div>
+            <div class="lab-result" id="result-intro">
+              <h2 class="ex-h2">Mon titre CSS</h2>
+              <p class="ex-p">Ce texte est stylisé par CSS.</p>
+              <p class="ex-r">Ce texte est rouge et gras.</p>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Quiz -->
-  <div class="quiz-box" id="quiz1">
-    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Question rapide</div><div class="quiz-head-sub">Vérifie ta compréhension</div></div></div>
-    <div class="quiz-body">
-      <div class="quiz-q">Quelle est la méthode recommandée pour appliquer du CSS ?</div>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,false)"><span class="quiz-opt-letter">A</span>CSS inline dans l'attribut <code>style</code> de chaque balise</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,false)"><span class="quiz-opt-letter">B</span>CSS interne dans une balise <code>&lt;style&gt;</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,true)"><span class="quiz-opt-letter">C</span>CSS externe dans un fichier <code>.css</code> séparé</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,false)"><span class="quiz-opt-letter">D</span>Directement dans l'attribut <code>class</code></button>
+      <!-- Quiz -->
+      <div class="quiz-box">
+        <div class="quiz-head">
+          <div class="quiz-head-icon">❓</div>
+          <div>
+            <div class="quiz-head-title">Question rapide</div>
+            <div class="quiz-head-sub">Vérifie ta compréhension</div>
+          </div>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-q">Quelle est la méthode recommandée pour appliquer du CSS ?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span>CSS
+              inline dans l'attribut <code>style</code> de chaque balise</button>
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">B</span>CSS
+              interne dans une balise <code>&lt;style&gt;</code></button>
+            <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">C</span>CSS
+              externe dans un fichier <code>.css</code> séparé</button>
+            <button class="quiz-opt" data-correct="false"><span
+                class="quiz-opt-letter">D</span>Directement dans l'attribut <code>class</code></button>
+          </div>
+          <div class="quiz-feedback" id="quiz1-fb"></div>
+        </div>
       </div>
-      <div class="quiz-feedback" id="quiz1-fb"></div>
+
+      <div class="nav-buttons"><span></span><button class="btn-next">Les sélecteurs <span
+            class="arrow">→</span></button></div>
     </div>
-  </div>
-
-  <div class="nav-buttons"><span></span><button class="btn-next" onclick="goTo(1)">Les sélecteurs <span class="arrow">→</span></button></div>
-</div>
 
 
-<!-- ╔═══════════════════════════════════╗
+    <!-- ╔═══════════════════════════════════╗
      ║  PANEL 2 — LES SÉLECTEURS        ║
      ╚═══════════════════════════════════╝ -->
-<div class="panel" id="panel-1">
+    <div class="panel">
 
-  <div class="chapter-header">
-    <div class="chapter-label">Chapitre 2 · Cibler les éléments</div>
-    <h1 class="chapter-title">Les sélecteurs CSS</h1>
-    <p class="chapter-desc">Un sélecteur CSS dit <em>à quels éléments HTML s'applique la règle</em>. C'est la partie la plus importante à maîtriser.</p>
-  </div>
+      <div class="chapter-header">
+        <div class="chapter-label">Chapitre 2 · Cibler les éléments</div>
+        <h1 class="chapter-title">Les sélecteurs CSS</h1>
+        <p class="chapter-desc">Un sélecteur CSS dit <em>à quels éléments HTML s'applique la règle</em>. C'est la partie
+          la plus importante à maîtriser.</p>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>Les sélecteurs de base</div>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Sélecteur</th><th>Ce qu'il cible</th><th>Exemple</th></tr></thead>
-      <tbody>
-        <tr><td>*</td><td>Tous les éléments de la page</td><td><code>* { margin: 0; }</code></td></tr>
-        <tr><td>element</td><td>Tous les éléments du type donné</td><td><code>p { color: gray; }</code></td></tr>
-        <tr><td>#id</td><td>L'élément avec cet <code>id</code> unique</td><td><code>#titre { font-size: 2rem; }</code></td></tr>
-        <tr><td>.class</td><td>Tous les éléments avec cette <code>class</code></td><td><code>.rouge { color: red; }</code></td></tr>
-        <tr><td>element.class</td><td>Éléments d'un type avec une classe précise</td><td><code>p.intro { font-size: 1.1rem; }</code></td></tr>
-        <tr><td>element[attr]</td><td>Éléments qui possèdent cet attribut</td><td><code>input[required] { border: red; }</code></td></tr>
-        <tr><td>element[attr=val]</td><td>Éléments dont l'attribut a une valeur précise</td><td><code>input[type="email"] { ... }</code></td></tr>
-      </tbody>
-    </table>
-  </div>
+      <div class="sub-heading"><span class="sh-bar"></span>Les sélecteurs de base</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sélecteur</th>
+              <th>Ce qu'il cible</th>
+              <th>Exemple</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>*</td>
+              <td>Tous les éléments de la page</td>
+              <td><code>* { margin: 0; }</code></td>
+            </tr>
+            <tr>
+              <td>element</td>
+              <td>Tous les éléments du type donné</td>
+              <td><code>p { color: gray; }</code></td>
+            </tr>
+            <tr>
+              <td>#id</td>
+              <td>L'élément avec cet <code>id</code> unique</td>
+              <td><code>#titre { font-size: 2rem; }</code></td>
+            </tr>
+            <tr>
+              <td>.class</td>
+              <td>Tous les éléments avec cette <code>class</code></td>
+              <td><code>.rouge { color: red; }</code></td>
+            </tr>
+            <tr>
+              <td>element.class</td>
+              <td>Éléments d'un type avec une classe précise</td>
+              <td><code>p.intro { font-size: 1.1rem; }</code></td>
+            </tr>
+            <tr>
+              <td>element[attr]</td>
+              <td>Éléments qui possèdent cet attribut</td>
+              <td><code>input[required] { border: red; }</code></td>
+            </tr>
+            <tr>
+              <td>element[attr=val]</td>
+              <td>Éléments dont l'attribut a une valeur précise</td>
+              <td><code>input[type="email"] { ... }</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>Les pseudo-classes (liens)</div>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Pseudo-classe</th><th>Ce qu'elle cible</th></tr></thead>
-      <tbody>
-        <tr><td>a:link</td><td>Liens non encore visités</td></tr>
-        <tr><td>a:visited</td><td>Liens déjà visités</td></tr>
-        <tr><td>a:hover</td><td>Élément au survol de la souris (pas seulement les liens)</td></tr>
-        <tr><td>a:active</td><td>Lien au moment du clic</td></tr>
-      </tbody>
-    </table>
-  </div>
+      <div class="sub-heading"><span class="sh-bar"></span>Les pseudo-classes (liens)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pseudo-classe</th>
+              <th>Ce qu'elle cible</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>a:link</td>
+              <td>Liens non encore visités</td>
+            </tr>
+            <tr>
+              <td>a:visited</td>
+              <td>Liens déjà visités</td>
+            </tr>
+            <tr>
+              <td>a:hover</td>
+              <td>Élément au survol de la souris (pas seulement les liens)</td>
+            </tr>
+            <tr>
+              <td>a:active</td>
+              <td>Lien au moment du clic</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-  <div class="info-card">
-    <strong>Grouper des sélecteurs :</strong> Pour appliquer la même règle à plusieurs éléments, sépare-les par des virgules.<br>
-    Exemple : <code>h1, h2, h3 { color: #1255a0; }</code> — applique la couleur aux trois niveaux de titres.
-  </div>
+      <div class="info-card">
+        <strong>Grouper des sélecteurs :</strong> Pour appliquer la même règle à plusieurs éléments, sépare-les par des
+        virgules.<br>
+        Exemple : <code>h1, h2, h3 { color: #1255a0; }</code> — applique la couleur aux trois niveaux de titres.
+      </div>
 
-  <!-- Lab -->
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Sélecteurs — teste tous les types</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">CSS + HTML</div>
-        <textarea id="lab-sel">&lt;style&gt;
+      <!-- Lab -->
+      <div class="lab-wrap">
+        <div class="lab-header">
+          <div class="lab-title">🧪 Sélecteurs — teste tous les types</div>
+          <div class="lab-badge">Live Preview</div>
+        </div>
+        <div class="lab-body">
+          <div class="lab-editor">
+            <div class="lab-editor-label">CSS + HTML</div>
+            <textarea id="lab-sel">&lt;style&gt;
   /* Sélecteur de type */
   p { color: #444; }
 
@@ -213,142 +300,224 @@
 &lt;p id="special"&gt;Paragraphe avec id="special"&lt;/p&gt;
 &lt;p class="vert"&gt;Paragraphe avec class="vert"&lt;/p&gt;
 &lt;a href="#"&gt;Survole ce lien&lt;/a&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-sel','result-sel')">▶ Run</button><span class="run-hint">Ajoute ta propre classe !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-sel">
-          <p class="rp">Paragraphe normal</p>
-          <p id="rspecial">Paragraphe avec id="special"</p>
-          <p class="rvert">Paragraphe avec class="vert"</p>
-          <a href="#">Survole ce lien</a>
+            <div class="lab-run"><button class="run-btn" onclick="runLab('lab-sel','result-sel')">▶ Run</button><span
+                class="run-hint">Ajoute ta propre classe !</span></div>
+          </div>
+          <div class="lab-preview">
+            <div class="lab-preview-label">Résultat</div>
+            <div class="lab-result" id="result-sel">
+              <p class="rp">Paragraphe normal</p>
+              <p id="rspecial">Paragraphe avec id="special"</p>
+              <p class="rvert">Paragraphe avec class="vert"</p>
+              <a href="#">Survole ce lien</a>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
 
-  <div class="quiz-box" id="quiz2">
-    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Question rapide</div></div></div>
-    <div class="quiz-body">
-      <div class="quiz-q">Pour cibler un élément ayant <code>id="menu"</code>, on utilise :</div>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,false)"><span class="quiz-opt-letter">A</span><code>.menu { ... }</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,true)"><span class="quiz-opt-letter">B</span><code>#menu { ... }</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,false)"><span class="quiz-opt-letter">C</span><code>menu { ... }</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,false)"><span class="quiz-opt-letter">D</span><code>*menu { ... }</code></button>
+      <div class="quiz-box">
+        <div class="quiz-head">
+          <div class="quiz-head-icon">❓</div>
+          <div>
+            <div class="quiz-head-title">Question rapide</div>
+          </div>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-q">Pour cibler un élément ayant <code>id="menu"</code>, on utilise :</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false"><span
+                class="quiz-opt-letter">A</span><code>.menu { ... }</code></button>
+            <button class="quiz-opt" data-correct="true"><span
+                class="quiz-opt-letter">B</span><code>#menu { ... }</code></button>
+            <button class="quiz-opt" data-correct="false"><span
+                class="quiz-opt-letter">C</span><code>menu { ... }</code></button>
+            <button class="quiz-opt" data-correct="false"><span
+                class="quiz-opt-letter">D</span><code>*menu { ... }</code></button>
+          </div>
+          <div class="quiz-feedback" id="quiz2-fb"></div>
+        </div>
       </div>
-      <div class="quiz-feedback" id="quiz2-fb"></div>
+
+      <div class="nav-buttons">
+        <button class="btn-prev">← C'est quoi CSS ?</button>
+        <button class="btn-next">Texte &amp; Couleurs <span class="arrow">→</span></button>
+      </div>
     </div>
-  </div>
-
-  <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(0)">← C'est quoi CSS ?</button>
-    <button class="btn-next" onclick="goTo(2)">Texte &amp; Couleurs <span class="arrow">→</span></button>
-  </div>
-</div>
 
 
-<!-- ╔════════════════════════════════════╗
+    <!-- ╔════════════════════════════════════╗
      ║  PANEL 3 — TEXTE & COULEURS       ║
      ╚════════════════════════════════════╝ -->
-<div class="panel" id="panel-2">
+    <div class="panel">
 
-  <div class="chapter-header">
-    <div class="chapter-label">Chapitre 3 · Style visuel</div>
-    <h1 class="chapter-title">Texte &amp; Couleurs</h1>
-    <p class="chapter-desc">Les propriétés de texte et de couleur sont les plus utilisées. Elles définissent l'identité visuelle d'un site.</p>
-  </div>
+      <div class="chapter-header">
+        <div class="chapter-label">Chapitre 3 · Style visuel</div>
+        <h1 class="chapter-title">Texte &amp; Couleurs</h1>
+        <p class="chapter-desc">Les propriétés de texte et de couleur sont les plus utilisées. Elles définissent
+          l'identité visuelle d'un site.</p>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>Propriétés de mise en forme du texte</div>
-  <div class="prop-grid">
-    <div class="prop-card">
-      <div class="prop-card-name"><code>font-family</code></div>
-      <div class="prop-card-desc">Spécifie la police par ordre de préférence. Toujours terminer par une famille générique.</div>
-      <div class="prop-card-example">font-family: 'Arial', sans-serif;</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>font-size</code></div>
-      <div class="prop-card-desc">Taille de la police. Utilise <code>px</code> pour les tailles fixes ou <code>rem</code> pour des tailles relatives.</div>
-      <div class="prop-card-example">font-size: 16px; &nbsp;/* ou 1rem */</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>font-weight</code></div>
-      <div class="prop-card-desc">Épaisseur du texte.</div>
-      <div class="prop-card-values"><span class="val-chip">normal</span><span class="val-chip">bold</span><span class="val-chip">bolder</span><span class="val-chip">lighter</span><span class="val-chip">100–900</span></div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>font-style</code></div>
-      <div class="prop-card-desc">Style du texte.</div>
-      <div class="prop-card-values"><span class="val-chip">normal</span><span class="val-chip">italic</span><span class="val-chip">oblique</span></div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>text-align</code></div>
-      <div class="prop-card-desc">Alignement horizontal du texte.</div>
-      <div class="prop-card-values"><span class="val-chip">left</span><span class="val-chip">center</span><span class="val-chip">right</span><span class="val-chip">justify</span></div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>text-decoration</code></div>
-      <div class="prop-card-desc">Décoration du texte (soulignement, barré…)</div>
-      <div class="prop-card-values"><span class="val-chip">none</span><span class="val-chip">underline</span><span class="val-chip">overline</span><span class="val-chip">line-through</span></div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>text-transform</code></div>
-      <div class="prop-card-desc">Transformer la casse du texte.</div>
-      <div class="prop-card-values"><span class="val-chip">uppercase</span><span class="val-chip">lowercase</span><span class="val-chip">capitalize</span></div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>text-shadow</code></div>
-      <div class="prop-card-desc">Ombre portée sur le texte. Syntaxe : <code>x y blur couleur</code></div>
-      <div class="prop-card-example">text-shadow: 2px 2px 4px gray;</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>line-height</code></div>
-      <div class="prop-card-desc">Hauteur de ligne — espacement vertical entre les lignes de texte.</div>
-      <div class="prop-card-example">line-height: 1.6;</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>color</code></div>
-      <div class="prop-card-desc">Couleur du texte. Accepte un nom, HEX, RGB ou HSL.</div>
-      <div class="prop-card-example">color: #1255a0; &nbsp;/* HEX */<br>color: rgb(18,85,160);</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>font</code> <span class="pc-type">super-propriété</span></div>
-      <div class="prop-card-desc">Combine <code>font-style</code>, <code>font-weight</code>, <code>font-size</code>, <code>font-family</code> en une seule ligne.</div>
-      <div class="prop-card-example">font: bold 16px Arial, sans-serif;</div>
-    </div>
-  </div>
+      <div class="sub-heading"><span class="sh-bar"></span>Propriétés de mise en forme du texte</div>
+      <div class="prop-grid">
+        <div class="prop-card">
+          <div class="prop-card-name"><code>font-family</code></div>
+          <div class="prop-card-desc">Spécifie la police par ordre de préférence. Toujours terminer par une famille
+            générique.</div>
+          <div class="prop-card-example">font-family: 'Arial', sans-serif;</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>font-size</code></div>
+          <div class="prop-card-desc">Taille de la police. Utilise <code>px</code> pour les tailles fixes ou
+            <code>rem</code> pour des tailles relatives.</div>
+          <div class="prop-card-example">font-size: 16px; &nbsp;/* ou 1rem */</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>font-weight</code></div>
+          <div class="prop-card-desc">Épaisseur du texte.</div>
+          <div class="prop-card-values"><span class="val-chip">normal</span><span class="val-chip">bold</span><span
+              class="val-chip">bolder</span><span class="val-chip">lighter</span><span class="val-chip">100–900</span>
+          </div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>font-style</code></div>
+          <div class="prop-card-desc">Style du texte.</div>
+          <div class="prop-card-values"><span class="val-chip">normal</span><span class="val-chip">italic</span><span
+              class="val-chip">oblique</span></div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>text-align</code></div>
+          <div class="prop-card-desc">Alignement horizontal du texte.</div>
+          <div class="prop-card-values"><span class="val-chip">left</span><span class="val-chip">center</span><span
+              class="val-chip">right</span><span class="val-chip">justify</span></div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>text-decoration</code></div>
+          <div class="prop-card-desc">Décoration du texte (soulignement, barré…)</div>
+          <div class="prop-card-values"><span class="val-chip">none</span><span class="val-chip">underline</span><span
+              class="val-chip">overline</span><span class="val-chip">line-through</span></div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>text-transform</code></div>
+          <div class="prop-card-desc">Transformer la casse du texte.</div>
+          <div class="prop-card-values"><span class="val-chip">uppercase</span><span
+              class="val-chip">lowercase</span><span class="val-chip">capitalize</span></div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>text-shadow</code></div>
+          <div class="prop-card-desc">Ombre portée sur le texte. Syntaxe : <code>x y blur couleur</code></div>
+          <div class="prop-card-example">text-shadow: 2px 2px 4px gray;</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>line-height</code></div>
+          <div class="prop-card-desc">Hauteur de ligne — espacement vertical entre les lignes de texte.</div>
+          <div class="prop-card-example">line-height: 1.6;</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>color</code></div>
+          <div class="prop-card-desc">Couleur du texte. Accepte un nom, HEX, RGB ou HSL.</div>
+          <div class="prop-card-example">color: #1255a0; &nbsp;/* HEX */<br>color: rgb(18,85,160);</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>font</code> <span class="pc-type">super-propriété</span></div>
+          <div class="prop-card-desc">Combine <code>font-style</code>, <code>font-weight</code>, <code>font-size</code>,
+            <code>font-family</code> en une seule ligne.</div>
+          <div class="prop-card-example">font: bold 16px Arial, sans-serif;</div>
+        </div>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>Les couleurs en CSS</div>
-  <div class="info-card">CSS accepte plusieurs formats pour définir une couleur. Le plus courant est le <strong>code hexadécimal</strong>.</div>
+      <div class="sub-heading"><span class="sh-bar"></span>Les couleurs en CSS</div>
+      <div class="info-card">CSS accepte plusieurs formats pour définir une couleur. Le plus courant est le <strong>code
+          hexadécimal</strong>.</div>
 
-  <div class="swatch-grid">
-    <div class="swatch"><div class="swatch-color" style="background:#ff5252"></div><div class="swatch-info"><div class="swatch-name">Rouge</div><div class="swatch-val">#ff5252</div></div></div>
-    <div class="swatch"><div class="swatch-color" style="background:#1255a0"></div><div class="swatch-info"><div class="swatch-name">Bleu</div><div class="swatch-val">#1255a0</div></div></div>
-    <div class="swatch"><div class="swatch-color" style="background:#00c896"></div><div class="swatch-info"><div class="swatch-name">Vert</div><div class="swatch-val">#00c896</div></div></div>
-    <div class="swatch"><div class="swatch-color" style="background:#ffd54f"></div><div class="swatch-info"><div class="swatch-name">Jaune</div><div class="swatch-val">#ffd54f</div></div></div>
-    <div class="swatch"><div class="swatch-color" style="background:#7c6af7"></div><div class="swatch-info"><div class="swatch-name">Violet</div><div class="swatch-val">#7c6af7</div></div></div>
-    <div class="swatch"><div class="swatch-color" style="background:#333333"></div><div class="swatch-info"><div class="swatch-name">Noir</div><div class="swatch-val">#333333</div></div></div>
-  </div>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#ff5252"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Rouge</div>
+            <div class="swatch-val">#ff5252</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#1255a0"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Bleu</div>
+            <div class="swatch-val">#1255a0</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#00c896"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Vert</div>
+            <div class="swatch-val">#00c896</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#ffd54f"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Jaune</div>
+            <div class="swatch-val">#ffd54f</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#7c6af7"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Violet</div>
+            <div class="swatch-val">#7c6af7</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#333333"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Noir</div>
+            <div class="swatch-val">#333333</div>
+          </div>
+        </div>
+      </div>
 
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Format</th><th>Exemple</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td>Nom</td><td><code>color: red;</code></td><td>147 noms de couleurs prédéfinis (red, blue, green…)</td></tr>
-        <tr><td>HEX</td><td><code>color: #ff5252;</code></td><td>Code hexadécimal #RRGGBB — le plus courant</td></tr>
-        <tr><td>RGB</td><td><code>color: rgb(255,82,82);</code></td><td>Rouge, Vert, Bleu de 0 à 255</td></tr>
-        <tr><td>RGBA</td><td><code>color: rgba(255,82,82,0.5);</code></td><td>Comme RGB + transparence (0 = invisible, 1 = opaque)</td></tr>
-      </tbody>
-    </table>
-  </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Format</th>
+              <th>Exemple</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nom</td>
+              <td><code>color: red;</code></td>
+              <td>147 noms de couleurs prédéfinis (red, blue, green…)</td>
+            </tr>
+            <tr>
+              <td>HEX</td>
+              <td><code>color: #ff5252;</code></td>
+              <td>Code hexadécimal #RRGGBB — le plus courant</td>
+            </tr>
+            <tr>
+              <td>RGB</td>
+              <td><code>color: rgb(255,82,82);</code></td>
+              <td>Rouge, Vert, Bleu de 0 à 255</td>
+            </tr>
+            <tr>
+              <td>RGBA</td>
+              <td><code>color: rgba(255,82,82,0.5);</code></td>
+              <td>Comme RGB + transparence (0 = invisible, 1 = opaque)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-  <!-- Lab -->
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Texte &amp; couleurs — modifie et teste</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">CSS + HTML</div>
-        <textarea id="lab-text">&lt;style&gt;
+      <!-- Lab -->
+      <div class="lab-wrap">
+        <div class="lab-header">
+          <div class="lab-title">🧪 Texte &amp; couleurs — modifie et teste</div>
+          <div class="lab-badge">Live Preview</div>
+        </div>
+        <div class="lab-body">
+          <div class="lab-editor">
+            <div class="lab-editor-label">CSS + HTML</div>
+            <textarea id="lab-text">&lt;style&gt;
   .titre {
     font-family: Georgia, serif;
     font-size: 1.8rem;
@@ -373,123 +542,163 @@
 &lt;h2 class="titre"&gt;Mon super titre&lt;/h2&gt;
 &lt;p class="intro"&gt;Voici un paragraphe avec une belle mise en forme CSS. Le texte est justifié et bien espacé.&lt;/p&gt;
 &lt;p class="important"&gt;Message important&lt;/p&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-text','result-text')">▶ Run</button><span class="run-hint">Change les couleurs et polices !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-text"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(1)">← Les sélecteurs</button>
-    <button class="btn-next" onclick="goTo(3)">Le modèle de boîte <span class="arrow">→</span></button>
-  </div>
-</div>
-
-
-<!-- ╔══════════════════════════════════════╗
-     ║  PANEL 4 — LE MODÈLE DE BOÎTE       ║
-     ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-3">
-
-  <div class="chapter-header">
-    <div class="chapter-label">Chapitre 4 · Espacement &amp; Taille</div>
-    <h1 class="chapter-title">Le modèle de boîte</h1>
-    <p class="chapter-desc">Chaque élément HTML est une boîte rectangulaire. Comprendre le modèle de boîte est essentiel pour maîtriser l'espacement et la taille.</p>
-  </div>
-
-  <div class="concept-box">
-    <div class="cb-label">// Le Box Model</div>
-    <p>En CSS, chaque élément est entouré de <strong>4 couches</strong> imbriquées : le <strong>contenu</strong> (content), le <strong>rembourrage intérieur</strong> (padding), la <strong>bordure</strong> (border), et la <strong>marge extérieure</strong> (margin).</p>
-  </div>
-
-  <!-- Visual box model -->
-  <div class="box-model-visual">
-    <div class="bm-margin">
-      <span class="bm-margin-label">margin</span>
-      <div class="bm-border">
-        <span class="bm-border-label">border</span>
-        <div class="bm-padding">
-          <span class="bm-padding-label">padding</span>
-          <div class="bm-content">contenu (content)</div>
+            <div class="lab-run"><button class="run-btn" onclick="runLab('lab-text','result-text')">▶ Run</button><span
+                class="run-hint">Change les couleurs et polices !</span></div>
+          </div>
+          <div class="lab-preview">
+            <div class="lab-preview-label">Résultat</div>
+            <div class="lab-result" id="result-text"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>Les propriétés des boîtes</div>
-  <div class="prop-grid">
-    <div class="prop-card">
-      <div class="prop-card-name"><code>width</code> / <code>height</code></div>
-      <div class="prop-card-desc">Définit la largeur et la hauteur de la zone de contenu.</div>
-      <div class="prop-card-example">width: 300px;<br>height: 150px;</div>
+      <div class="nav-buttons">
+        <button class="btn-prev">← Les sélecteurs</button>
+        <button class="btn-next">Le modèle de boîte <span class="arrow">→</span></button>
+      </div>
     </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>padding</code></div>
-      <div class="prop-card-desc">Marge <strong>intérieure</strong> — espace entre le contenu et la bordure. Peut se définir côté par côté.</div>
-      <div class="prop-card-example">padding: 16px; &nbsp;&nbsp;&nbsp;/* tous */<br>padding: 10px 20px; /* V H */</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>margin</code></div>
-      <div class="prop-card-desc">Marge <strong>extérieure</strong> — espace entre la bordure et les éléments voisins. <code>auto</code> centre l'élément.</div>
-      <div class="prop-card-example">margin: 0 auto; /* centrer */</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>border</code> <span class="pc-type">super-propriété</span></div>
-      <div class="prop-card-desc">Définit la bordure : épaisseur, style et couleur en une ligne.</div>
-      <div class="prop-card-example">border: 2px solid #1255a0;</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>border-radius</code></div>
-      <div class="prop-card-desc">Arrondit les coins de l'élément. <code>50%</code> crée un cercle.</div>
-      <div class="prop-card-example">border-radius: 8px;<br>border-radius: 50%; /* cercle */</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>box-shadow</code></div>
-      <div class="prop-card-desc">Ajoute une ombre portée à la boîte. Syntaxe : <code>x y blur spread couleur</code></div>
-      <div class="prop-card-example">box-shadow: 0 4px 12px rgba(0,0,0,0.15);</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>display</code></div>
-      <div class="prop-card-desc">Contrôle comment l'élément s'affiche dans le flux.</div>
-      <div class="prop-card-values"><span class="val-chip">block</span><span class="val-chip">inline</span><span class="val-chip">inline-block</span><span class="val-chip">flex</span><span class="val-chip">grid</span><span class="val-chip">none</span></div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>overflow</code></div>
-      <div class="prop-card-desc">Comportement quand le contenu dépasse la boîte.</div>
-      <div class="prop-card-values"><span class="val-chip">visible</span><span class="val-chip">hidden</span><span class="val-chip">scroll</span><span class="val-chip">auto</span></div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>opacity</code></div>
-      <div class="prop-card-desc">Niveau de transparence de l'élément (0 = invisible, 1 = opaque).</div>
-      <div class="prop-card-example">opacity: 0.8;</div>
-    </div>
-  </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>Propriétés de position</div>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Propriété / Valeur</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td>position: static</td><td>Valeur par défaut — suit le flux normal du document.</td></tr>
-        <tr><td>position: relative</td><td>Décalé par rapport à sa position normale, sans quitter le flux.</td></tr>
-        <tr><td>position: absolute</td><td>Positionné par rapport à son ancêtre positionné le plus proche.</td></tr>
-        <tr><td>position: fixed</td><td>Positionné par rapport à la fenêtre du navigateur — reste visible au scroll.</td></tr>
-        <tr><td>position: sticky</td><td>Suit le scroll jusqu'à un point, puis se fixe.</td></tr>
-        <tr><td>top / bottom / left / right</td><td>Décalage depuis le bord correspondant (avec position non-static).</td></tr>
-        <tr><td>float: left / right / none</td><td>Fait flotter l'élément à gauche ou à droite — le contenu l'entoure.</td></tr>
-      </tbody>
-    </table>
-  </div>
 
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Boîte — modifie les espacements</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">CSS + HTML</div>
-        <textarea id="lab-box">&lt;style&gt;
+    <!-- ╔══════════════════════════════════════╗
+     ║  PANEL 4 — LE MODÈLE DE BOÎTE       ║
+     ╚══════════════════════════════════════╝ -->
+    <div class="panel">
+
+      <div class="chapter-header">
+        <div class="chapter-label">Chapitre 4 · Espacement &amp; Taille</div>
+        <h1 class="chapter-title">Le modèle de boîte</h1>
+        <p class="chapter-desc">Chaque élément HTML est une boîte rectangulaire. Comprendre le modèle de boîte est
+          essentiel pour maîtriser l'espacement et la taille.</p>
+      </div>
+
+      <div class="concept-box">
+        <div class="cb-label">// Le Box Model</div>
+        <p>En CSS, chaque élément est entouré de <strong>4 couches</strong> imbriquées : le <strong>contenu</strong>
+          (content), le <strong>rembourrage intérieur</strong> (padding), la <strong>bordure</strong> (border), et la
+          <strong>marge extérieure</strong> (margin).</p>
+      </div>
+
+      <!-- Visual box model -->
+      <div class="box-model-visual">
+        <div class="bm-margin">
+          <span class="bm-margin-label">margin</span>
+          <div class="bm-border">
+            <span class="bm-border-label">border</span>
+            <div class="bm-padding">
+              <span class="bm-padding-label">padding</span>
+              <div class="bm-content">contenu (content)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-heading"><span class="sh-bar"></span>Les propriétés des boîtes</div>
+      <div class="prop-grid">
+        <div class="prop-card">
+          <div class="prop-card-name"><code>width</code> / <code>height</code></div>
+          <div class="prop-card-desc">Définit la largeur et la hauteur de la zone de contenu.</div>
+          <div class="prop-card-example">width: 300px;<br>height: 150px;</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>padding</code></div>
+          <div class="prop-card-desc">Marge <strong>intérieure</strong> — espace entre le contenu et la bordure. Peut se
+            définir côté par côté.</div>
+          <div class="prop-card-example">padding: 16px; &nbsp;&nbsp;&nbsp;/* tous */<br>padding: 10px 20px; /* V H */
+          </div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>margin</code></div>
+          <div class="prop-card-desc">Marge <strong>extérieure</strong> — espace entre la bordure et les éléments
+            voisins. <code>auto</code> centre l'élément.</div>
+          <div class="prop-card-example">margin: 0 auto; /* centrer */</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>border</code> <span class="pc-type">super-propriété</span></div>
+          <div class="prop-card-desc">Définit la bordure : épaisseur, style et couleur en une ligne.</div>
+          <div class="prop-card-example">border: 2px solid #1255a0;</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>border-radius</code></div>
+          <div class="prop-card-desc">Arrondit les coins de l'élément. <code>50%</code> crée un cercle.</div>
+          <div class="prop-card-example">border-radius: 8px;<br>border-radius: 50%; /* cercle */</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>box-shadow</code></div>
+          <div class="prop-card-desc">Ajoute une ombre portée à la boîte. Syntaxe : <code>x y blur spread couleur</code>
+          </div>
+          <div class="prop-card-example">box-shadow: 0 4px 12px rgba(0,0,0,0.15);</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>display</code></div>
+          <div class="prop-card-desc">Contrôle comment l'élément s'affiche dans le flux.</div>
+          <div class="prop-card-values"><span class="val-chip">block</span><span class="val-chip">inline</span><span
+              class="val-chip">inline-block</span><span class="val-chip">flex</span><span
+              class="val-chip">grid</span><span class="val-chip">none</span></div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>overflow</code></div>
+          <div class="prop-card-desc">Comportement quand le contenu dépasse la boîte.</div>
+          <div class="prop-card-values"><span class="val-chip">visible</span><span class="val-chip">hidden</span><span
+              class="val-chip">scroll</span><span class="val-chip">auto</span></div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>opacity</code></div>
+          <div class="prop-card-desc">Niveau de transparence de l'élément (0 = invisible, 1 = opaque).</div>
+          <div class="prop-card-example">opacity: 0.8;</div>
+        </div>
+      </div>
+
+      <div class="sub-heading"><span class="sh-bar"></span>Propriétés de position</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Propriété / Valeur</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>position: static</td>
+              <td>Valeur par défaut — suit le flux normal du document.</td>
+            </tr>
+            <tr>
+              <td>position: relative</td>
+              <td>Décalé par rapport à sa position normale, sans quitter le flux.</td>
+            </tr>
+            <tr>
+              <td>position: absolute</td>
+              <td>Positionné par rapport à son ancêtre positionné le plus proche.</td>
+            </tr>
+            <tr>
+              <td>position: fixed</td>
+              <td>Positionné par rapport à la fenêtre du navigateur — reste visible au scroll.</td>
+            </tr>
+            <tr>
+              <td>position: sticky</td>
+              <td>Suit le scroll jusqu'à un point, puis se fixe.</td>
+            </tr>
+            <tr>
+              <td>top / bottom / left / right</td>
+              <td>Décalage depuis le bord correspondant (avec position non-static).</td>
+            </tr>
+            <tr>
+              <td>float: left / right / none</td>
+              <td>Fait flotter l'élément à gauche ou à droite — le contenu l'entoure.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lab-wrap">
+        <div class="lab-header">
+          <div class="lab-title">🧪 Boîte — modifie les espacements</div>
+          <div class="lab-badge">Live Preview</div>
+        </div>
+        <div class="lab-body">
+          <div class="lab-editor">
+            <div class="lab-editor-label">CSS + HTML</div>
+            <textarea id="lab-box">&lt;style&gt;
   .carte {
     width: 220px;
     background: #e3f2fd;
@@ -508,138 +717,202 @@
   &lt;h3&gt;Ma Carte&lt;/h3&gt;
   &lt;p&gt;Modifie le padding, le border-radius et la couleur !&lt;/p&gt;
 &lt;/div&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-box','result-box')">▶ Run</button><span class="run-hint">Change le padding et le border-radius !</span></div>
+            <div class="lab-run"><button class="run-btn" onclick="runLab('lab-box','result-box')">▶ Run</button><span
+                class="run-hint">Change le padding et le border-radius !</span></div>
+          </div>
+          <div class="lab-preview">
+            <div class="lab-preview-label">Résultat</div>
+            <div class="lab-result" id="result-box"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
+          </div>
+        </div>
       </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-box"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
+
+      <div class="nav-buttons">
+        <button class="btn-prev">← Texte &amp; Couleurs</button>
+        <button class="btn-next">Mise en page <span class="arrow">→</span></button>
       </div>
     </div>
-  </div>
-
-  <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(2)">← Texte &amp; Couleurs</button>
-    <button class="btn-next" onclick="goTo(4)">Mise en page <span class="arrow">→</span></button>
-  </div>
-</div>
 
 
-<!-- ╔══════════════════════════════════════╗
+    <!-- ╔══════════════════════════════════════╗
      ║  PANEL 5 — MISE EN PAGE             ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-4">
+    <div class="panel">
 
-  <div class="chapter-header">
-    <div class="chapter-label">Chapitre 5 · Flexbox &amp; Grid</div>
-    <h1 class="chapter-title">Mise en page</h1>
-    <p class="chapter-desc">Flexbox et Grid sont les deux outils modernes de CSS pour créer des mises en page complexes et responsives facilement.</p>
-  </div>
+      <div class="chapter-header">
+        <div class="chapter-label">Chapitre 5 · Flexbox &amp; Grid</div>
+        <h1 class="chapter-title">Mise en page</h1>
+        <p class="chapter-desc">Flexbox et Grid sont les deux outils modernes de CSS pour créer des mises en page
+          complexes et responsives facilement.</p>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>Flexbox — disposition en ligne ou en colonne</div>
-  <div class="info-card">
-    <strong>Flexbox</strong> permet d'aligner et de distribuer des éléments dans un conteneur — horizontalement ou verticalement. Il suffit d'appliquer <code>display: flex;</code> sur le conteneur parent.
-  </div>
+      <div class="sub-heading"><span class="sh-bar"></span>Flexbox — disposition en ligne ou en colonne</div>
+      <div class="info-card">
+        <strong>Flexbox</strong> permet d'aligner et de distribuer des éléments dans un conteneur — horizontalement ou
+        verticalement. Il suffit d'appliquer <code>display: flex;</code> sur le conteneur parent.
+      </div>
 
-  <div class="layout-demo">
-    <div class="layout-demo-label">display: flex → les items s'alignent en ligne</div>
-    <div class="flex-row">
-      <div class="flex-item">Item 1</div>
-      <div class="flex-item">Item 2</div>
-      <div class="flex-item">Item 3</div>
-    </div>
-  </div>
+      <div class="layout-demo">
+        <div class="layout-demo-label">display: flex → les items s'alignent en ligne</div>
+        <div class="flex-row">
+          <div class="flex-item">Item 1</div>
+          <div class="flex-item">Item 2</div>
+          <div class="flex-item">Item 3</div>
+        </div>
+      </div>
 
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Propriété Flex (conteneur)</th><th>Description</th><th>Valeurs principales</th></tr></thead>
-      <tbody>
-        <tr><td>display: flex</td><td>Active Flexbox sur le conteneur</td><td>—</td></tr>
-        <tr><td>flex-direction</td><td>Direction du flux</td><td><code>row</code> · <code>column</code> · <code>row-reverse</code></td></tr>
-        <tr><td>justify-content</td><td>Alignement sur l'axe principal</td><td><code>flex-start</code> · <code>center</code> · <code>space-between</code> · <code>space-around</code></td></tr>
-        <tr><td>align-items</td><td>Alignement sur l'axe secondaire</td><td><code>flex-start</code> · <code>center</code> · <code>flex-end</code> · <code>stretch</code></td></tr>
-        <tr><td>flex-wrap</td><td>Retour à la ligne si débordement</td><td><code>nowrap</code> · <code>wrap</code></td></tr>
-        <tr><td>gap</td><td>Espacement entre les items</td><td><code>gap: 16px;</code></td></tr>
-      </tbody>
-    </table>
-  </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Propriété Flex (conteneur)</th>
+              <th>Description</th>
+              <th>Valeurs principales</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>display: flex</td>
+              <td>Active Flexbox sur le conteneur</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>flex-direction</td>
+              <td>Direction du flux</td>
+              <td><code>row</code> · <code>column</code> · <code>row-reverse</code></td>
+            </tr>
+            <tr>
+              <td>justify-content</td>
+              <td>Alignement sur l'axe principal</td>
+              <td><code>flex-start</code> · <code>center</code> · <code>space-between</code> · <code>space-around</code>
+              </td>
+            </tr>
+            <tr>
+              <td>align-items</td>
+              <td>Alignement sur l'axe secondaire</td>
+              <td><code>flex-start</code> · <code>center</code> · <code>flex-end</code> · <code>stretch</code></td>
+            </tr>
+            <tr>
+              <td>flex-wrap</td>
+              <td>Retour à la ligne si débordement</td>
+              <td><code>nowrap</code> · <code>wrap</code></td>
+            </tr>
+            <tr>
+              <td>gap</td>
+              <td>Espacement entre les items</td>
+              <td><code>gap: 16px;</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>Grid — disposition en grille</div>
-  <div class="info-card">
-    <strong>CSS Grid</strong> divise le conteneur en lignes et colonnes. Idéal pour les mises en page à deux dimensions. <code>grid-template-columns</code> définit le nombre et la taille des colonnes.
-  </div>
+      <div class="sub-heading"><span class="sh-bar"></span>Grid — disposition en grille</div>
+      <div class="info-card">
+        <strong>CSS Grid</strong> divise le conteneur en lignes et colonnes. Idéal pour les mises en page à deux
+        dimensions. <code>grid-template-columns</code> définit le nombre et la taille des colonnes.
+      </div>
 
-  <div class="layout-demo">
-    <div class="layout-demo-label">grid-template-columns: repeat(3, 1fr) → 3 colonnes égales</div>
-    <div class="grid-demo" style="grid-template-columns: repeat(3, 1fr);">
-      <div class="grid-item">Colonne 1</div>
-      <div class="grid-item">Colonne 2</div>
-      <div class="grid-item">Colonne 3</div>
-      <div class="grid-item" style="grid-column: span 2;">Cellule sur 2 colonnes</div>
-      <div class="grid-item">Cellule</div>
-    </div>
-  </div>
+      <div class="layout-demo">
+        <div class="layout-demo-label">grid-template-columns: repeat(3, 1fr) → 3 colonnes égales</div>
+        <div class="grid-demo" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="grid-item">Colonne 1</div>
+          <div class="grid-item">Colonne 2</div>
+          <div class="grid-item">Colonne 3</div>
+          <div class="grid-item" style="grid-column: span 2;">Cellule sur 2 colonnes</div>
+          <div class="grid-item">Cellule</div>
+        </div>
+      </div>
 
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Propriété Grid (conteneur)</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td>display: grid</td><td>Active Grid sur le conteneur</td></tr>
-        <tr><td>grid-template-columns</td><td>Définit les colonnes : <code>repeat(3, 1fr)</code> crée 3 colonnes égales</td></tr>
-        <tr><td>grid-template-rows</td><td>Définit les lignes</td></tr>
-        <tr><td>gap</td><td>Espacement entre les cellules : <code>gap: 16px;</code></td></tr>
-        <tr><td>grid-column: span N</td><td>(sur un item) Étend l'item sur N colonnes</td></tr>
-        <tr><td>grid-row: span N</td><td>(sur un item) Étend l'item sur N lignes</td></tr>
-      </tbody>
-    </table>
-  </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Propriété Grid (conteneur)</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>display: grid</td>
+              <td>Active Grid sur le conteneur</td>
+            </tr>
+            <tr>
+              <td>grid-template-columns</td>
+              <td>Définit les colonnes : <code>repeat(3, 1fr)</code> crée 3 colonnes égales</td>
+            </tr>
+            <tr>
+              <td>grid-template-rows</td>
+              <td>Définit les lignes</td>
+            </tr>
+            <tr>
+              <td>gap</td>
+              <td>Espacement entre les cellules : <code>gap: 16px;</code></td>
+            </tr>
+            <tr>
+              <td>grid-column: span N</td>
+              <td>(sur un item) Étend l'item sur N colonnes</td>
+            </tr>
+            <tr>
+              <td>grid-row: span N</td>
+              <td>(sur un item) Étend l'item sur N lignes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-  <!-- Listes CSS -->
-  <div class="sub-heading"><span class="sh-bar"></span>Propriétés des listes</div>
-  <div class="prop-grid">
-    <div class="prop-card">
-      <div class="prop-card-name"><code>list-style-type</code></div>
-      <div class="prop-card-desc">Type de marqueur pour les listes.</div>
-      <div class="prop-card-values"><span class="val-chip">disc</span><span class="val-chip">circle</span><span class="val-chip">square</span><span class="val-chip">decimal</span><span class="val-chip">none</span></div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>list-style-position</code></div>
-      <div class="prop-card-desc">Position du marqueur.</div>
-      <div class="prop-card-values"><span class="val-chip">outside</span><span class="val-chip">inside</span></div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>list-style-image</code></div>
-      <div class="prop-card-desc">Utilise une image comme marqueur de liste.</div>
-      <div class="prop-card-example">list-style-image: url('puce.png');</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>list-style</code> <span class="pc-type">super-propriété</span></div>
-      <div class="prop-card-desc">Combine type, position et image en une déclaration.</div>
-      <div class="prop-card-example">list-style: square inside;</div>
-    </div>
-  </div>
+      <!-- Listes CSS -->
+      <div class="sub-heading"><span class="sh-bar"></span>Propriétés des listes</div>
+      <div class="prop-grid">
+        <div class="prop-card">
+          <div class="prop-card-name"><code>list-style-type</code></div>
+          <div class="prop-card-desc">Type de marqueur pour les listes.</div>
+          <div class="prop-card-values"><span class="val-chip">disc</span><span class="val-chip">circle</span><span
+              class="val-chip">square</span><span class="val-chip">decimal</span><span class="val-chip">none</span>
+          </div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>list-style-position</code></div>
+          <div class="prop-card-desc">Position du marqueur.</div>
+          <div class="prop-card-values"><span class="val-chip">outside</span><span class="val-chip">inside</span></div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>list-style-image</code></div>
+          <div class="prop-card-desc">Utilise une image comme marqueur de liste.</div>
+          <div class="prop-card-example">list-style-image: url('puce.png');</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>list-style</code> <span class="pc-type">super-propriété</span></div>
+          <div class="prop-card-desc">Combine type, position et image en une déclaration.</div>
+          <div class="prop-card-example">list-style: square inside;</div>
+        </div>
+      </div>
 
-  <!-- Tableaux CSS -->
-  <div class="sub-heading"><span class="sh-bar"></span>Propriétés des tableaux</div>
-  <div class="prop-grid">
-    <div class="prop-card">
-      <div class="prop-card-name"><code>border-collapse</code></div>
-      <div class="prop-card-desc">Fusionne ou sépare les bordures des cellules.</div>
-      <div class="prop-card-values"><span class="val-chip">separate</span><span class="val-chip">collapse</span></div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>table-layout</code></div>
-      <div class="prop-card-desc">Façon dont le navigateur calcule la taille des colonnes.</div>
-      <div class="prop-card-values"><span class="val-chip">auto</span><span class="val-chip">fixed</span></div>
-    </div>
-  </div>
+      <!-- Tableaux CSS -->
+      <div class="sub-heading"><span class="sh-bar"></span>Propriétés des tableaux</div>
+      <div class="prop-grid">
+        <div class="prop-card">
+          <div class="prop-card-name"><code>border-collapse</code></div>
+          <div class="prop-card-desc">Fusionne ou sépare les bordures des cellules.</div>
+          <div class="prop-card-values"><span class="val-chip">separate</span><span class="val-chip">collapse</span>
+          </div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>table-layout</code></div>
+          <div class="prop-card-desc">Façon dont le navigateur calcule la taille des colonnes.</div>
+          <div class="prop-card-values"><span class="val-chip">auto</span><span class="val-chip">fixed</span></div>
+        </div>
+      </div>
 
-  <!-- Lab -->
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Flexbox — teste la mise en page</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">CSS + HTML</div>
-        <textarea id="lab-flex">&lt;style&gt;
+      <!-- Lab -->
+      <div class="lab-wrap">
+        <div class="lab-header">
+          <div class="lab-title">🧪 Flexbox — teste la mise en page</div>
+          <div class="lab-badge">Live Preview</div>
+        </div>
+        <div class="lab-body">
+          <div class="lab-editor">
+            <div class="lab-editor-label">CSS + HTML</div>
+            <textarea id="lab-flex">&lt;style&gt;
   .conteneur {
     display: flex;
     justify-content: space-between;
@@ -669,69 +942,76 @@
 &lt;p style="margin-top:10px;font-size:0.8rem;color:#888"&gt;
   Essaie : change justify-content en "center" ou "flex-start"
 &lt;/p&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-flex','result-flex')">▶ Run</button><span class="run-hint">Change justify-content !</span></div>
+            <div class="lab-run"><button class="run-btn" onclick="runLab('lab-flex','result-flex')">▶ Run</button><span
+                class="run-hint">Change justify-content !</span></div>
+          </div>
+          <div class="lab-preview">
+            <div class="lab-preview-label">Résultat</div>
+            <div class="lab-result" id="result-flex"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
+          </div>
+        </div>
       </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-flex"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
+
+      <div class="nav-buttons">
+        <button class="btn-prev">← Le modèle de boîte</button>
+        <button class="btn-next">Transitions &amp; Animations <span class="arrow">→</span></button>
       </div>
     </div>
-  </div>
-
-  <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(3)">← Le modèle de boîte</button>
-    <button class="btn-next" onclick="goTo(5)">Transitions &amp; Animations <span class="arrow">→</span></button>
-  </div>
-</div>
 
 
-<!-- ╔════════════════════════════════════════╗
+    <!-- ╔════════════════════════════════════════╗
      ║  PANEL 6 — TRANSITIONS & ANIMATIONS   ║
      ╚════════════════════════════════════════╝ -->
-<div class="panel" id="panel-5">
+    <div class="panel">
 
-  <div class="chapter-header">
-    <div class="chapter-label">Chapitre 6 · Mouvement</div>
-    <h1 class="chapter-title">Transitions &amp; Animations</h1>
-    <p class="chapter-desc">CSS peut animer des propriétés visuelles pour rendre les interfaces plus vivantes et agréables, sans JavaScript.</p>
-  </div>
+      <div class="chapter-header">
+        <div class="chapter-label">Chapitre 6 · Mouvement</div>
+        <h1 class="chapter-title">Transitions &amp; Animations</h1>
+        <p class="chapter-desc">CSS peut animer des propriétés visuelles pour rendre les interfaces plus vivantes et
+          agréables, sans JavaScript.</p>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>Les transitions</div>
-  <div class="info-card">
-    Une <strong>transition</strong> anime le changement d'une propriété CSS d'une valeur à une autre — par exemple, quand on survole un bouton. Elle s'active sur un déclencheur comme <code>:hover</code>.
-  </div>
+      <div class="sub-heading"><span class="sh-bar"></span>Les transitions</div>
+      <div class="info-card">
+        Une <strong>transition</strong> anime le changement d'une propriété CSS d'une valeur à une autre — par exemple,
+        quand on survole un bouton. Elle s'active sur un déclencheur comme <code>:hover</code>.
+      </div>
 
-  <div class="prop-grid">
-    <div class="prop-card">
-      <div class="prop-card-name"><code>transition-property</code></div>
-      <div class="prop-card-desc">Propriété(s) à animer.</div>
-      <div class="prop-card-example">transition-property: background-color;</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>transition-duration</code></div>
-      <div class="prop-card-desc">Durée de la transition.</div>
-      <div class="prop-card-example">transition-duration: 0.3s;</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>transition-delay</code></div>
-      <div class="prop-card-desc">Délai avant le démarrage de la transition.</div>
-      <div class="prop-card-example">transition-delay: 0.1s;</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>transition</code> <span class="pc-type">super-propriété</span></div>
-      <div class="prop-card-desc">Combine property, duration et delay.</div>
-      <div class="prop-card-example">transition: all 0.3s ease;</div>
-    </div>
-  </div>
+      <div class="prop-grid">
+        <div class="prop-card">
+          <div class="prop-card-name"><code>transition-property</code></div>
+          <div class="prop-card-desc">Propriété(s) à animer.</div>
+          <div class="prop-card-example">transition-property: background-color;</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>transition-duration</code></div>
+          <div class="prop-card-desc">Durée de la transition.</div>
+          <div class="prop-card-example">transition-duration: 0.3s;</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>transition-delay</code></div>
+          <div class="prop-card-desc">Délai avant le démarrage de la transition.</div>
+          <div class="prop-card-example">transition-delay: 0.1s;</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>transition</code> <span class="pc-type">super-propriété</span></div>
+          <div class="prop-card-desc">Combine property, duration et delay.</div>
+          <div class="prop-card-example">transition: all 0.3s ease;</div>
+        </div>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>Les animations (@keyframes)</div>
-  <div class="info-card">
-    Les <strong>animations</strong> sont plus puissantes que les transitions : elles définissent plusieurs états intermédiaires avec <code>@keyframes</code>, et se déclenchent automatiquement.
-  </div>
+      <div class="sub-heading"><span class="sh-bar"></span>Les animations (@keyframes)</div>
+      <div class="info-card">
+        Les <strong>animations</strong> sont plus puissantes que les transitions : elles définissent plusieurs états
+        intermédiaires avec <code>@keyframes</code>, et se déclenchent automatiquement.
+      </div>
 
-  <div class="code-block">
-    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">animation.css</div></div>
-    <pre><span class="cm">/* 1. Définir l'animation */</span>
+      <div class="code-block">
+        <div class="code-block-bar">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <div class="code-block-filename">animation.css</div>
+        </div>
+        <pre><span class="cm">/* 1. Définir l'animation */</span>
 <span class="sel">@keyframes</span> <span class="val">pulsation</span> <span class="punc">{</span>
   <span class="sel">0%</span>   <span class="punc">{</span> <span class="prop">transform</span><span class="punc">:</span> <span class="val">scale(1)</span><span class="punc">;</span>   <span class="prop">opacity</span><span class="punc">:</span> <span class="val">1</span><span class="punc">; }</span>
   <span class="sel">50%</span>  <span class="punc">{</span> <span class="prop">transform</span><span class="punc">:</span> <span class="val">scale(1.1)</span><span class="punc">;</span> <span class="prop">opacity</span><span class="punc">:</span> <span class="val">0.8</span><span class="punc">; }</span>
@@ -750,51 +1030,59 @@
 <span class="sel">.bouton-anime</span> <span class="punc">{</span>
   <span class="prop">animation</span><span class="punc">:</span> <span class="val">pulsation 1.2s infinite alternate</span><span class="punc">;</span>
 <span class="punc">}</span></pre>
-  </div>
+      </div>
 
-  <div class="prop-grid">
-    <div class="prop-card">
-      <div class="prop-card-name"><code>animation-name</code></div>
-      <div class="prop-card-desc">Nom du <code>@keyframes</code> à utiliser.</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>animation-duration</code></div>
-      <div class="prop-card-desc">Durée d'un cycle de l'animation.</div>
-      <div class="prop-card-example">animation-duration: 2s;</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>animation-delay</code></div>
-      <div class="prop-card-desc">Délai avant le démarrage.</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>animation-iteration-count</code></div>
-      <div class="prop-card-desc">Nombre de répétitions.</div>
-      <div class="prop-card-values"><span class="val-chip">1</span><span class="val-chip">3</span><span class="val-chip">infinite</span></div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>animation-direction</code></div>
-      <div class="prop-card-desc">Direction du cycle d'animation.</div>
-      <div class="prop-card-values"><span class="val-chip">normal</span><span class="val-chip">reverse</span><span class="val-chip">alternate</span></div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>transform</code></div>
-      <div class="prop-card-desc">Transformations 2D/3D appliquées à l'élément.</div>
-      <div class="prop-card-values"><span class="val-chip">rotate()</span><span class="val-chip">scale()</span><span class="val-chip">translate()</span><span class="val-chip">skew()</span></div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>filter</code></div>
-      <div class="prop-card-desc">Effets visuels sur un élément.</div>
-      <div class="prop-card-values"><span class="val-chip">blur()</span><span class="val-chip">grayscale()</span><span class="val-chip">invert()</span><span class="val-chip">brightness()</span></div>
-    </div>
-  </div>
+      <div class="prop-grid">
+        <div class="prop-card">
+          <div class="prop-card-name"><code>animation-name</code></div>
+          <div class="prop-card-desc">Nom du <code>@keyframes</code> à utiliser.</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>animation-duration</code></div>
+          <div class="prop-card-desc">Durée d'un cycle de l'animation.</div>
+          <div class="prop-card-example">animation-duration: 2s;</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>animation-delay</code></div>
+          <div class="prop-card-desc">Délai avant le démarrage.</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>animation-iteration-count</code></div>
+          <div class="prop-card-desc">Nombre de répétitions.</div>
+          <div class="prop-card-values"><span class="val-chip">1</span><span class="val-chip">3</span><span
+              class="val-chip">infinite</span></div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>animation-direction</code></div>
+          <div class="prop-card-desc">Direction du cycle d'animation.</div>
+          <div class="prop-card-values"><span class="val-chip">normal</span><span class="val-chip">reverse</span><span
+              class="val-chip">alternate</span></div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>transform</code></div>
+          <div class="prop-card-desc">Transformations 2D/3D appliquées à l'élément.</div>
+          <div class="prop-card-values"><span class="val-chip">rotate()</span><span class="val-chip">scale()</span><span
+              class="val-chip">translate()</span><span class="val-chip">skew()</span></div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>filter</code></div>
+          <div class="prop-card-desc">Effets visuels sur un élément.</div>
+          <div class="prop-card-values"><span class="val-chip">blur()</span><span
+              class="val-chip">grayscale()</span><span class="val-chip">invert()</span><span
+              class="val-chip">brightness()</span></div>
+        </div>
+      </div>
 
-  <!-- Lab animations -->
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Transitions &amp; Animations — teste en direct</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">CSS + HTML</div>
-        <textarea id="lab-anim">&lt;style&gt;
+      <!-- Lab animations -->
+      <div class="lab-wrap">
+        <div class="lab-header">
+          <div class="lab-title">🧪 Transitions &amp; Animations — teste en direct</div>
+          <div class="lab-badge">Live Preview</div>
+        </div>
+        <div class="lab-body">
+          <div class="lab-editor">
+            <div class="lab-editor-label">CSS + HTML</div>
+            <textarea id="lab-anim">&lt;style&gt;
   @keyframes glisser {
     from { transform: translateX(0);   opacity: 0.3; }
     to   { transform: translateX(60px); opacity: 1; }
@@ -824,102 +1112,142 @@
 
 &lt;div class="boite"&gt;&lt;/div&gt;
 &lt;button class="btn-hover"&gt;Survole-moi&lt;/button&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-anim','result-anim')">▶ Run</button><span class="run-hint">Lance pour voir les animations !</span></div>
+            <div class="lab-run"><button class="run-btn" onclick="runLab('lab-anim','result-anim')">▶ Run</button><span
+                class="run-hint">Lance pour voir les animations !</span></div>
+          </div>
+          <div class="lab-preview">
+            <div class="lab-preview-label">Résultat</div>
+            <div class="lab-result" id="result-anim"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run pour voir les
+                animations</em></div>
+          </div>
+        </div>
       </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-anim"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run pour voir les animations</em></div>
+
+      <div class="nav-buttons">
+        <button class="btn-prev">← Mise en page</button>
+        <button class="btn-next">Pratique &amp; Exercices <span class="arrow">→</span></button>
       </div>
     </div>
-  </div>
-
-  <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(4)">← Mise en page</button>
-    <button class="btn-next" onclick="goTo(6)">Pratique &amp; Exercices <span class="arrow">→</span></button>
-  </div>
-</div>
 
 
-<!-- ╔════════════════════════════════════════╗
+    <!-- ╔════════════════════════════════════════╗
      ║  PANEL 7 — PRATIQUE & EXERCICES       ║
      ╚════════════════════════════════════════╝ -->
-<div class="panel" id="panel-6">
+    <div class="panel">
 
-  <div class="chapter-header">
-    <div class="chapter-label">Chapitre 7 · Mise en pratique</div>
-    <h1 class="chapter-title">Pratique &amp; Exercices</h1>
-    <p class="chapter-desc">Consolide tout ce que tu as appris avec ces exercices interactifs. Lis chaque question attentivement avant de répondre.</p>
-  </div>
-
-  <!-- Ex 1 — fill in -->
-  <div class="sub-heading"><span class="sh-bar"></span>Exercice 1 — Complète la règle CSS</div>
-  <div class="fill-ex" id="ex1">
-    <div class="fill-ex-title">Remplis les propriétés manquantes <span class="fe-badge">Exercice</span></div>
-    <div style="font-family:'Fira Code',monospace;font-size:0.83rem;line-height:2.4;background:var(--code-bg);padding:18px;border-radius:10px;border:1px solid var(--border);">
-      <span style="color:#79c0ff">h1</span> {<br>
-      &nbsp;&nbsp;<input class="fill-blank" id="ex1-1" style="width:110px" placeholder="???"> : <span style="color:#a8ff78">blue</span>; &nbsp;&nbsp;<span style="color:#4a6a85">/* couleur du texte */</span><br>
-      &nbsp;&nbsp;<input class="fill-blank" id="ex1-2" style="width:110px" placeholder="???"> : <span style="color:#a8ff78">center</span>; &nbsp;<span style="color:#4a6a85">/* alignement */</span><br>
-      &nbsp;&nbsp;<input class="fill-blank" id="ex1-3" style="width:110px" placeholder="???"> : <span style="color:#a8ff78">2rem</span>; &nbsp;&nbsp;&nbsp;<span style="color:#4a6a85">/* taille police */</span><br>
-      }
-    </div>
-    <button class="fill-check" onclick="checkEx1()">Vérifier</button>
-    <div class="fill-result" id="ex1-result"></div>
-  </div>
-
-  <!-- Quizzes -->
-  <div class="sub-heading"><span class="sh-bar"></span>Exercice 2 — Questions de compréhension</div>
-
-  <div class="quiz-box" id="quiz3">
-    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quelle propriété CSS crée un espace entre le contenu et la bordure ?</div></div></div>
-    <div class="quiz-body">
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,false)"><span class="quiz-opt-letter">A</span><code>margin</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,true)"><span class="quiz-opt-letter">B</span><code>padding</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,false)"><span class="quiz-opt-letter">C</span><code>border</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,false)"><span class="quiz-opt-letter">D</span><code>spacing</code></button>
+      <div class="chapter-header">
+        <div class="chapter-label">Chapitre 7 · Mise en pratique</div>
+        <h1 class="chapter-title">Pratique &amp; Exercices</h1>
+        <p class="chapter-desc">Consolide tout ce que tu as appris avec ces exercices interactifs. Lis chaque question
+          attentivement avant de répondre.</p>
       </div>
-      <div class="quiz-feedback" id="quiz3-fb"></div>
-    </div>
-  </div>
 
-  <div class="quiz-box" id="quiz4">
-    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quelle déclaration active Flexbox sur un conteneur ?</div></div></div>
-    <div class="quiz-body">
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,false)"><span class="quiz-opt-letter">A</span><code>flex: active;</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,false)"><span class="quiz-opt-letter">B</span><code>display: block;</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,true)"><span class="quiz-opt-letter">C</span><code>display: flex;</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,false)"><span class="quiz-opt-letter">D</span><code>flex-direction: row;</code></button>
+      <!-- Ex 1 — fill in -->
+      <div class="sub-heading"><span class="sh-bar"></span>Exercice 1 — Complète la règle CSS</div>
+      <div class="fill-ex">
+        <div class="fill-ex-title">Remplis les propriétés manquantes <span class="fe-badge">Exercice</span></div>
+        <div
+          style="font-family:'Fira Code',monospace;font-size:0.83rem;line-height:2.4;background:var(--code-bg);padding:18px;border-radius:10px;border:1px solid var(--border);">
+          <span style="color:#79c0ff">h1</span> {<br>
+          &nbsp;&nbsp;<input class="fill-blank" data-question="1" style="width:110px" placeholder="???"> : <span
+            style="color:#a8ff78">blue</span>; &nbsp;&nbsp;<span style="color:#4a6a85">/* couleur du texte */</span><br>
+          &nbsp;&nbsp;<input class="fill-blank" data-question="2" style="width:110px" placeholder="???"> : <span
+            style="color:#a8ff78">center</span>; &nbsp;<span style="color:#4a6a85">/* alignement */</span><br>
+          &nbsp;&nbsp;<input class="fill-blank" data-question="3" style="width:110px" placeholder="???"> : <span
+            style="color:#a8ff78">2rem</span>; &nbsp;&nbsp;&nbsp;<span style="color:#4a6a85">/* taille police
+            */</span><br>
+          }
+        </div>
+        <button class="fill-check">Vérifier</button>
+        <div class="fill-result"></div>
       </div>
-      <div class="quiz-feedback" id="quiz4-fb"></div>
-    </div>
-  </div>
 
-  <div class="quiz-box" id="quiz5">
-    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quelle propriété permet d'animer un changement au survol sans JavaScript ?</div></div></div>
-    <div class="quiz-body">
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,false)"><span class="quiz-opt-letter">A</span><code>animation</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,true)"><span class="quiz-opt-letter">B</span><code>transition</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,false)"><span class="quiz-opt-letter">C</span><code>transform</code></button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,false)"><span class="quiz-opt-letter">D</span><code>hover</code></button>
+      <!-- Quizzes -->
+      <div class="sub-heading"><span class="sh-bar"></span>Exercice 2 — Questions de compréhension</div>
+
+      <div class="quiz-box">
+        <div class="quiz-head">
+          <div class="quiz-head-icon">❓</div>
+          <div>
+            <div class="quiz-head-title">Quelle propriété CSS crée un espace entre le contenu et la bordure ?</div>
+          </div>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false"><span
+                class="quiz-opt-letter">A</span><code>margin</code></button>
+            <button class="quiz-opt" data-correct="true"><span
+                class="quiz-opt-letter">B</span><code>padding</code></button>
+            <button class="quiz-opt" data-correct="false"><span
+                class="quiz-opt-letter">C</span><code>border</code></button>
+            <button class="quiz-opt" data-correct="false"><span
+                class="quiz-opt-letter">D</span><code>spacing</code></button>
+          </div>
+          <div class="quiz-feedback" id="quiz3-fb"></div>
+        </div>
       </div>
-      <div class="quiz-feedback" id="quiz5-fb"></div>
-    </div>
-  </div>
 
-  <!-- Exercice final -->
-  <div class="sub-heading"><span class="sh-bar"></span>Exercice final — Stylise une carte complète</div>
-  <div class="info-card">
-    Crée une carte de profil complète en utilisant toutes les propriétés apprises : couleurs, typographie, box model, et une transition au survol.
-  </div>
+      <div class="quiz-box">
+        <div class="quiz-head">
+          <div class="quiz-head-icon">❓</div>
+          <div>
+            <div class="quiz-head-title">Quelle déclaration active Flexbox sur un conteneur ?</div>
+          </div>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false"><span
+                class="quiz-opt-letter">A</span><code>flex: active;</code></button>
+            <button class="quiz-opt" data-correct="false"><span
+                class="quiz-opt-letter">B</span><code>display: block;</code></button>
+            <button class="quiz-opt" data-correct="true"><span
+                class="quiz-opt-letter">C</span><code>display: flex;</code></button>
+            <button class="quiz-opt" data-correct="false"><span
+                class="quiz-opt-letter">D</span><code>flex-direction: row;</code></button>
+          </div>
+          <div class="quiz-feedback" id="quiz4-fb"></div>
+        </div>
+      </div>
 
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🏆 Exercice final — Ma carte de profil</div><div class="lab-badge">Libre</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">Écris ton CSS ici</div>
-        <textarea id="lab-final" style="min-height:260px">&lt;style&gt;
+      <div class="quiz-box">
+        <div class="quiz-head">
+          <div class="quiz-head-icon">❓</div>
+          <div>
+            <div class="quiz-head-title">Quelle propriété permet d'animer un changement au survol sans JavaScript ?
+            </div>
+          </div>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false"><span
+                class="quiz-opt-letter">A</span><code>animation</code></button>
+            <button class="quiz-opt" data-correct="true"><span
+                class="quiz-opt-letter">B</span><code>transition</code></button>
+            <button class="quiz-opt" data-correct="false"><span
+                class="quiz-opt-letter">C</span><code>transform</code></button>
+            <button class="quiz-opt" data-correct="false"><span
+                class="quiz-opt-letter">D</span><code>hover</code></button>
+          </div>
+          <div class="quiz-feedback" id="quiz5-fb"></div>
+        </div>
+      </div>
+
+      <!-- Exercice final -->
+      <div class="sub-heading"><span class="sh-bar"></span>Exercice final — Stylise une carte complète</div>
+      <div class="info-card">
+        Crée une carte de profil complète en utilisant toutes les propriétés apprises : couleurs, typographie, box
+        model, et une transition au survol.
+      </div>
+
+      <div class="lab-wrap">
+        <div class="lab-header">
+          <div class="lab-title">🏆 Exercice final — Ma carte de profil</div>
+          <div class="lab-badge">Libre</div>
+        </div>
+        <div class="lab-body">
+          <div class="lab-editor">
+            <div class="lab-editor-label">Écris ton CSS ici</div>
+            <textarea id="lab-final" style="min-height:260px">&lt;style&gt;
   body { font-family: Arial, sans-serif; background: #f0f4ff; }
 
   .carte-profil {
@@ -961,37 +1289,46 @@
   &lt;div class="role"&gt;Élève Bac STI&lt;/div&gt;
   &lt;span class="badge-css"&gt;CSS3 ✓&lt;/span&gt;
 &lt;/div&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-final','result-final')">▶ Run</button><span class="run-hint">Personnalise et survole la carte !</span></div>
+            <div class="lab-run"><button class="run-btn" onclick="runLab('lab-final','result-final')">▶
+                Run</button><span class="run-hint">Personnalise et survole la carte !</span></div>
+          </div>
+          <div class="lab-preview">
+            <div class="lab-preview-label">Ta carte</div>
+            <div class="lab-result" id="result-final"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run pour voir ta
+                carte</em></div>
+          </div>
+        </div>
       </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Ta carte</div>
-        <div class="lab-result" id="result-final"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run pour voir ta carte</em></div>
+
+      <!-- Bilan -->
+      <div class="sub-heading"><span class="sh-bar"></span>Récapitulatif — Ce que tu as appris</div>
+      <div class="concept-box">
+        <div class="cb-label">✅ Bilan CSS3</div>
+        <p>
+          Tu maîtrises maintenant les bases de CSS3 : la <strong>syntaxe</strong> et les 3 façons d'intégrer du CSS, les
+          <strong>sélecteurs</strong> (type, id, class, pseudo-classes), les propriétés de <strong>texte et
+            couleur</strong>, le <strong>modèle de boîte</strong> (padding, margin, border), la <strong>mise en
+            page</strong> avec Flexbox et Grid, et les <strong>transitions &amp; animations</strong>. Tu es prêt pour
+          découvrir <strong>JavaScript</strong>.
+        </p>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn-prev">← Transitions &amp; Animations</button>
+        <a href="03-javascript.html" class="btn-next" style="opacity:0.5;">Next - JavaScript<span
+            class="arrow">→</span></a>
       </div>
     </div>
-  </div>
 
-  <!-- Bilan -->
-  <div class="sub-heading"><span class="sh-bar"></span>Récapitulatif — Ce que tu as appris</div>
-  <div class="concept-box">
-    <div class="cb-label">✅ Bilan CSS3</div>
-    <p>
-      Tu maîtrises maintenant les bases de CSS3 : la <strong>syntaxe</strong> et les 3 façons d'intégrer du CSS, les <strong>sélecteurs</strong> (type, id, class, pseudo-classes), les propriétés de <strong>texte et couleur</strong>, le <strong>modèle de boîte</strong> (padding, margin, border), la <strong>mise en page</strong> avec Flexbox et Grid, et les <strong>transitions &amp; animations</strong>. Tu es prêt pour découvrir <strong>JavaScript</strong>.
-    </p>
-  </div>
+  </div><!-- /page -->
 
-  <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(5)">← Transitions &amp; Animations</button>
-    <a href="03-javascript.html" class="btn-next" style="opacity:0.5;">Next - JavaScript<span class="arrow">→</span></a>
-  </div>
-</div>
+  <footer>
+    CSS3 — Apprendre · Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Ben Hariz | Mani
+  </footer>
 
-</div><!-- /page -->
-
-<footer>
-  CSS3 — Apprendre · Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Yousri Ben Hariz
-</footer>
-
-  <script src="js/CSS_Rapel.js"></script>
+  <script src="js/controles.js"></script>
+  <script src="js/02-css3.js"></script>
   <script src="js/theme-manager.js"></script>
 </body>
+
 </html>

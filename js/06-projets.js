@@ -1,0 +1,2 @@
+initPanels();
+initNavBar();

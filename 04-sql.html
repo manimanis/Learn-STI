@@ -1,229 +1,334 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-<meta charset="UTF-8">
-<title>SQL — Tutoriel Complet</title>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <title>SQL — Tutoriel Complet</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Sora:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
 
-<!-- HEADER -->
-<div class="header">
-  <a href="03-javascript.html" class="back-link">← JavaScript</a>
-  <div class="header-inner">
-    <div class="badge">Bac Sciences Informatique · STI · 2024-2025</div>
-    <h1>Apprendre SQL</h1>
-    <p>Un guide pas à pas pour créer, gérer et interroger une base de données</p>
+  <!-- HEADER -->
+  <div class="header">
+    <a href="03-javascript.html" class="back-link">← JavaScript</a>
+    <div class="header-inner">
+      <div class="badge">Bac Sciences Informatique · STI · 2024-2025</div>
+      <h1>Apprendre SQL</h1>
+      <p>Un guide pas à pas pour créer, gérer et interroger une base de données</p>
+    </div>
   </div>
-</div>
 
-<!-- PROGRESS NAV -->
-<nav class="progress-nav">
-  <div class="progress-nav-inner">
-    <button class="pnav-item active" onclick="goTo(0)"><span class="pnav-num">1</span>C'est quoi SQL ?</button>
-    <button class="pnav-item" onclick="goTo(1)"><span class="pnav-num">2</span>Types &amp; Contraintes</button>
-    <button class="pnav-item" onclick="goTo(2)"><span class="pnav-num">3</span>Définir les données</button>
-    <button class="pnav-item" onclick="goTo(3)"><span class="pnav-num">4</span>SELECT</button>
-    <button class="pnav-item" onclick="goTo(4)"><span class="pnav-num">5</span>INSERT / UPDATE / DELETE</button>
-    <button class="pnav-item" onclick="goTo(5)"><span class="pnav-num">6</span>Fonctions &amp; Groupes</button>
-    <button class="pnav-item" onclick="goTo(6)"><span class="pnav-num">7</span>Jointures &amp; Relations</button>
-    <button class="pnav-item" onclick="goTo(7)"><span class="pnav-num">8</span>Pratique &amp; Exercices</button>
-  </div>
-</nav>
+  <!-- PROGRESS NAV -->
+  <nav class="progress-nav">
+    <div class="progress-nav-inner">
+      <button class="pnav-item active"><span class="pnav-num">1</span>C'est quoi SQL ?</button>
+      <button class="pnav-item"><span class="pnav-num">2</span>Types &amp; Contraintes</button>
+      <button class="pnav-item"><span class="pnav-num">3</span>Définir les données</button>
+      <button class="pnav-item"><span class="pnav-num">4</span>SELECT</button>
+      <button class="pnav-item"><span class="pnav-num">5</span>INSERT / UPDATE / DELETE</button>
+      <button class="pnav-item"><span class="pnav-num">6</span>Fonctions &amp; Groupes</button>
+      <button class="pnav-item"><span class="pnav-num">7</span>Jointures &amp; Relations</button>
+      <button class="pnav-item"><span class="pnav-num">8</span>Pratique &amp; Exercices</button>
+    </div>
+  </nav>
 
-<div class="page">
+  <div class="page">
 
-<!-- ╔══════════════════════════════════════╗
+    <!-- ╔══════════════════════════════════════╗
      ║  PANEL 1 — C'EST QUOI SQL ?          ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel active" id="panel-0">
+    <div class="panel active">
 
-  <div class="chapter-header">
-    <div class="chapter-label">Chapitre 1 · Introduction</div>
-    <h1 class="chapter-title">C'est quoi SQL ?</h1>
-    <p class="chapter-desc">Avant de stocker des données dans une base, il faut comprendre ce qu'est SQL et comment les données sont organisées.</p>
-  </div>
-
-  <div class="concept-box">
-    <div class="cb-label">// Définition</div>
-    <p><strong>SQL</strong> signifie <strong>Structured Query Language</strong> (langage de requêtes structurées). C'est le langage standard pour <strong>créer, modifier et interroger</strong> une base de données relationnelle comme <strong>MySQL</strong> ou MariaDB.</p>
-  </div>
-
-  <div class="analogy">
-    <div class="a-label">💡 Analogie</div>
-    <p>Une <strong>base de données</strong> est comme un <strong>classeur Excel</strong>. Chaque <strong>table</strong> est une feuille. Chaque <strong>colonne</strong> est un champ (Nom, Âge, Note…). Chaque <strong>ligne</strong> est un enregistrement (les données d'un élève). SQL est le langage qui permet de lire, ajouter ou modifier ces données.</p>
-  </div>
-
-  <div class="sub-heading"><span class="sh-bar"></span>Les 3 rôles de SQL</div>
-  <div class="prop-grid">
-    <div class="prop-card">
-      <div class="prop-card-name">DDL <span class="pc-type">Définition</span></div>
-      <div class="prop-card-desc"><strong>Data Definition Language</strong> — Crée et modifie la structure des tables.</div>
-      <div class="prop-card-values"><span class="val-chip">CREATE</span><span class="val-chip">ALTER</span><span class="val-chip">DROP</span></div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name">DML <span class="pc-type">Manipulation</span></div>
-      <div class="prop-card-desc"><strong>Data Manipulation Language</strong> — Lit et modifie les données dans les tables.</div>
-      <div class="prop-card-values"><span class="val-chip">SELECT</span><span class="val-chip">INSERT</span><span class="val-chip">UPDATE</span><span class="val-chip">DELETE</span></div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name">MySQL via XAMPP</div>
-      <div class="prop-card-desc">Dans le cours, on utilise <strong>MySQL</strong> (via XAMPP) et son interface <strong>phpMyAdmin</strong> pour gérer les bases de données.</div>
-      <div class="prop-card-values"><span class="val-chip">XAMPP</span><span class="val-chip">phpMyAdmin</span><span class="val-chip">MySQLi</span></div>
-    </div>
-  </div>
-
-  <div class="sub-heading"><span class="sh-bar"></span>Structure d'une base de données</div>
-  <div class="db-diagram">
-    <div class="db-diagram-label">Exemple — Base de données "ecole"</div>
-    <div class="db-tables">
-      <div class="db-table">
-        <div class="db-table-name">📋 eleve</div>
-        <div class="db-col"><span class="db-pk">PK</span><span class="db-col-name">id_eleve</span><span class="db-col-type">INT</span></div>
-        <div class="db-col"><span style="width:28px"></span><span class="db-col-name">nom</span><span class="db-col-type">VARCHAR(50)</span></div>
-        <div class="db-col"><span style="width:28px"></span><span class="db-col-name">prenom</span><span class="db-col-type">VARCHAR(50)</span></div>
-        <div class="db-col"><span style="width:28px"></span><span class="db-col-name">date_naissance</span><span class="db-col-type">DATE</span></div>
-        <div class="db-col"><span class="db-fk">FK</span><span class="db-col-name">id_classe</span><span class="db-col-type">INT</span></div>
+      <div class="chapter-header">
+        <div class="chapter-label">Chapitre 1 · Introduction</div>
+        <h1 class="chapter-title">C'est quoi SQL ?</h1>
+        <p class="chapter-desc">Avant de stocker des données dans une base, il faut comprendre ce qu'est SQL et comment
+          les données sont organisées.</p>
       </div>
-      <div class="db-arrow">→</div>
-      <div class="db-table">
-        <div class="db-table-name">📋 classe</div>
-        <div class="db-col"><span class="db-pk">PK</span><span class="db-col-name">id_classe</span><span class="db-col-type">INT</span></div>
-        <div class="db-col"><span style="width:28px"></span><span class="db-col-name">libelle</span><span class="db-col-type">VARCHAR(30)</span></div>
-        <div class="db-col"><span style="width:28px"></span><span class="db-col-name">niveau</span><span class="db-col-type">VARCHAR(20)</span></div>
+
+      <div class="concept-box">
+        <div class="cb-label">// Définition</div>
+        <p><strong>SQL</strong> signifie <strong>Structured Query Language</strong> (langage de requêtes structurées).
+          C'est le langage standard pour <strong>créer, modifier et interroger</strong> une base de données
+          relationnelle comme <strong>MySQL</strong> ou MariaDB.</p>
       </div>
-      <div class="db-arrow" style="opacity:0.3;font-size:0.8rem;writing-mode:vertical-lr;transform:none;padding:0">PK = Clé primaire<br>FK = Clé étrangère</div>
-    </div>
-  </div>
 
-  <div class="quiz-box" id="quiz1">
-    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Question rapide</div><div class="quiz-head-sub">Vérifie ta compréhension</div></div></div>
-    <div class="quiz-body">
-      <div class="quiz-q">Que signifie SQL ?</div>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,false)"><span class="quiz-opt-letter">A</span>Simple Query List</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,true)"><span class="quiz-opt-letter">B</span>Structured Query Language</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,false)"><span class="quiz-opt-letter">C</span>Standard Query Logic</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz1',this,false)"><span class="quiz-opt-letter">D</span>Server Query Language</button>
+      <div class="analogy">
+        <div class="a-label">💡 Analogie</div>
+        <p>Une <strong>base de données</strong> est comme un <strong>classeur Excel</strong>. Chaque
+          <strong>table</strong> est une feuille. Chaque <strong>colonne</strong> est un champ (Nom, Âge, Note…). Chaque
+          <strong>ligne</strong> est un enregistrement (les données d'un élève). SQL est le langage qui permet de lire,
+          ajouter ou modifier ces données.
+        </p>
       </div>
-      <div class="quiz-feedback" id="quiz1-fb"></div>
+
+      <div class="sub-heading"><span class="sh-bar"></span>Les 3 rôles de SQL</div>
+      <div class="prop-grid">
+        <div class="prop-card">
+          <div class="prop-card-name">DDL <span class="pc-type">Définition</span></div>
+          <div class="prop-card-desc"><strong>Data Definition Language</strong> — Crée et modifie la structure des
+            tables.</div>
+          <div class="prop-card-values"><span class="val-chip">CREATE</span><span class="val-chip">ALTER</span><span
+              class="val-chip">DROP</span></div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name">DML <span class="pc-type">Manipulation</span></div>
+          <div class="prop-card-desc"><strong>Data Manipulation Language</strong> — Lit et modifie les données dans les
+            tables.</div>
+          <div class="prop-card-values"><span class="val-chip">SELECT</span><span class="val-chip">INSERT</span><span
+              class="val-chip">UPDATE</span><span class="val-chip">DELETE</span></div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name">MySQL via XAMPP</div>
+          <div class="prop-card-desc">Dans le cours, on utilise <strong>MySQL</strong> (via XAMPP) et son interface
+            <strong>phpMyAdmin</strong> pour gérer les bases de données.
+          </div>
+          <div class="prop-card-values"><span class="val-chip">XAMPP</span><span class="val-chip">phpMyAdmin</span><span
+              class="val-chip">MySQLi</span></div>
+        </div>
+      </div>
+
+      <div class="sub-heading"><span class="sh-bar"></span>Structure d'une base de données</div>
+      <div class="db-diagram">
+        <div class="db-diagram-label">Exemple — Base de données "ecole"</div>
+        <div class="db-tables">
+          <div class="db-table">
+            <div class="db-table-name">📋 eleve</div>
+            <div class="db-col"><span class="db-pk">PK</span><span class="db-col-name">id_eleve</span><span
+                class="db-col-type">INT</span></div>
+            <div class="db-col"><span style="width:28px"></span><span class="db-col-name">nom</span><span
+                class="db-col-type">VARCHAR(50)</span></div>
+            <div class="db-col"><span style="width:28px"></span><span class="db-col-name">prenom</span><span
+                class="db-col-type">VARCHAR(50)</span></div>
+            <div class="db-col"><span style="width:28px"></span><span class="db-col-name">date_naissance</span><span
+                class="db-col-type">DATE</span></div>
+            <div class="db-col"><span class="db-fk">FK</span><span class="db-col-name">id_classe</span><span
+                class="db-col-type">INT</span></div>
+          </div>
+          <div class="db-arrow">→</div>
+          <div class="db-table">
+            <div class="db-table-name">📋 classe</div>
+            <div class="db-col"><span class="db-pk">PK</span><span class="db-col-name">id_classe</span><span
+                class="db-col-type">INT</span></div>
+            <div class="db-col"><span style="width:28px"></span><span class="db-col-name">libelle</span><span
+                class="db-col-type">VARCHAR(30)</span></div>
+            <div class="db-col"><span style="width:28px"></span><span class="db-col-name">niveau</span><span
+                class="db-col-type">VARCHAR(20)</span></div>
+          </div>
+          <div class="db-arrow" style="opacity:0.3;font-size:0.8rem;writing-mode:vertical-lr;transform:none;padding:0">
+            PK = Clé primaire<br>FK = Clé étrangère</div>
+        </div>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-head">
+          <div class="quiz-head-icon">❓</div>
+          <div>
+            <div class="quiz-head-title">Question rapide</div>
+            <div class="quiz-head-sub">Vérifie ta compréhension</div>
+          </div>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-q">Que signifie SQL ?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span>Simple Query
+              List</button>
+            <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">B</span>Structured Query
+              Language</button>
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">C</span>Standard Query
+              Logic</button>
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">D</span>Server Query
+              Language</button>
+          </div>
+          <div class="quiz-feedback" id="quiz1-fb"></div>
+        </div>
+      </div>
+
+      <div class="nav-buttons"><span></span><button class="btn-next">Types &amp; Contraintes <span
+            class="arrow">→</span></button></div>
     </div>
-  </div>
-
-  <div class="nav-buttons"><span></span><button class="btn-next" onclick="goTo(1)">Types &amp; Contraintes <span class="arrow">→</span></button></div>
-</div>
 
 
-<!-- ╔══════════════════════════════════════╗
+    <!-- ╔══════════════════════════════════════╗
      ║  PANEL 2 — TYPES & CONTRAINTES       ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-1">
+    <div class="panel">
 
-  <div class="chapter-header">
-    <div class="chapter-label">Chapitre 2 · Définir les colonnes</div>
-    <h1 class="chapter-title">Types de données &amp; Contraintes</h1>
-    <p class="chapter-desc">Chaque colonne d'une table doit avoir un <strong>type</strong> précis. Les contraintes garantissent l'<strong>intégrité</strong> des données.</p>
-  </div>
-
-  <div class="sub-heading"><span class="sh-bar"></span>Les types de données</div>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Type SQL</th><th>Catégorie</th><th>Description</th><th>Exemple</th></tr></thead>
-      <tbody>
-        <tr><td>INT</td><td>Numérique</td><td>Entier (positif ou négatif)</td><td><code>age INT</code></td></tr>
-        <tr><td>DECIMAL</td><td>Numérique</td><td>Nombre réel avec décimales précises</td><td><code>prix DECIMAL(8,2)</code></td></tr>
-        <tr><td>CHAR(n)</td><td>Texte</td><td>Chaîne de caractères de <strong>longueur fixe</strong> n</td><td><code>code CHAR(5)</code></td></tr>
-        <tr><td>VARCHAR(n)</td><td>Texte</td><td>Chaîne de caractères de longueur <strong>variable</strong> (max n)</td><td><code>nom VARCHAR(100)</code></td></tr>
-        <tr><td>TEXT</td><td>Texte</td><td>Texte long de longueur variable sans limite fixe</td><td><code>description TEXT</code></td></tr>
-        <tr><td>DATE</td><td>Date/Heure</td><td>Date uniquement au format <code>YYYY-MM-DD</code></td><td><code>2025-06-15</code></td></tr>
-        <tr><td>TIME</td><td>Date/Heure</td><td>Heure au format <code>HH:MM:SS</code></td><td><code>14:30:00</code></td></tr>
-        <tr><td>DATETIME</td><td>Date/Heure</td><td>Date et heure combinées</td><td><code>2025-06-15 14:30:00</code></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="sub-heading"><span class="sh-bar"></span>Les contraintes d'intégrité</div>
-  <div class="info-card">
-    Les contraintes s'ajoutent lors de la création d'une colonne pour <strong>garantir la qualité des données</strong> : empêcher les valeurs nulles, imposer l'unicité, définir des clés…
-  </div>
-  <div class="prop-grid">
-    <div class="prop-card">
-      <div class="prop-card-name"><code>NOT NULL</code></div>
-      <div class="prop-card-desc">La colonne ne peut <strong>pas contenir</strong> de valeur nulle. Obligatoire pour les champs essentiels.</div>
-      <div class="prop-card-example">nom VARCHAR(50) NOT NULL</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>DEFAULT valeur</code></div>
-      <div class="prop-card-desc">Attribue une <strong>valeur par défaut</strong> si aucune valeur n'est fournie lors de l'insertion.</div>
-      <div class="prop-card-example">actif BOOLEAN DEFAULT true</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>CHECK (condition)</code></div>
-      <div class="prop-card-desc">Vérifie que les valeurs respectent une <strong>condition</strong> logique avant insertion.</div>
-      <div class="prop-card-example">note DECIMAL CHECK (note BETWEEN 0 AND 20)</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>UNIQUE</code></div>
-      <div class="prop-card-desc">Garantit que toutes les valeurs de la colonne sont <strong>différentes</strong> (pas de doublons).</div>
-      <div class="prop-card-example">email VARCHAR(100) UNIQUE</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>PRIMARY KEY</code> <span class="pc-type">PK</span></div>
-      <div class="prop-card-desc">Identifiant <strong>unique et non nul</strong> de chaque ligne. Chaque table doit en avoir une.</div>
-      <div class="prop-card-example">id INT PRIMARY KEY AUTO_INCREMENT</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>FOREIGN KEY</code> <span class="pc-type">FK</span></div>
-      <div class="prop-card-desc">Lien vers la clé primaire d'une <strong>autre table</strong>. Garantit la cohérence entre tables.</div>
-      <div class="prop-card-example">FOREIGN KEY (id_classe) REFERENCES classe(id_classe)</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>ON UPDATE CASCADE</code></div>
-      <div class="prop-card-desc">Met à jour automatiquement la clé étrangère si la clé primaire référencée est modifiée.</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>ON DELETE CASCADE</code></div>
-      <div class="prop-card-desc">Supprime automatiquement les enregistrements de la table fille si l'enregistrement parent est supprimé.</div>
-    </div>
-  </div>
-
-  <div class="quiz-box" id="quiz2">
-    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Question rapide</div></div></div>
-    <div class="quiz-body">
-      <div class="quiz-q">Quelle contrainte garantit qu'une colonne ne peut pas contenir de valeur nulle ?</div>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,false)"><span class="quiz-opt-letter">A</span>UNIQUE</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,false)"><span class="quiz-opt-letter">B</span>DEFAULT</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,true)"><span class="quiz-opt-letter">C</span>NOT NULL</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz2',this,false)"><span class="quiz-opt-letter">D</span>CHECK</button>
+      <div class="chapter-header">
+        <div class="chapter-label">Chapitre 2 · Définir les colonnes</div>
+        <h1 class="chapter-title">Types de données &amp; Contraintes</h1>
+        <p class="chapter-desc">Chaque colonne d'une table doit avoir un <strong>type</strong> précis. Les contraintes
+          garantissent l'<strong>intégrité</strong> des données.</p>
       </div>
-      <div class="quiz-feedback" id="quiz2-fb"></div>
+
+      <div class="sub-heading"><span class="sh-bar"></span>Les types de données</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Type SQL</th>
+              <th>Catégorie</th>
+              <th>Description</th>
+              <th>Exemple</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>INT</td>
+              <td>Numérique</td>
+              <td>Entier (positif ou négatif)</td>
+              <td><code>age INT</code></td>
+            </tr>
+            <tr>
+              <td>DECIMAL</td>
+              <td>Numérique</td>
+              <td>Nombre réel avec décimales précises</td>
+              <td><code>prix DECIMAL(8,2)</code></td>
+            </tr>
+            <tr>
+              <td>CHAR(n)</td>
+              <td>Texte</td>
+              <td>Chaîne de caractères de <strong>longueur fixe</strong> n</td>
+              <td><code>code CHAR(5)</code></td>
+            </tr>
+            <tr>
+              <td>VARCHAR(n)</td>
+              <td>Texte</td>
+              <td>Chaîne de caractères de longueur <strong>variable</strong> (max n)</td>
+              <td><code>nom VARCHAR(100)</code></td>
+            </tr>
+            <tr>
+              <td>TEXT</td>
+              <td>Texte</td>
+              <td>Texte long de longueur variable sans limite fixe</td>
+              <td><code>description TEXT</code></td>
+            </tr>
+            <tr>
+              <td>DATE</td>
+              <td>Date/Heure</td>
+              <td>Date uniquement au format <code>YYYY-MM-DD</code></td>
+              <td><code>2025-06-15</code></td>
+            </tr>
+            <tr>
+              <td>TIME</td>
+              <td>Date/Heure</td>
+              <td>Heure au format <code>HH:MM:SS</code></td>
+              <td><code>14:30:00</code></td>
+            </tr>
+            <tr>
+              <td>DATETIME</td>
+              <td>Date/Heure</td>
+              <td>Date et heure combinées</td>
+              <td><code>2025-06-15 14:30:00</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-heading"><span class="sh-bar"></span>Les contraintes d'intégrité</div>
+      <div class="info-card">
+        Les contraintes s'ajoutent lors de la création d'une colonne pour <strong>garantir la qualité des
+          données</strong> : empêcher les valeurs nulles, imposer l'unicité, définir des clés…
+      </div>
+      <div class="prop-grid">
+        <div class="prop-card">
+          <div class="prop-card-name"><code>NOT NULL</code></div>
+          <div class="prop-card-desc">La colonne ne peut <strong>pas contenir</strong> de valeur nulle. Obligatoire pour
+            les champs essentiels.</div>
+          <div class="prop-card-example">nom VARCHAR(50) NOT NULL</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>DEFAULT valeur</code></div>
+          <div class="prop-card-desc">Attribue une <strong>valeur par défaut</strong> si aucune valeur n'est fournie
+            lors de l'insertion.</div>
+          <div class="prop-card-example">actif BOOLEAN DEFAULT true</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>CHECK (condition)</code></div>
+          <div class="prop-card-desc">Vérifie que les valeurs respectent une <strong>condition</strong> logique avant
+            insertion.</div>
+          <div class="prop-card-example">note DECIMAL CHECK (note BETWEEN 0 AND 20)</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>UNIQUE</code></div>
+          <div class="prop-card-desc">Garantit que toutes les valeurs de la colonne sont <strong>différentes</strong>
+            (pas de doublons).</div>
+          <div class="prop-card-example">email VARCHAR(100) UNIQUE</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>PRIMARY KEY</code> <span class="pc-type">PK</span></div>
+          <div class="prop-card-desc">Identifiant <strong>unique et non nul</strong> de chaque ligne. Chaque table doit
+            en avoir une.</div>
+          <div class="prop-card-example">id INT PRIMARY KEY AUTO_INCREMENT</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>FOREIGN KEY</code> <span class="pc-type">FK</span></div>
+          <div class="prop-card-desc">Lien vers la clé primaire d'une <strong>autre table</strong>. Garantit la
+            cohérence entre tables.</div>
+          <div class="prop-card-example">FOREIGN KEY (id_classe) REFERENCES classe(id_classe)</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>ON UPDATE CASCADE</code></div>
+          <div class="prop-card-desc">Met à jour automatiquement la clé étrangère si la clé primaire référencée est
+            modifiée.</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>ON DELETE CASCADE</code></div>
+          <div class="prop-card-desc">Supprime automatiquement les enregistrements de la table fille si l'enregistrement
+            parent est supprimé.</div>
+        </div>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-head">
+          <div class="quiz-head-icon">❓</div>
+          <div>
+            <div class="quiz-head-title">Question rapide</div>
+          </div>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-q">Quelle contrainte garantit qu'une colonne ne peut pas contenir de valeur nulle ?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span>UNIQUE</button>
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">B</span>DEFAULT</button>
+            <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">C</span>NOT
+              NULL</button>
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">D</span>CHECK</button>
+          </div>
+          <div class="quiz-feedback" id="quiz2-fb"></div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn-prev">← C'est quoi SQL ?</button>
+        <button class="btn-next">Définir les données <span class="arrow">→</span></button>
+      </div>
     </div>
-  </div>
-
-  <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(0)">← C'est quoi SQL ?</button>
-    <button class="btn-next" onclick="goTo(2)">Définir les données <span class="arrow">→</span></button>
-  </div>
-</div>
 
 
-<!-- ╔══════════════════════════════════════╗
+    <!-- ╔══════════════════════════════════════╗
      ║  PANEL 3 — DDL : CRÉER / MODIFIER   ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-2">
+    <div class="panel">
 
-  <div class="chapter-header">
-    <div class="chapter-label">Chapitre 3 · DDL — Définition des données</div>
-    <h1 class="chapter-title">Créer &amp; Modifier la structure</h1>
-    <p class="chapter-desc">Le DDL (Data Definition Language) permet de créer des bases, des tables et de modifier leur structure avec <code>CREATE</code>, <code>ALTER</code> et <code>DROP</code>.</p>
-  </div>
+      <div class="chapter-header">
+        <div class="chapter-label">Chapitre 3 · DDL — Définition des données</div>
+        <h1 class="chapter-title">Créer &amp; Modifier la structure</h1>
+        <p class="chapter-desc">Le DDL (Data Definition Language) permet de créer des bases, des tables et de modifier
+          leur structure avec <code>CREATE</code>, <code>ALTER</code> et <code>DROP</code>.</p>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>CREATE — Créer une base et une table</div>
-  <div class="code-block">
-    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">DDL_create.sql</div></div>
-    <pre><span class="cm">-- Créer une base de données</span>
+      <div class="sub-heading"><span class="sh-bar"></span>CREATE — Créer une base et une table</div>
+      <div class="code-block">
+        <div class="code-block-bar">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <div class="code-block-filename">DDL_create.sql</div>
+        </div>
+        <pre><span class="cm">-- Créer une base de données</span>
 <span class="kw">CREATE DATABASE</span> <span class="tb">ecole</span>;
 
 <span class="cm">-- Créer une table avec types et contraintes</span>
@@ -238,29 +343,61 @@
     <span class="kw">FOREIGN KEY</span> (<span class="tb">id_classe</span>) <span class="kw">REFERENCES</span> <span class="tb">classe</span>(<span class="tb">id_classe</span>)
     <span class="kw">ON UPDATE CASCADE ON DELETE CASCADE</span>
 );</pre>
-  </div>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>ALTER — Modifier une table existante</div>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Commande</th><th>Action</th></tr></thead>
-      <tbody>
-        <tr><td>ALTER TABLE t ADD col type [contrainte]</td><td>Ajouter une nouvelle colonne</td></tr>
-        <tr><td>ALTER TABLE t DROP col</td><td>Supprimer une colonne</td></tr>
-        <tr><td>ALTER TABLE t ALTER* col type</td><td>Modifier le type d'une colonne (* ou MODIFY)</td></tr>
-        <tr><td>ALTER TABLE t RENAME** nom1 TO nom2</td><td>Renommer une colonne (** ou CHANGE)</td></tr>
-        <tr><td>ALTER TABLE t ADD CONSTRAINT nom c</td><td>Ajouter une contrainte sur une colonne</td></tr>
-        <tr><td>ALTER TABLE t DROP CONSTRAINT nom</td><td>Supprimer une contrainte</td></tr>
-        <tr><td>ALTER TABLE t ENABLE CONSTRAINT nom</td><td>Activer une contrainte</td></tr>
-        <tr><td>ALTER TABLE t DISABLE CONSTRAINT nom</td><td>Désactiver une contrainte</td></tr>
-      </tbody>
-    </table>
-  </div>
+      <div class="sub-heading"><span class="sh-bar"></span>ALTER — Modifier une table existante</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Commande</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ALTER TABLE t ADD col type [contrainte]</td>
+              <td>Ajouter une nouvelle colonne</td>
+            </tr>
+            <tr>
+              <td>ALTER TABLE t DROP col</td>
+              <td>Supprimer une colonne</td>
+            </tr>
+            <tr>
+              <td>ALTER TABLE t ALTER* col type</td>
+              <td>Modifier le type d'une colonne (* ou MODIFY)</td>
+            </tr>
+            <tr>
+              <td>ALTER TABLE t RENAME** nom1 TO nom2</td>
+              <td>Renommer une colonne (** ou CHANGE)</td>
+            </tr>
+            <tr>
+              <td>ALTER TABLE t ADD CONSTRAINT nom c</td>
+              <td>Ajouter une contrainte sur une colonne</td>
+            </tr>
+            <tr>
+              <td>ALTER TABLE t DROP CONSTRAINT nom</td>
+              <td>Supprimer une contrainte</td>
+            </tr>
+            <tr>
+              <td>ALTER TABLE t ENABLE CONSTRAINT nom</td>
+              <td>Activer une contrainte</td>
+            </tr>
+            <tr>
+              <td>ALTER TABLE t DISABLE CONSTRAINT nom</td>
+              <td>Désactiver une contrainte</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>DROP — Supprimer</div>
-  <div class="code-block">
-    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">DDL_drop.sql</div></div>
-    <pre><span class="cm">-- Supprimer une table</span>
+      <div class="sub-heading"><span class="sh-bar"></span>DROP — Supprimer</div>
+      <div class="code-block">
+        <div class="code-block-bar">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <div class="code-block-filename">DDL_drop.sql</div>
+        </div>
+        <pre><span class="cm">-- Supprimer une table</span>
 <span class="kw">DROP TABLE</span> <span class="tb">eleve</span>;
 
 <span class="cm">-- Supprimer une base de données</span>
@@ -272,76 +409,132 @@
 
 <span class="kw">ALTER TABLE</span> <span class="tb">eleve</span>
   <span class="kw">DROP</span> <span class="tb">telephone</span>;</pre>
-  </div>
+      </div>
 
-  <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(1)">← Types &amp; Contraintes</button>
-    <button class="btn-next" onclick="goTo(3)">SELECT <span class="arrow">→</span></button>
-  </div>
-</div>
+      <div class="nav-buttons">
+        <button class="btn-prev">← Types &amp; Contraintes</button>
+        <button class="btn-next">SELECT <span class="arrow">→</span></button>
+      </div>
+    </div>
 
 
-<!-- ╔══════════════════════════════════════╗
+    <!-- ╔══════════════════════════════════════╗
      ║  PANEL 4 — SELECT                   ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-3">
+    <div class="panel">
 
-  <div class="chapter-header">
-    <div class="chapter-label">Chapitre 4 · Lire les données</div>
-    <h1 class="chapter-title">La requête SELECT</h1>
-    <p class="chapter-desc">SELECT est la commande la plus importante — elle permet de <strong>lire et filtrer les données</strong> d'une ou plusieurs tables.</p>
-  </div>
+      <div class="chapter-header">
+        <div class="chapter-label">Chapitre 4 · Lire les données</div>
+        <h1 class="chapter-title">La requête SELECT</h1>
+        <p class="chapter-desc">SELECT est la commande la plus importante — elle permet de <strong>lire et filtrer les
+            données</strong> d'une ou plusieurs tables.</p>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>Structure complète d'un SELECT</div>
-  <div class="code-block">
-    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">SELECT_structure.sql</div></div>
-    <pre><span class="kw">SELECT</span> [<span class="kw">DISTINCT</span>] <span class="tb">expression</span> [, <span class="tb">col</span>, ... <span class="kw">ou</span> <span class="op">*</span>] [[<span class="kw">AS</span>] <span class="tb">alias</span>]
+      <div class="sub-heading"><span class="sh-bar"></span>Structure complète d'un SELECT</div>
+      <div class="code-block">
+        <div class="code-block-bar">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <div class="code-block-filename">SELECT_structure.sql</div>
+        </div>
+        <pre><span class="kw">SELECT</span> [<span class="kw">DISTINCT</span>] <span class="tb">expression</span> [, <span class="tb">col</span>, ... <span class="kw">ou</span> <span class="op">*</span>] [[<span class="kw">AS</span>] <span class="tb">alias</span>]
 <span class="kw">FROM</span>    <span class="tb">table1</span> [[<span class="kw">AS</span>] <span class="tb">alias</span>] [, <span class="tb">table2</span>, ...]
 [<span class="kw">WHERE</span>   <span class="tb">condition</span>]
 [<span class="kw">GROUP BY</span> <span class="tb">critère</span>]
 [<span class="kw">HAVING</span>  <span class="tb">condition</span>]
 [<span class="kw">ORDER BY</span> <span class="tb">expression</span> [<span class="kw">ASC</span>/<span class="kw">DESC</span>]]</pre>
-  </div>
-
-  <div class="sub-heading"><span class="sh-bar"></span>Les opérateurs de la clause WHERE</div>
-  <div class="two-col">
-    <div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Opérateur</th><th>Signification</th></tr></thead>
-          <tbody>
-            <tr><td>=</td><td>Égale à</td></tr>
-            <tr><td>&lt;&gt;</td><td>Différent de</td></tr>
-            <tr><td>&gt;</td><td>Supérieur à</td></tr>
-            <tr><td>&gt;=</td><td>Supérieur ou égal à</td></tr>
-            <tr><td>&lt;</td><td>Inférieur à</td></tr>
-            <tr><td>&lt;=</td><td>Inférieur ou égal à</td></tr>
-          </tbody>
-        </table>
       </div>
-    </div>
-    <div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Opérateur</th><th>Signification</th></tr></thead>
-          <tbody>
-            <tr><td>IN</td><td>Valeur dans une liste : <code>IN (1, 2, 3)</code></td></tr>
-            <tr><td>BETWEEN</td><td>Entre deux valeurs : <code>BETWEEN 10 AND 20</code></td></tr>
-            <tr><td>LIKE</td><td>Recherche de motif : <code>LIKE 'A%'</code></td></tr>
-            <tr><td>IS NULL</td><td>Valeur nulle</td></tr>
-            <tr><td>AND</td><td>ET logique</td></tr>
-            <tr><td>OR</td><td>OU logique</td></tr>
-            <tr><td>NOT</td><td>NON logique</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>Exemples SELECT progressifs</div>
-  <div class="code-block">
-    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">SELECT_exemples.sql</div></div>
-    <pre><span class="cm">-- Toutes les colonnes de tous les élèves</span>
+      <div class="sub-heading"><span class="sh-bar"></span>Les opérateurs de la clause WHERE</div>
+      <div class="two-col">
+        <div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Opérateur</th>
+                  <th>Signification</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>=</td>
+                  <td>Égale à</td>
+                </tr>
+                <tr>
+                  <td>&lt;&gt;</td>
+                  <td>Différent de</td>
+                </tr>
+                <tr>
+                  <td>&gt;</td>
+                  <td>Supérieur à</td>
+                </tr>
+                <tr>
+                  <td>&gt;=</td>
+                  <td>Supérieur ou égal à</td>
+                </tr>
+                <tr>
+                  <td>&lt;</td>
+                  <td>Inférieur à</td>
+                </tr>
+                <tr>
+                  <td>&lt;=</td>
+                  <td>Inférieur ou égal à</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Opérateur</th>
+                  <th>Signification</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>IN</td>
+                  <td>Valeur dans une liste : <code>IN (1, 2, 3)</code></td>
+                </tr>
+                <tr>
+                  <td>BETWEEN</td>
+                  <td>Entre deux valeurs : <code>BETWEEN 10 AND 20</code></td>
+                </tr>
+                <tr>
+                  <td>LIKE</td>
+                  <td>Recherche de motif : <code>LIKE 'A%'</code></td>
+                </tr>
+                <tr>
+                  <td>IS NULL</td>
+                  <td>Valeur nulle</td>
+                </tr>
+                <tr>
+                  <td>AND</td>
+                  <td>ET logique</td>
+                </tr>
+                <tr>
+                  <td>OR</td>
+                  <td>OU logique</td>
+                </tr>
+                <tr>
+                  <td>NOT</td>
+                  <td>NON logique</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-heading"><span class="sh-bar"></span>Exemples SELECT progressifs</div>
+      <div class="code-block">
+        <div class="code-block-bar">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <div class="code-block-filename">SELECT_exemples.sql</div>
+        </div>
+        <pre><span class="cm">-- Toutes les colonnes de tous les élèves</span>
 <span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">eleve</span>;
 
 <span class="cm">-- Seulement le nom et la note</span>
@@ -367,54 +560,102 @@
 <span class="cm">-- Alias de colonne</span>
 <span class="kw">SELECT</span> <span class="tb">nom</span> <span class="kw">AS</span> <span class="str">"Nom de l'élève"</span>, <span class="tb">note</span> <span class="kw">AS</span> <span class="str">"Note /20"</span>
 <span class="kw">FROM</span> <span class="tb">eleve</span>;</pre>
-  </div>
-
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Simulateur SELECT — visualise le résultat</div><div class="lab-badge">Interactif</div></div>
-    <div class="sql-sim">
-      <div class="sql-editor-label">Choisis une requête à visualiser</div>
-      <div style="padding:14px;background:#f4fbf6;border-bottom:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="run-btn" onclick="showSQLResult(0)">SELECT *</button>
-        <button class="run-btn" onclick="showSQLResult(1)">WHERE note &gt;= 12</button>
-        <button class="run-btn" onclick="showSQLResult(2)">ORDER BY note DESC</button>
-        <button class="run-btn" onclick="showSQLResult(3)">LIKE 'A%'</button>
       </div>
-      <div class="sql-result-label">Résultat de la requête</div>
-      <div class="sql-result-table" id="sql-select-result">
-        <table><thead><tr><th>id_eleve</th><th>nom</th><th>prenom</th><th>note</th><th>id_classe</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Ben Ali</td><td>Youssef</td><td>15.50</td><td>1</td></tr>
-          <tr><td>2</td><td>Amri</td><td>Sara</td><td>18.00</td><td>1</td></tr>
-          <tr><td>3</td><td>Cherif</td><td>Mohamed</td><td>10.00</td><td>2</td></tr>
-          <tr><td>4</td><td>Dali</td><td>Amina</td><td>12.50</td><td>2</td></tr>
-          <tr><td>5</td><td>Amari</td><td>Khaled</td><td>9.00</td><td>1</td></tr>
-        </tbody></table>
+
+      <div class="lab-wrap">
+        <div class="lab-header">
+          <div class="lab-title">🧪 Simulateur SELECT — visualise le résultat</div>
+          <div class="lab-badge">Interactif</div>
+        </div>
+        <div class="sql-sim">
+          <div class="sql-editor-label">Choisis une requête à visualiser</div>
+          <div
+            style="padding:14px;background:#f4fbf6;border-bottom:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="run-btn" onclick="showSQLResult(0)">SELECT *</button>
+            <button class="run-btn" onclick="showSQLResult(1)">WHERE note &gt;= 12</button>
+            <button class="run-btn" onclick="showSQLResult(2)">ORDER BY note DESC</button>
+            <button class="run-btn" onclick="showSQLResult(3)">LIKE 'A%'</button>
+          </div>
+          <div class="sql-result-label">Résultat de la requête</div>
+          <div class="sql-result-table" id="sql-select-result">
+            <table>
+              <thead>
+                <tr>
+                  <th>id_eleve</th>
+                  <th>nom</th>
+                  <th>prenom</th>
+                  <th>note</th>
+                  <th>id_classe</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Ben Ali</td>
+                  <td>Youssef</td>
+                  <td>15.50</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Amri</td>
+                  <td>Sara</td>
+                  <td>18.00</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Cherif</td>
+                  <td>Mohamed</td>
+                  <td>10.00</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Dali</td>
+                  <td>Amina</td>
+                  <td>12.50</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>Amari</td>
+                  <td>Khaled</td>
+                  <td>9.00</td>
+                  <td>1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn-prev">← Définir les données</button>
+        <button class="btn-next">INSERT / UPDATE / DELETE <span class="arrow">→</span></button>
       </div>
     </div>
-  </div>
-
-  <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(2)">← Définir les données</button>
-    <button class="btn-next" onclick="goTo(4)">INSERT / UPDATE / DELETE <span class="arrow">→</span></button>
-  </div>
-</div>
 
 
-<!-- ╔══════════════════════════════════════╗
+    <!-- ╔══════════════════════════════════════╗
      ║  PANEL 5 — INSERT / UPDATE / DELETE ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-4">
+    <div class="panel">
 
-  <div class="chapter-header">
-    <div class="chapter-label">Chapitre 5 · Modifier les données</div>
-    <h1 class="chapter-title">INSERT · UPDATE · DELETE</h1>
-    <p class="chapter-desc">Ces trois commandes DML permettent d'<strong>ajouter</strong>, <strong>modifier</strong> et <strong>supprimer</strong> des données dans les tables.</p>
-  </div>
+      <div class="chapter-header">
+        <div class="chapter-label">Chapitre 5 · Modifier les données</div>
+        <h1 class="chapter-title">INSERT · UPDATE · DELETE</h1>
+        <p class="chapter-desc">Ces trois commandes DML permettent d'<strong>ajouter</strong>, <strong>modifier</strong>
+          et <strong>supprimer</strong> des données dans les tables.</p>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>INSERT — Insérer des données</div>
-  <div class="code-block">
-    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">INSERT.sql</div></div>
-    <pre><span class="cm">-- Syntaxe : INSERT INTO table [(colonnes)] VALUES (valeurs)</span>
+      <div class="sub-heading"><span class="sh-bar"></span>INSERT — Insérer des données</div>
+      <div class="code-block">
+        <div class="code-block-bar">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <div class="code-block-filename">INSERT.sql</div>
+        </div>
+        <pre><span class="cm">-- Syntaxe : INSERT INTO table [(colonnes)] VALUES (valeurs)</span>
 
 <span class="cm">-- Insertion avec toutes les colonnes</span>
 <span class="kw">INSERT INTO</span> <span class="tb">eleve</span> (<span class="tb">nom</span>, <span class="tb">prenom</span>, <span class="tb">note</span>, <span class="tb">id_classe</span>)
@@ -426,15 +667,19 @@
   (<span class="str">'Hamdi'</span>,   <span class="str">'Ali'</span>,   <span class="num">14.0</span>, <span class="num">2</span>),
   (<span class="str">'Mansour'</span>, <span class="str">'Nour'</span>,  <span class="num">17.5</span>, <span class="num">1</span>),
   (<span class="str">'Zaied'</span>,   <span class="str">'Taha'</span>,  <span class="num">11.0</span>, <span class="num">2</span>);</pre>
-  </div>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>UPDATE — Modifier des données</div>
-  <div class="info-card">
-    ⚠️ <strong>Attention :</strong> Sans clause <code>WHERE</code>, UPDATE modifie <strong>toutes les lignes</strong> de la table. Toujours préciser la condition !
-  </div>
-  <div class="code-block">
-    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">UPDATE.sql</div></div>
-    <pre><span class="cm">-- Syntaxe : UPDATE table SET colonne = valeur [WHERE condition]</span>
+      <div class="sub-heading"><span class="sh-bar"></span>UPDATE — Modifier des données</div>
+      <div class="info-card">
+        ⚠️ <strong>Attention :</strong> Sans clause <code>WHERE</code>, UPDATE modifie <strong>toutes les
+          lignes</strong> de la table. Toujours préciser la condition !
+      </div>
+      <div class="code-block">
+        <div class="code-block-bar">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <div class="code-block-filename">UPDATE.sql</div>
+        </div>
+        <pre><span class="cm">-- Syntaxe : UPDATE table SET colonne = valeur [WHERE condition]</span>
 
 <span class="cm">-- Modifier la note de l'élève avec id_eleve = 3</span>
 <span class="kw">UPDATE</span> <span class="tb">eleve</span>
@@ -450,15 +695,19 @@
 <span class="kw">UPDATE</span> <span class="tb">eleve</span>
 <span class="kw">SET</span>    <span class="tb">nom</span> <span class="op">=</span> <span class="str">'Trabelsi'</span>, <span class="tb">id_classe</span> <span class="op">=</span> <span class="num">2</span>
 <span class="kw">WHERE</span>  <span class="tb">id_eleve</span> <span class="op">=</span> <span class="num">5</span>;</pre>
-  </div>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>DELETE — Supprimer des données</div>
-  <div class="info-card">
-    ⚠️ <strong>Attention :</strong> Sans <code>WHERE</code>, DELETE supprime <strong>tous les enregistrements</strong> de la table (la structure reste). Utilise toujours une condition précise !
-  </div>
-  <div class="code-block">
-    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">DELETE.sql</div></div>
-    <pre><span class="cm">-- Syntaxe : DELETE FROM table [WHERE condition]</span>
+      <div class="sub-heading"><span class="sh-bar"></span>DELETE — Supprimer des données</div>
+      <div class="info-card">
+        ⚠️ <strong>Attention :</strong> Sans <code>WHERE</code>, DELETE supprime <strong>tous les
+          enregistrements</strong> de la table (la structure reste). Utilise toujours une condition précise !
+      </div>
+      <div class="code-block">
+        <div class="code-block-bar">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <div class="code-block-filename">DELETE.sql</div>
+        </div>
+        <pre><span class="cm">-- Syntaxe : DELETE FROM table [WHERE condition]</span>
 
 <span class="cm">-- Supprimer l'élève avec id_eleve = 5</span>
 <span class="kw">DELETE FROM</span> <span class="tb">eleve</span>
@@ -467,76 +716,90 @@
 <span class="cm">-- Supprimer tous les élèves avec note < 5</span>
 <span class="kw">DELETE FROM</span> <span class="tb">eleve</span>
 <span class="kw">WHERE</span>  <span class="tb">note</span> <span class="op">&lt;</span> <span class="num">5</span>;</pre>
-  </div>
-
-  <div class="quiz-box" id="quiz3">
-    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Question rapide</div></div></div>
-    <div class="quiz-body">
-      <div class="quiz-q">Que se passe-t-il si on exécute <code>DELETE FROM eleve;</code> sans clause WHERE ?</div>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,false)"><span class="quiz-opt-letter">A</span>Rien — SQL demande une confirmation avant</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,false)"><span class="quiz-opt-letter">B</span>Seul le premier enregistrement est supprimé</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,true)"><span class="quiz-opt-letter">C</span>Tous les enregistrements de la table sont supprimés</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz3',this,false)"><span class="quiz-opt-letter">D</span>La table elle-même est supprimée</button>
       </div>
-      <div class="quiz-feedback" id="quiz3-fb"></div>
+
+      <div class="quiz-box">
+        <div class="quiz-head">
+          <div class="quiz-head-icon">❓</div>
+          <div>
+            <div class="quiz-head-title">Question rapide</div>
+          </div>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-q">Que se passe-t-il si on exécute <code>DELETE FROM eleve;</code> sans clause WHERE ?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span>Rien
+              — SQL demande une confirmation avant</button>
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">B</span>Seul
+              le premier enregistrement est supprimé</button>
+            <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">C</span>Tous
+              les enregistrements de la table sont supprimés</button>
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">D</span>La
+              table elle-même est supprimée</button>
+          </div>
+          <div class="quiz-feedback" id="quiz3-fb"></div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn-prev">← SELECT</button>
+        <button class="btn-next">Fonctions &amp; Groupes <span class="arrow">→</span></button>
+      </div>
     </div>
-  </div>
-
-  <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(3)">← SELECT</button>
-    <button class="btn-next" onclick="goTo(5)">Fonctions &amp; Groupes <span class="arrow">→</span></button>
-  </div>
-</div>
 
 
-<!-- ╔══════════════════════════════════════╗
+    <!-- ╔══════════════════════════════════════╗
      ║  PANEL 6 — FONCTIONS & GROUP BY     ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-5">
+    <div class="panel">
 
-  <div class="chapter-header">
-    <div class="chapter-label">Chapitre 6 · Agrégation</div>
-    <h1 class="chapter-title">Fonctions d'agrégation &amp; GROUP BY</h1>
-    <p class="chapter-desc">Les fonctions d'agrégation effectuent des <strong>calculs sur des groupes de lignes</strong> et retournent une valeur résumée.</p>
-  </div>
+      <div class="chapter-header">
+        <div class="chapter-label">Chapitre 6 · Agrégation</div>
+        <h1 class="chapter-title">Fonctions d'agrégation &amp; GROUP BY</h1>
+        <p class="chapter-desc">Les fonctions d'agrégation effectuent des <strong>calculs sur des groupes de
+            lignes</strong> et retournent une valeur résumée.</p>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>Les fonctions d'agrégation</div>
-  <div class="prop-grid">
-    <div class="prop-card">
-      <div class="prop-card-name"><code>COUNT(*)</code></div>
-      <div class="prop-card-desc">Retourne le <strong>nombre total</strong> d'enregistrements (lignes).</div>
-      <div class="prop-card-example">SELECT COUNT(*) FROM eleve;</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>AVG(col)</code></div>
-      <div class="prop-card-desc">Retourne la <strong>moyenne</strong> des valeurs de la colonne.</div>
-      <div class="prop-card-example">SELECT AVG(note) FROM eleve;</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>MAX(col)</code></div>
-      <div class="prop-card-desc">Retourne la valeur <strong>maximale</strong> de la colonne.</div>
-      <div class="prop-card-example">SELECT MAX(note) FROM eleve;</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>MIN(col)</code></div>
-      <div class="prop-card-desc">Retourne la valeur <strong>minimale</strong> de la colonne.</div>
-      <div class="prop-card-example">SELECT MIN(note) FROM eleve;</div>
-    </div>
-    <div class="prop-card">
-      <div class="prop-card-name"><code>SUM(col)</code></div>
-      <div class="prop-card-desc">Retourne la <strong>somme</strong> de toutes les valeurs de la colonne.</div>
-      <div class="prop-card-example">SELECT SUM(note) FROM eleve;</div>
-    </div>
-  </div>
+      <div class="sub-heading"><span class="sh-bar"></span>Les fonctions d'agrégation</div>
+      <div class="prop-grid">
+        <div class="prop-card">
+          <div class="prop-card-name"><code>COUNT(*)</code></div>
+          <div class="prop-card-desc">Retourne le <strong>nombre total</strong> d'enregistrements (lignes).</div>
+          <div class="prop-card-example">SELECT COUNT(*) FROM eleve;</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>AVG(col)</code></div>
+          <div class="prop-card-desc">Retourne la <strong>moyenne</strong> des valeurs de la colonne.</div>
+          <div class="prop-card-example">SELECT AVG(note) FROM eleve;</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>MAX(col)</code></div>
+          <div class="prop-card-desc">Retourne la valeur <strong>maximale</strong> de la colonne.</div>
+          <div class="prop-card-example">SELECT MAX(note) FROM eleve;</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>MIN(col)</code></div>
+          <div class="prop-card-desc">Retourne la valeur <strong>minimale</strong> de la colonne.</div>
+          <div class="prop-card-example">SELECT MIN(note) FROM eleve;</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-card-name"><code>SUM(col)</code></div>
+          <div class="prop-card-desc">Retourne la <strong>somme</strong> de toutes les valeurs de la colonne.</div>
+          <div class="prop-card-example">SELECT SUM(note) FROM eleve;</div>
+        </div>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>GROUP BY et HAVING</div>
-  <div class="info-card">
-    <strong>GROUP BY</strong> regroupe les lignes ayant la même valeur dans une colonne. <strong>HAVING</strong> filtre les groupes (comme WHERE, mais pour les groupes).
-  </div>
-  <div class="code-block">
-    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">GROUP_BY.sql</div></div>
-    <pre><span class="cm">-- Nombre d'élèves par classe</span>
+      <div class="sub-heading"><span class="sh-bar"></span>GROUP BY et HAVING</div>
+      <div class="info-card">
+        <strong>GROUP BY</strong> regroupe les lignes ayant la même valeur dans une colonne. <strong>HAVING</strong>
+        filtre les groupes (comme WHERE, mais pour les groupes).
+      </div>
+      <div class="code-block">
+        <div class="code-block-bar">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <div class="code-block-filename">GROUP_BY.sql</div>
+        </div>
+        <pre><span class="cm">-- Nombre d'élèves par classe</span>
 <span class="kw">SELECT</span>   <span class="tb">id_classe</span>, <span class="fn">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> <span class="str">"Nb élèves"</span>
 <span class="kw">FROM</span>     <span class="tb">eleve</span>
 <span class="kw">GROUP BY</span> <span class="tb">id_classe</span>;
@@ -551,51 +814,91 @@
 <span class="kw">FROM</span>     <span class="tb">eleve</span>
 <span class="kw">GROUP BY</span> <span class="tb">id_classe</span>
 <span class="kw">HAVING</span>   <span class="fn">AVG</span>(<span class="tb">note</span>) <span class="op">&gt;=</span> <span class="num">12</span>;</pre>
-  </div>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>Fonctions sur les dates</div>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Fonction</th><th>Description</th><th>Exemple</th></tr></thead>
-      <tbody>
-        <tr><td>NOW()</td><td>Retourne la date et l'heure courantes</td><td><code>SELECT NOW();</code></td></tr>
-        <tr><td>DATE(expr)</td><td>Extrait la date d'un DATETIME</td><td><code>DATE(date_inscription)</code></td></tr>
-        <tr><td>DAY(date)</td><td>Retourne le jour (1-31)</td><td><code>DAY('2025-06-15') → 15</code></td></tr>
-        <tr><td>MONTH(date)</td><td>Retourne le mois (1-12)</td><td><code>MONTH('2025-06-15') → 6</code></td></tr>
-        <tr><td>YEAR(date)</td><td>Retourne l'année</td><td><code>YEAR('2025-06-15') → 2025</code></td></tr>
-        <tr><td>ADDDATE(date, n)</td><td>Ajoute n jours à une date</td><td><code>ADDDATE('2025-06-01', 14)</code></td></tr>
-        <tr><td>DATEDIFF(d1, d2)</td><td>Différence en jours entre deux dates</td><td><code>DATEDIFF('2025-06-15', '2025-01-01')</code></td></tr>
-      </tbody>
-    </table>
-  </div>
+      <div class="sub-heading"><span class="sh-bar"></span>Fonctions sur les dates</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fonction</th>
+              <th>Description</th>
+              <th>Exemple</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>NOW()</td>
+              <td>Retourne la date et l'heure courantes</td>
+              <td><code>SELECT NOW();</code></td>
+            </tr>
+            <tr>
+              <td>DATE(expr)</td>
+              <td>Extrait la date d'un DATETIME</td>
+              <td><code>DATE(date_inscription)</code></td>
+            </tr>
+            <tr>
+              <td>DAY(date)</td>
+              <td>Retourne le jour (1-31)</td>
+              <td><code>DAY('2025-06-15') → 15</code></td>
+            </tr>
+            <tr>
+              <td>MONTH(date)</td>
+              <td>Retourne le mois (1-12)</td>
+              <td><code>MONTH('2025-06-15') → 6</code></td>
+            </tr>
+            <tr>
+              <td>YEAR(date)</td>
+              <td>Retourne l'année</td>
+              <td><code>YEAR('2025-06-15') → 2025</code></td>
+            </tr>
+            <tr>
+              <td>ADDDATE(date, n)</td>
+              <td>Ajoute n jours à une date</td>
+              <td><code>ADDDATE('2025-06-01', 14)</code></td>
+            </tr>
+            <tr>
+              <td>DATEDIFF(d1, d2)</td>
+              <td>Différence en jours entre deux dates</td>
+              <td><code>DATEDIFF('2025-06-15', '2025-01-01')</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-  <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(4)">← INSERT / UPDATE / DELETE</button>
-    <button class="btn-next" onclick="goTo(6)">Jointures &amp; Relations <span class="arrow">→</span></button>
-  </div>
-</div>
+      <div class="nav-buttons">
+        <button class="btn-prev">← INSERT / UPDATE / DELETE</button>
+        <button class="btn-next">Jointures &amp; Relations <span class="arrow">→</span></button>
+      </div>
+    </div>
 
 
-<!-- ╔══════════════════════════════════════╗
+    <!-- ╔══════════════════════════════════════╗
      ║  PANEL 7 — JOINTURES                ║
      ╚══════════════════════════════════════╝ -->
-<div class="panel" id="panel-6">
+    <div class="panel">
 
-  <div class="chapter-header">
-    <div class="chapter-label">Chapitre 7 · Relations entre tables</div>
-    <h1 class="chapter-title">Jointures &amp; Relations</h1>
-    <p class="chapter-desc">Les jointures permettent de <strong>combiner des données de plusieurs tables</strong> en une seule requête, grâce aux clés primaires et étrangères.</p>
-  </div>
+      <div class="chapter-header">
+        <div class="chapter-label">Chapitre 7 · Relations entre tables</div>
+        <h1 class="chapter-title">Jointures &amp; Relations</h1>
+        <p class="chapter-desc">Les jointures permettent de <strong>combiner des données de plusieurs tables</strong> en
+          une seule requête, grâce aux clés primaires et étrangères.</p>
+      </div>
 
-  <div class="concept-box">
-    <div class="cb-label">// Pourquoi des jointures ?</div>
-    <p>Dans une base relationnelle, les données sont réparties dans plusieurs tables pour éviter la redondance. Les jointures permettent de les <strong>relier</strong> au moment de la requête. On joint deux tables sur la colonne commune (souvent PK = FK).</p>
-  </div>
+      <div class="concept-box">
+        <div class="cb-label">// Pourquoi des jointures ?</div>
+        <p>Dans une base relationnelle, les données sont réparties dans plusieurs tables pour éviter la redondance. Les
+          jointures permettent de les <strong>relier</strong> au moment de la requête. On joint deux tables sur la
+          colonne commune (souvent PK = FK).</p>
+      </div>
 
-  <div class="sub-heading"><span class="sh-bar"></span>La jointure (requête multi-tables)</div>
-  <div class="code-block">
-    <div class="code-block-bar"><div class="code-block-dots"><span></span><span></span><span></span></div><div class="code-block-filename">jointures.sql</div></div>
-    <pre><span class="cm">-- Jointure simple : afficher nom de l'élève ET libellé de sa classe</span>
+      <div class="sub-heading"><span class="sh-bar"></span>La jointure (requête multi-tables)</div>
+      <div class="code-block">
+        <div class="code-block-bar">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <div class="code-block-filename">jointures.sql</div>
+        </div>
+        <pre><span class="cm">-- Jointure simple : afficher nom de l'élève ET libellé de sa classe</span>
 <span class="kw">SELECT</span>   <span class="tb">e</span>.<span class="tb">nom</span>, <span class="tb">e</span>.<span class="tb">prenom</span>, <span class="tb">e</span>.<span class="tb">note</span>, <span class="tb">c</span>.<span class="tb">libelle</span>
 <span class="kw">FROM</span>     <span class="tb">eleve</span> <span class="kw">AS</span> <span class="tb">e</span>, <span class="tb">classe</span> <span class="kw">AS</span> <span class="tb">c</span>
 <span class="kw">WHERE</span>    <span class="tb">e</span>.<span class="tb">id_classe</span> <span class="op">=</span> <span class="tb">c</span>.<span class="tb">id_classe</span>;
@@ -613,154 +916,209 @@
 <span class="kw">FROM</span>     <span class="tb">eleve</span> <span class="kw">AS</span> <span class="tb">e</span>, <span class="tb">classe</span> <span class="kw">AS</span> <span class="tb">c</span>
 <span class="kw">WHERE</span>    <span class="tb">e</span>.<span class="tb">id_classe</span> <span class="op">=</span> <span class="tb">c</span>.<span class="tb">id_classe</span>
 <span class="kw">GROUP BY</span> <span class="tb">c</span>.<span class="tb">libelle</span>;</pre>
-  </div>
-
-  <div class="sub-heading"><span class="sh-bar"></span>Résumé visuel — Schéma de jointure</div>
-  <div class="db-diagram">
-    <div class="db-diagram-label">Jointure eleve ↔ classe sur id_classe</div>
-    <div class="db-tables">
-      <div class="db-table">
-        <div class="db-table-name">📋 eleve</div>
-        <div class="db-col"><span class="db-pk">PK</span><span class="db-col-name">id_eleve</span><span class="db-col-type">INT</span></div>
-        <div class="db-col"><span style="width:28px"></span><span class="db-col-name">nom</span><span class="db-col-type">VARCHAR</span></div>
-        <div class="db-col"><span style="width:28px"></span><span class="db-col-name">note</span><span class="db-col-type">DECIMAL</span></div>
-        <div class="db-col" style="background:var(--sql-light);border-left:3px solid var(--sql)"><span class="db-fk">FK</span><span class="db-col-name" style="color:var(--sql)">id_classe</span><span class="db-col-type">INT</span></div>
       </div>
-      <div class="db-arrow" style="font-size:1.8rem;color:var(--sql);font-weight:800">⇆</div>
-      <div class="db-table">
-        <div class="db-table-name">📋 classe</div>
-        <div class="db-col" style="background:var(--sql-light);border-left:3px solid var(--sql)"><span class="db-pk">PK</span><span class="db-col-name" style="color:var(--sql)">id_classe</span><span class="db-col-type">INT</span></div>
-        <div class="db-col"><span style="width:28px"></span><span class="db-col-name">libelle</span><span class="db-col-type">VARCHAR</span></div>
-        <div class="db-col"><span style="width:28px"></span><span class="db-col-name">niveau</span><span class="db-col-type">VARCHAR</span></div>
+
+      <div class="sub-heading"><span class="sh-bar"></span>Résumé visuel — Schéma de jointure</div>
+      <div class="db-diagram">
+        <div class="db-diagram-label">Jointure eleve ↔ classe sur id_classe</div>
+        <div class="db-tables">
+          <div class="db-table">
+            <div class="db-table-name">📋 eleve</div>
+            <div class="db-col"><span class="db-pk">PK</span><span class="db-col-name">id_eleve</span><span
+                class="db-col-type">INT</span></div>
+            <div class="db-col"><span style="width:28px"></span><span class="db-col-name">nom</span><span
+                class="db-col-type">VARCHAR</span></div>
+            <div class="db-col"><span style="width:28px"></span><span class="db-col-name">note</span><span
+                class="db-col-type">DECIMAL</span></div>
+            <div class="db-col" style="background:var(--sql-light);border-left:3px solid var(--sql)"><span
+                class="db-fk">FK</span><span class="db-col-name" style="color:var(--sql)">id_classe</span><span
+                class="db-col-type">INT</span></div>
+          </div>
+          <div class="db-arrow" style="font-size:1.8rem;color:var(--sql);font-weight:800">⇆</div>
+          <div class="db-table">
+            <div class="db-table-name">📋 classe</div>
+            <div class="db-col" style="background:var(--sql-light);border-left:3px solid var(--sql)"><span
+                class="db-pk">PK</span><span class="db-col-name" style="color:var(--sql)">id_classe</span><span
+                class="db-col-type">INT</span></div>
+            <div class="db-col"><span style="width:28px"></span><span class="db-col-name">libelle</span><span
+                class="db-col-type">VARCHAR</span></div>
+            <div class="db-col"><span style="width:28px"></span><span class="db-col-name">niveau</span><span
+                class="db-col-type">VARCHAR</span></div>
+          </div>
+        </div>
+        <div style="margin-top:14px;font-family:'Fira Code',monospace;font-size:0.78rem;color:var(--muted)">
+          Condition de jointure : <code>e.id_classe = c.id_classe</code>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn-prev">← Fonctions &amp; Groupes</button>
+        <button class="btn-next">Pratique &amp; Exercices <span class="arrow">→</span></button>
       </div>
     </div>
-    <div style="margin-top:14px;font-family:'Fira Code',monospace;font-size:0.78rem;color:var(--muted)">
-      Condition de jointure : <code>e.id_classe = c.id_classe</code>
-    </div>
-  </div>
-
-  <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(5)">← Fonctions &amp; Groupes</button>
-    <button class="btn-next" onclick="goTo(7)">Pratique &amp; Exercices <span class="arrow">→</span></button>
-  </div>
-</div>
 
 
-<!-- ╔════════════════════════════════════════╗
+    <!-- ╔════════════════════════════════════════╗
      ║  PANEL 8 — PRATIQUE & EXERCICES       ║
      ╚════════════════════════════════════════╝ -->
-<div class="panel" id="panel-7">
+    <div class="panel">
 
-  <div class="chapter-header">
-    <div class="chapter-label">Chapitre 8 · Mise en pratique</div>
-    <h1 class="chapter-title">Pratique &amp; Exercices</h1>
-    <p class="chapter-desc">Consolide tout ce que tu as appris avec ces exercices interactifs.</p>
-  </div>
-
-  <!-- Ex 1 — fill in -->
-  <div class="sub-heading"><span class="sh-bar"></span>Exercice 1 — Complète la requête</div>
-  <div class="fill-ex" id="ex1">
-    <div class="fill-ex-title">Complète la requête SELECT <span class="fe-badge">Exercice</span></div>
-    <div style="font-family:'Fira Code',monospace;font-size:0.83rem;line-height:2.4;background:var(--code-bg);padding:18px;border-radius:10px;border:1px solid var(--border);">
-      <span style="color:#79c0ff">SELECT</span> <span style="color:#d2a8ff">nom</span>, <span style="color:#d2a8ff">prenom</span>, <span style="color:#d2a8ff">note</span><br>
-      <span style="color:#79c0ff">FROM</span> <span style="color:#d2a8ff">eleve</span><br>
-      <span style="color:#79c0ff"><input class="fill-blank" id="ex1-1" style="width:80px" placeholder="???"></span> note <span style="color:#ffb3de"><input class="fill-blank" id="ex1-2" style="width:40px" placeholder="?"></span> <span style="color:#ffd580">12</span><br>
-      <span style="color:#79c0ff"><input class="fill-blank" id="ex1-3" style="width:100px" placeholder="???"></span> note <span style="color:#79c0ff">DESC</span>;
-    </div>
-    <button class="fill-check" onclick="checkEx1()">Vérifier</button>
-    <div class="fill-result" id="ex1-result"></div>
-  </div>
-
-  <!-- Quizzes -->
-  <div class="sub-heading"><span class="sh-bar"></span>Exercice 2 — Questions de compréhension</div>
-
-  <div class="quiz-box" id="quiz4">
-    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quelle commande permet d'ajouter une nouvelle ligne dans une table ?</div></div></div>
-    <div class="quiz-body">
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,false)"><span class="quiz-opt-letter">A</span>ADD INTO</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,true)"><span class="quiz-opt-letter">B</span>INSERT INTO ... VALUES ...</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,false)"><span class="quiz-opt-letter">C</span>UPDATE ... SET ...</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz4',this,false)"><span class="quiz-opt-letter">D</span>CREATE ROW ...</button>
+      <div class="chapter-header">
+        <div class="chapter-label">Chapitre 8 · Mise en pratique</div>
+        <h1 class="chapter-title">Pratique &amp; Exercices</h1>
+        <p class="chapter-desc">Consolide tout ce que tu as appris avec ces exercices interactifs.</p>
       </div>
-      <div class="quiz-feedback" id="quiz4-fb"></div>
-    </div>
-  </div>
 
-  <div class="quiz-box" id="quiz5">
-    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quelle fonction SQL retourne le nombre d'enregistrements ?</div></div></div>
-    <div class="quiz-body">
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,false)"><span class="quiz-opt-letter">A</span>SUM(*)</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,false)"><span class="quiz-opt-letter">B</span>AVG(*)</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,true)"><span class="quiz-opt-letter">C</span>COUNT(*)</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz5',this,false)"><span class="quiz-opt-letter">D</span>MAX(*)</button>
+      <!-- Ex 1 — fill in -->
+      <div class="sub-heading"><span class="sh-bar"></span>Exercice 1 — Complète la requête</div>
+      <div class="fill-ex">
+        <div class="fill-ex-title">Complète la requête SELECT <span class="fe-badge">Exercice</span></div>
+        <div
+          style="font-family:'Fira Code',monospace;font-size:0.83rem;line-height:2.4;background:var(--code-bg);padding:18px;border-radius:10px;border:1px solid var(--border);">
+          <span style="color:#79c0ff">SELECT</span> <span style="color:#d2a8ff">nom</span>, <span
+            style="color:#d2a8ff">prenom</span>, <span style="color:#d2a8ff">note</span><br>
+          <span style="color:#79c0ff">FROM</span> <span style="color:#d2a8ff">eleve</span><br>
+          <span style="color:#79c0ff"><input class="fill-blank" data-question="1" style="width:80px"
+              placeholder="???"></span> note <span style="color:#ffb3de"><input class="fill-blank" data-question="2"
+              style="width:40px" placeholder="?"></span> <span style="color:#ffd580">12</span><br>
+          <span style="color:#79c0ff"><input class="fill-blank" data-question="3" style="width:100px"
+              placeholder="???"></span> note <span style="color:#79c0ff">DESC</span>;
+        </div>
+        <button class="fill-check">Vérifier</button>
+        <div class="fill-result"></div>
       </div>
-      <div class="quiz-feedback" id="quiz5-fb"></div>
-    </div>
-  </div>
 
-  <div class="quiz-box" id="quiz6">
-    <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Quelle clause filtre les résultats APRÈS un GROUP BY ?</div></div></div>
-    <div class="quiz-body">
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="checkQuiz('quiz6',this,false)"><span class="quiz-opt-letter">A</span>WHERE</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz6',this,false)"><span class="quiz-opt-letter">B</span>ORDER BY</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz6',this,true)"><span class="quiz-opt-letter">C</span>HAVING</button>
-        <button class="quiz-opt" onclick="checkQuiz('quiz6',this,false)"><span class="quiz-opt-letter">D</span>FILTER</button>
+      <!-- Quizzes -->
+      <div class="sub-heading"><span class="sh-bar"></span>Exercice 2 — Questions de compréhension</div>
+
+      <div class="quiz-box">
+        <div class="quiz-head">
+          <div class="quiz-head-icon">❓</div>
+          <div>
+            <div class="quiz-head-title">Quelle commande permet d'ajouter une nouvelle ligne dans une table ?</div>
+          </div>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span>ADD
+              INTO</button>
+            <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">B</span>INSERT
+              INTO ... VALUES ...</button>
+            <button class="quiz-opt" data-correct="false"><span
+                class="quiz-opt-letter">C</span>UPDATE ... SET ...</button>
+            <button class="quiz-opt" data-correct="false"><span
+                class="quiz-opt-letter">D</span>CREATE ROW ...</button>
+          </div>
+          <div class="quiz-feedback" id="quiz4-fb"></div>
+        </div>
       </div>
-      <div class="quiz-feedback" id="quiz6-fb"></div>
+
+      <div class="quiz-box">
+        <div class="quiz-head">
+          <div class="quiz-head-icon">❓</div>
+          <div>
+            <div class="quiz-head-title">Quelle fonction SQL retourne le nombre d'enregistrements ?</div>
+          </div>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span>SUM(*)</button>
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">B</span>AVG(*)</button>
+            <button class="quiz-opt" data-correct="true"><span class="quiz-opt-letter">C</span>COUNT(*)</button>
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">D</span>MAX(*)</button>
+          </div>
+          <div class="quiz-feedback" id="quiz5-fb"></div>
+        </div>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-head">
+          <div class="quiz-head-icon">❓</div>
+          <div>
+            <div class="quiz-head-title">Quelle clause filtre les résultats APRÈS un GROUP BY ?</div>
+          </div>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">A</span>WHERE</button>
+            <button class="quiz-opt" data-correct="false"><span class="quiz-opt-letter">B</span>ORDER
+              BY</button>
+            <button class="quiz-opt" data-correct="true"><span
+                class="quiz-opt-letter">C</span>HAVING</button>
+            <button class="quiz-opt" data-correct="false"><span
+                class="quiz-opt-letter">D</span>FILTER</button>
+          </div>
+          <div class="quiz-feedback" id="quiz6-fb"></div>
+        </div>
+      </div>
+
+      <!-- Exercice final -->
+      <div class="sub-heading"><span class="sh-bar"></span>Exercice final — Construis une base complète</div>
+      <div class="info-card">
+        Écris les requêtes SQL pour créer une table <code>produit</code>, insérer des données, puis les lire avec un
+        filtre. Clique <strong>Vérifier</strong> pour voir la correction.
+      </div>
+
+      <div class="fill-ex">
+        <div class="fill-ex-title">Requêtes à compléter <span class="fe-badge">Exercice final</span></div>
+        <div
+          style="font-family:'Fira Code',monospace;font-size:0.81rem;line-height:2.2;background:var(--code-bg);padding:18px;border-radius:10px;border:1px solid var(--border);">
+          <span style="color:#5a5020;font-style:italic">-- 1. Créer la table produit</span><br>
+          <span style="color:#79c0ff"><input class="fill-blank" data-question="1" style="width:130px" placeholder="???">
+            TABLE</span> <span style="color:#d2a8ff">produit</span> (<br>
+          &nbsp;&nbsp;<span style="color:#d2a8ff">id_produit</span> <span style="color:#79c0ff">INT PRIMARY KEY
+            AUTO_INCREMENT</span>,<br>
+          &nbsp;&nbsp;<span style="color:#d2a8ff">designation</span> <span style="color:#79c0ff">VARCHAR</span>(<span
+            style="color:#ffd580">100</span>) <span style="color:#79c0ff">NOT NULL</span>,<br>
+          &nbsp;&nbsp;<span style="color:#d2a8ff">prix</span> <span style="color:#79c0ff">DECIMAL</span>(<span
+            style="color:#ffd580">8,2</span>)<br>
+          );<br><br>
+          <span style="color:#5a5020;font-style:italic">-- 2. Insérer un produit</span><br>
+          <span style="color:#79c0ff"><input class="fill-blank" data-question="2" style="width:110px" placeholder="???">
+            INTO</span> <span style="color:#d2a8ff">produit</span> (<span style="color:#d2a8ff">designation</span>,
+          <span style="color:#d2a8ff">prix</span>)<br>
+          <span style="color:#79c0ff">VALUES</span> (<span style="color:#a8ff78">'Ordinateur'</span>, <span
+            style="color:#ffd580">1200.00</span>);<br><br>
+          <span style="color:#5a5020;font-style:italic">-- 3. Lire les produits dont le prix > 500</span><br>
+          <span style="color:#79c0ff"><input class="fill-blank" data-question="3" style="width:80px"
+              placeholder="???"></span> * <span style="color:#79c0ff">FROM</span> <span
+            style="color:#d2a8ff">produit</span><br>
+          <span style="color:#79c0ff">WHERE</span> <span style="color:#d2a8ff">prix</span> <span
+            style="color:#ffb3de">&gt;</span> <span style="color:#ffd580">500</span>;
+        </div>
+        <button class="fill-check">Vérifier</button>
+        <div class="fill-result"></div>
+      </div>
+
+      <!-- Bilan -->
+      <div class="sub-heading"><span class="sh-bar"></span>Récapitulatif — Ce que tu as appris</div>
+      <div class="concept-box">
+        <div class="cb-label">✅ Bilan SQL</div>
+        <p>
+          Tu maîtrises maintenant les bases de SQL : les <strong>types de données</strong> (INT, VARCHAR, DATE…), les
+          <strong>contraintes</strong> (NOT NULL, PRIMARY KEY, FOREIGN KEY…), les commandes <strong>DDL</strong> (CREATE
+          TABLE, ALTER, DROP), les requêtes <strong>SELECT</strong> avec WHERE, ORDER BY et DISTINCT, les commandes
+          <strong>DML</strong> (INSERT, UPDATE, DELETE), les <strong>fonctions d'agrégation</strong> (COUNT, AVG, MAX…)
+          avec GROUP BY et HAVING, les <strong>fonctions de date</strong> et les <strong>jointures</strong> entre
+          tables. Tu es prêt pour découvrir <strong>PHP</strong> et la connexion à MySQL.
+        </p>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn-prev">← Jointures &amp; Relations</button>
+        <a href="05-php.html" class="btn-next" style="opacity:0.5;">Next - PHP<span class="arrow">→</span></a>
+      </div>
     </div>
-  </div>
 
-  <!-- Exercice final -->
-  <div class="sub-heading"><span class="sh-bar"></span>Exercice final — Construis une base complète</div>
-  <div class="info-card">
-    Écris les requêtes SQL pour créer une table <code>produit</code>, insérer des données, puis les lire avec un filtre. Clique <strong>Vérifier</strong> pour voir la correction.
-  </div>
+  </div><!-- /page -->
 
-  <div class="fill-ex" id="ex2">
-    <div class="fill-ex-title">Requêtes à compléter <span class="fe-badge">Exercice final</span></div>
-    <div style="font-family:'Fira Code',monospace;font-size:0.81rem;line-height:2.2;background:var(--code-bg);padding:18px;border-radius:10px;border:1px solid var(--border);">
-      <span style="color:#5a5020;font-style:italic">-- 1. Créer la table produit</span><br>
-      <span style="color:#79c0ff"><input class="fill-blank" id="ex2-1" style="width:130px" placeholder="???"> TABLE</span> <span style="color:#d2a8ff">produit</span> (<br>
-      &nbsp;&nbsp;<span style="color:#d2a8ff">id_produit</span> <span style="color:#79c0ff">INT PRIMARY KEY AUTO_INCREMENT</span>,<br>
-      &nbsp;&nbsp;<span style="color:#d2a8ff">designation</span> <span style="color:#79c0ff">VARCHAR</span>(<span style="color:#ffd580">100</span>) <span style="color:#79c0ff">NOT NULL</span>,<br>
-      &nbsp;&nbsp;<span style="color:#d2a8ff">prix</span> <span style="color:#79c0ff">DECIMAL</span>(<span style="color:#ffd580">8,2</span>)<br>
-      );<br><br>
-      <span style="color:#5a5020;font-style:italic">-- 2. Insérer un produit</span><br>
-      <span style="color:#79c0ff"><input class="fill-blank" id="ex2-2" style="width:110px" placeholder="???"> INTO</span> <span style="color:#d2a8ff">produit</span> (<span style="color:#d2a8ff">designation</span>, <span style="color:#d2a8ff">prix</span>)<br>
-      <span style="color:#79c0ff">VALUES</span> (<span style="color:#a8ff78">'Ordinateur'</span>, <span style="color:#ffd580">1200.00</span>);<br><br>
-      <span style="color:#5a5020;font-style:italic">-- 3. Lire les produits dont le prix > 500</span><br>
-      <span style="color:#79c0ff"><input class="fill-blank" id="ex2-3" style="width:80px" placeholder="???"></span> * <span style="color:#79c0ff">FROM</span> <span style="color:#d2a8ff">produit</span><br>
-      <span style="color:#79c0ff">WHERE</span> <span style="color:#d2a8ff">prix</span> <span style="color:#ffb3de">&gt;</span> <span style="color:#ffd580">500</span>;
-    </div>
-    <button class="fill-check" onclick="checkEx2()">Vérifier</button>
-    <div class="fill-result" id="ex2-result"></div>
-  </div>
+  <footer>
+    SQL — Apprendre · Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Ben Hariz | Mani
+  </footer>
 
-  <!-- Bilan -->
-  <div class="sub-heading"><span class="sh-bar"></span>Récapitulatif — Ce que tu as appris</div>
-  <div class="concept-box">
-    <div class="cb-label">✅ Bilan SQL</div>
-    <p>
-      Tu maîtrises maintenant les bases de SQL : les <strong>types de données</strong> (INT, VARCHAR, DATE…), les <strong>contraintes</strong> (NOT NULL, PRIMARY KEY, FOREIGN KEY…), les commandes <strong>DDL</strong> (CREATE TABLE, ALTER, DROP), les requêtes <strong>SELECT</strong> avec WHERE, ORDER BY et DISTINCT, les commandes <strong>DML</strong> (INSERT, UPDATE, DELETE), les <strong>fonctions d'agrégation</strong> (COUNT, AVG, MAX…) avec GROUP BY et HAVING, les <strong>fonctions de date</strong> et les <strong>jointures</strong> entre tables. Tu es prêt pour découvrir <strong>PHP</strong> et la connexion à MySQL.
-    </p>
-  </div>
-
-  <div class="nav-buttons">
-    <button class="btn-prev" onclick="goTo(6)">← Jointures &amp; Relations</button>
-    <a href="05-php.html" class="btn-next" style="opacity:0.5;">Next - PHP<span class="arrow">→</span></a>
-  </div>
-</div>
-
-</div><!-- /page -->
-
-<footer>
-  SQL — Apprendre · Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Yousri Ben Hariz
-</footer>
-
-  <script src="js/SQL_Rappel.js"></script>
+  <script src="js/controles.js"></script>
+  <script src="js/04-sql.js"></script>
   <script src="js/theme-manager.js"></script>
 </body>
+
 </html>
