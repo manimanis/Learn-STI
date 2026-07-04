@@ -62,8 +62,8 @@
             <tr><td><code>&lt;&gt;</code></td><td>Différent de</td></tr>
             <tr><td><code>&gt;</code></td><td>Supérieur à</td></tr>
             <tr><td><code>&lt;</code></td><td>Inférieur à</td></tr>
-            <tr><td><code>&gt;=</code></td><td>Supérieur ou égale à</td></tr>
-            <tr><td><code>&lt;=</code></td><td>Inférieur ou égale à</td></tr>
+            <tr><td><code>&gt;=</code></td><td>Supérieur ou égal à</td></tr>
+            <tr><td><code>&lt;=</code></td><td>Inférieur ou égal à</td></tr>
             <tr><td><code>IN</code></td><td>Dans une liste de valeurs.</td></tr>
             <tr><td><code>BETWEEN</code></td><td>Entre deux valeurs d'un intervalle.</td></tr>
             <tr><td><code>LIKE</code></td><td>Recherche de motif / valeur.</td></tr>
@@ -296,7 +296,7 @@
 
   <!-- DDL Exemples -->
   <div class="note">Exemple complet de création de table avec contraintes :</div>
-  <div class="sql-block"><span class="kw">CREATE TABLE</span> eleve (
+  <div class="code-block"><pre><span class="kw">CREATE TABLE</span> eleve (
   id      <span class="kw">INT</span>          <span class="kw">PRIMARY KEY</span>,
   nom     <span class="kw">VARCHAR</span>(<span class="nb">50</span>)  <span class="kw">NOT NULL</span>,
   prenom  <span class="kw">VARCHAR</span>(<span class="nb">50</span>)  <span class="kw">NOT NULL</span>,
@@ -306,7 +306,7 @@
   <span class="kw">CONSTRAINT</span> fk_classe
     <span class="kw">FOREIGN KEY</span> (id_cls) <span class="kw">REFERENCES</span> classe(id)
     <span class="kw">ON DELETE CASCADE</span> <span class="kw">ON UPDATE CASCADE</span>
-);</div>
+);</pre></div>
 
   <!-- ══════════════════════════════════════════
        SECTION 7 — DML (MANIPULATION DES DONNÉES)
@@ -329,13 +329,13 @@
       </tbody>
     </table>
   </div>
-  <div class="sql-block"><span class="cm">-- Syntaxe complète SELECT</span>
+  <div class="code-block"><pre><span class="cm">-- Syntaxe complète SELECT</span>
 <span class="kw">SELECT</span> [<span class="kw">DISTINCT</span>] expression [, col, ... <span class="kw">ou</span> *] [[<span class="kw">AS</span>] alias]
 <span class="kw">FROM</span>   table1 [[<span class="kw">AS</span>] alias] [, table2, ...]
 [<span class="kw">WHERE</span>    condition]
 [<span class="kw">GROUP BY</span> critère]
 [<span class="kw">HAVING</span>   condition]
-[<span class="kw">ORDER BY</span> expression [<span class="kw">ASC</span>/<span class="kw">DESC</span>]];</div>
+[<span class="kw">ORDER BY</span> expression [<span class="kw">ASC</span>/<span class="kw">DESC</span>]];</pre></div>
 
   <!-- INSERT -->
   <h3 style="color:var(--sql-dark);margin:24px 0 10px;font-size:1rem;">➕ INSERT — Insertion</h3>
@@ -353,8 +353,8 @@
       </tbody>
     </table>
   </div>
-  <div class="sql-block"><span class="kw">INSERT INTO</span> eleve (id, nom, prenom, note)
-<span class="kw">VALUES</span> (<span class="nb">1</span>, <span class="str">'Ben Ali'</span>, <span class="str">'Mohamed'</span>, <span class="nb">17.5</span>);</div>
+  <div class="code-block"><pre><span class="kw">INSERT INTO</span> eleve (id, nom, prenom, note)
+<span class="kw">VALUES</span> (<span class="nb">1</span>, <span class="str">'Ben Ali'</span>, <span class="str">'Mohamed'</span>, <span class="nb">17.5</span>);</pre></div>
 
   <!-- UPDATE -->
   <h3 style="color:var(--sql-dark);margin:24px 0 10px;font-size:1rem;">✏️ UPDATE — Modification</h3>
@@ -373,9 +373,9 @@
       </tbody>
     </table>
   </div>
-  <div class="sql-block"><span class="kw">UPDATE</span> eleve
+  <div class="code-block"><pre><span class="kw">UPDATE</span> eleve
 <span class="kw">SET</span>    note = <span class="nb">18</span>
-<span class="kw">WHERE</span>  id = <span class="nb">1</span>;</div>
+<span class="kw">WHERE</span>  id = <span class="nb">1</span>;</pre></div>
 
   <!-- DELETE -->
   <h3 style="color:var(--sql-dark);margin:24px 0 10px;font-size:1rem;">🗑️ DELETE — Suppression</h3>
@@ -393,8 +393,8 @@
       </tbody>
     </table>
   </div>
-  <div class="sql-block"><span class="kw">DELETE FROM</span> eleve
-<span class="kw">WHERE</span> id = <span class="nb">1</span>;</div>
+  <div class="code-block"><pre><span class="kw">DELETE FROM</span> eleve
+<span class="kw">WHERE</span> id = <span class="nb">1</span>;</pre></div>
 
   <!-- ══════════════════════════════════════════
        SECTION 8 — EXEMPLES COMPLETS
@@ -402,7 +402,7 @@
   <h2 class="section-title" id="exemples"><span class="section-icon">⑧</span>Exemples complets</h2>
 
   <div class="note">Utilisation des opérateurs de comparaison et logiques dans <code>WHERE</code> :</div>
-  <div class="sql-block"><span class="cm">-- Opérateurs de comparaison</span>
+  <div class="code-block"><pre><span class="cm">-- Opérateurs de comparaison</span>
 <span class="kw">SELECT</span> * <span class="kw">FROM</span> eleve <span class="kw">WHERE</span> note <span class="kw">>=</span> <span class="nb">10</span>;
 <span class="kw">SELECT</span> * <span class="kw">FROM</span> eleve <span class="kw">WHERE</span> note <span class="kw">BETWEEN</span> <span class="nb">10</span> <span class="kw">AND</span> <span class="nb">20</span>;
 <span class="kw">SELECT</span> * <span class="kw">FROM</span> eleve <span class="kw">WHERE</span> ville <span class="kw">IN</span> (<span class="str">'Tunis'</span>, <span class="str">'Sfax'</span>, <span class="str">'Sousse'</span>);
@@ -415,7 +415,7 @@
 <span class="kw">SELECT</span> * <span class="kw">FROM</span> eleve <span class="kw">WHERE NOT</span> (ville = <span class="str">'Tunis'</span>);</div>
 
   <div class="note" style="margin-top:16px">Utilisation des fonctions d'agrégation avec <code>GROUP BY</code> et <code>HAVING</code> :</div>
-  <div class="sql-block"><span class="cm">-- Moyenne des notes par classe</span>
+  <div class="code-block"><pre><span class="cm">-- Moyenne des notes par classe</span>
 <span class="kw">SELECT</span>   id_cls, <span class="fn">AVG</span>(note) <span class="kw">AS</span> moyenne
 <span class="kw">FROM</span>     eleve
 <span class="kw">GROUP BY</span> id_cls
@@ -429,10 +429,10 @@
 
 <span class="cm">-- Note max, min et somme</span>
 <span class="kw">SELECT</span> <span class="fn">MAX</span>(note), <span class="fn">MIN</span>(note), <span class="fn">SUM</span>(note)
-<span class="kw">FROM</span>   eleve;</div>
+<span class="kw">FROM</span>   eleve;</pre></div>
 
   <div class="note" style="margin-top:16px">Utilisation des fonctions de date :</div>
-  <div class="sql-block"><span class="cm">-- Élèves nés en 2005</span>
+  <div class="code-block"><pre><span class="cm">-- Élèves nés en 2005</span>
 <span class="kw">SELECT</span> * <span class="kw">FROM</span> eleve <span class="kw">WHERE</span> <span class="fn">YEAR</span>(date_naissance) = <span class="nb">2005</span>;
 
 <span class="cm">-- Élèves nés au mois de septembre</span>
@@ -444,17 +444,17 @@
 
 <span class="cm">-- Ajouter 30 jours à une date</span>
 <span class="kw">SELECT</span> <span class="fn">ADDDATE</span>(date_inscription, <span class="nb">30</span>) <span class="kw">AS</span> date_limite
-<span class="kw">FROM</span>   eleve;</div>
+<span class="kw">FROM</span>   eleve;</pre></div>
 
   <div class="note" style="margin-top:16px">Jointure entre deux tables (exemple avec FOREIGN KEY) :</div>
-  <div class="sql-block"><span class="cm">-- Afficher les élèves avec le nom de leur classe</span>
+  <div class="code-block"><pre><span class="cm">-- Afficher les élèves avec le nom de leur classe</span>
 <span class="kw">SELECT</span>  e.nom, e.prenom, e.note, c.nom_classe
 <span class="kw">FROM</span>    eleve e, classe c
 <span class="kw">WHERE</span>   e.id_cls = c.id
-<span class="kw">ORDER BY</span> e.nom <span class="kw">ASC</span>;</div>
+<span class="kw">ORDER BY</span> e.nom <span class="kw">ASC</span>;</pre></div>
 
   <div class="note" style="margin-top:16px">Exemples DDL — Modification de structure :</div>
-  <div class="sql-block"><span class="cm">-- Ajouter une colonne</span>
+  <div class="code-block"><pre><span class="cm">-- Ajouter une colonne</span>
 <span class="kw">ALTER TABLE</span> eleve <span class="kw">ADD</span> telephone <span class="kw">VARCHAR</span>(<span class="nb">20</span>);
 
 <span class="cm">-- Supprimer une colonne</span>
@@ -472,8 +472,7 @@
 
 <span class="cm">-- Désactiver / Activer une contrainte</span>
 <span class="kw">ALTER TABLE</span> eleve <span class="kw">DISABLE CONSTRAINT</span> ck_note;
-<span class="kw">ALTER TABLE</span> eleve <span class="kw">ENABLE CONSTRAINT</span>  ck_note;</div>
-
+<span class="kw">ALTER TABLE</span> eleve <span class="kw">ENABLE CONSTRAINT</span>  ck_note;</pre>
 </div><!-- /page -->
 
 <footer>

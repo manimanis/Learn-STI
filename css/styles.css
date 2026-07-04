@@ -1339,6 +1339,35 @@ footer {
   font-family: 'Fira Code', monospace;
 }
 
+/* attribute pills (for HTML rappel page) */
+.attrs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.attr {
+  background: var(--html-bg);
+  border: 1px solid var(--html-bd);
+  color: var(--html-c);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-family: 'Fira Code', monospace;
+}
+
+.attr-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-top: 5px;
+  display: block;
+}
+
 /* info card */
 .info-card {
   background: var(--card);
@@ -1418,6 +1447,64 @@ footer {
   color: #a8ff78;
 }
 
+/* HTML syntax highlighting in code blocks (for 01-html5.html) */
+.t {
+  color: #c84000;
+  font-weight: 700;
+}
+
+.a {
+  color: #ffbd2e;
+  font-weight: 700;
+}
+
+.v {
+  color: #a8ff78;
+}
+
+.tx {
+  color: #e0e8f0;
+}
+
+/* SQL code blocks (for rappel pages) */
+.sql-block {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  margin: 10px 0;
+  overflow-x: auto;
+}
+
+/* PHP code blocks (for rappel pages) */
+.php-block {
+  /* background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px; */
+  padding: 12px 14px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  margin: 10px 0;
+  overflow-x: auto;
+}
+
+/* grid for two columns (for rappel pages) */
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* note with blue background (for rappel pages) */
+.note.blue {
+  background: var(--blue-light);
+  border-left-color: var(--blue);
+}
+
 /* syntax */
 .sel {
   color: #79c0ff;
@@ -1462,38 +1549,149 @@ footer {
 }
 
 /* SQL/JS/PHP syntax highlighting in dark code blocks */
-.kw { color: #79c0ff; }   /* keywords: SELECT, CREATE, if, function, let */
-.tb { color: #d2a8ff; }   /* table/column names */
-.dt { color: #ffa657; }   /* data types: INT, VARCHAR, DECIMAL */
-.num { color: #ffd580; }  /* numbers */
-.str { color: #a8ff78; }  /* strings */
-.op { color: #ffb3de; }   /* operators: =, +, -, > */
-.fn { color: #ffc58a; }   /* functions: COUNT, AVG, echo */
+.kw {
+  color: #79c0ff;
+}
 
-.va, .var { color: #ffd580; }  /* PHP variables $nom, $sql */
-.db { color: #6cb8ff; }        /* MySQL functions: mysqli_connect */
+/* keywords: SELECT, CREATE, if, function, let */
+.tb {
+  color: #d2a8ff;
+}
 
-.sq { color: #79c0ff; }   /* SQL keywords (alternate) */
-.st { color: #d2a8ff; }   /* SQL table names (alternate) */
-.sv { color: #a8ff78; }   /* SQL string values (alternate) */
-.sn { color: #ffd580; }   /* SQL numbers (alternate) */
+/* table/column names */
+.dt {
+  color: #ffa657;
+}
 
-.jk { color: #79c0ff; }   /* JS keywords: function, let, if */
-.jf { color: #ffc58a; }   /* JS functions: Number, getElementById */
-.jn { color: #ffd580; }   /* JS numbers */
-.js { color: #a8ff78; }   /* JS strings */
+/* data types: INT, VARCHAR, DECIMAL */
+.num {
+  color: #ffd580;
+}
 
-.nb { color: #ffd580; }   /* numbers (alternate) */
-.tag { color: #79c0ff; font-weight: 700; }  /* HTML/PHP tags */
-.echo { color: #a8ff78; } /* PHP echo */
-.sql { color: #a8ff78; }  /* SQL strings inside PHP */
+/* numbers */
+.str {
+  color: #a8ff78;
+}
 
-.mt { color: #ffc58a; }   /* JS methods: alert, write, log, getElementById */
-.ob { color: #6cb8ff; }   /* JS objects: document, console, Math */
-.tg { color: #79c0ff; font-weight: 700; }  /* HTML/PHP tags in code blocks: <h1>, <?php, ?> */
-.pn { color: #ffd580; }   /* PHP variables (alias of .va/.var): $conn, $nom, $sql */
-.ph { color: #79c0ff; }   /* PHP keywords/functions (alias of .kw): if, while, echo, isset, mysqli_connect */
-.pv { color: #a8ff78; }   /* PHP string values (alias of .str): "localhost", "root" */
+/* strings */
+.op {
+  color: #ffb3de;
+}
+
+/* operators: =, +, -, > */
+.fn {
+  color: #ffc58a;
+}
+
+/* functions: COUNT, AVG, echo */
+
+.va,
+.var {
+  color: #ffd580;
+}
+
+/* PHP variables $nom, $sql */
+.db {
+  color: #6cb8ff;
+}
+
+/* MySQL functions: mysqli_connect */
+
+.sq {
+  color: #79c0ff;
+}
+
+/* SQL keywords (alternate) */
+.st {
+  color: #d2a8ff;
+}
+
+/* SQL table names (alternate) */
+.sv {
+  color: #a8ff78;
+}
+
+/* SQL string values (alternate) */
+.sn {
+  color: #ffd580;
+}
+
+/* SQL numbers (alternate) */
+
+.jk {
+  color: #79c0ff;
+}
+
+/* JS keywords: function, let, if */
+.jf {
+  color: #ffc58a;
+}
+
+/* JS functions: Number, getElementById */
+.jn {
+  color: #ffd580;
+}
+
+/* JS numbers */
+.js {
+  color: #a8ff78;
+}
+
+/* JS strings */
+
+.nb {
+  color: #ffd580;
+}
+
+/* numbers (alternate) */
+.tag {
+  color: #79c0ff;
+  font-weight: 700;
+}
+
+/* HTML/PHP tags */
+.echo {
+  color: #a8ff78;
+}
+
+/* PHP echo */
+.sql {
+  color: #a8ff78;
+}
+
+/* SQL strings inside PHP */
+
+.mt {
+  color: #ffc58a;
+}
+
+/* JS methods: alert, write, log, getElementById */
+.ob {
+  color: #6cb8ff;
+}
+
+/* JS objects: document, console, Math */
+.tg {
+  color: #79c0ff;
+  font-weight: 700;
+}
+
+/* HTML/PHP tags in code blocks: <h1>, <?php, ?> */
+.pn {
+  color: #ffd580;
+}
+
+/* PHP variables (alias of .va/.var): $conn, $nom, $sql */
+.ph {
+  color: #79c0ff;
+}
+
+/* PHP keywords/functions (alias of .kw): if, while, echo, isset, mysqli_connect */
+.pv {
+  color: #a8ff78;
+}
+
+/* PHP string values (alias of .str): "localhost", "root" */
 
 /* interactive lab */
 .lab-wrap {
@@ -3312,6 +3510,142 @@ footer {
   letter-spacing: 0.5px;
   margin-bottom: 8px;
   font-family: 'Fira Code', monospace;
+}
+
+/* example card (for PHP rappel page) */
+.ex-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.ex-card-header {
+  background: var(--php-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ex-card-title {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--php-c);
+}
+
+.ex-card-body {
+  padding: 14px;
+}
+
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.trio-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 2px solid;
+  padding: 20px 18px;
+  box-shadow: var(--shadow);
+}
+
+.trio-card.html {
+  border-color: var(--html-bd);
+}
+
+.trio-card.css {
+  border-color: var(--css-bd);
+}
+
+.trio-card.js {
+  border-color: var(--js-bd);
+}
+
+.trio-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.trio-name {
+    font-weight: 800;
+    font-size: 0.95rem;
+}
+
+.trio-card.js .trio-icon {
+  background: var(--js-bg);
+  border-color: var(--js-bd);
+  color: var(--js-c);
+}
+
+.trio-card.js .trio-name {
+  color: var(--js-c);
+}
+
+.trio-card.css .trio-icon {
+  background: var(--css-bg);
+  border-color: var(--css-bd);
+  color: var(--css-c);
+}
+
+.trio-card.css  .trio-name {
+    color: var(--css-c);
+}
+
+.trio-card.html .trio-icon {
+  background: var(--html-bg);
+  border-color: var(--html-bd);
+  color: var(--html-c);
+}
+
+.trio-card.html .trio-name {
+  color: var(--html-c);
+}
+
+.trio-role {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.trio-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.trio-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.trio-example {
+  margin-top: 12px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.73rem;
+  color: #006b50;
+  line-height: 1.5;
 }
 
 /* tag grid */
