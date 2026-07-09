@@ -42,7 +42,7 @@ La plateforme contient des annexes et ressources organisées par matière :
 ├── 📄 index.html                 # Page d'accueil
 ├── 📄 *.html                     # Cours et fiches de résumé
 ├── 📁 css/
-│   └── styles.css                # Feuille de style principale
+│   └── styles.css                # Feuille de style principale (effets de verre, animations, néon)
 ├── 📁 js/
 │   ├── 01-html5.js               # Scripts HTML5
 │   ├── 02-css3.js                # Scripts CSS3
@@ -53,7 +53,8 @@ La plateforme contient des annexes et ressources organisées par matière :
 │   ├── html-rappel.js            # Fiche de résumé HTML
 │   ├── css-rappel.js             # Fiche de résumé CSS
 │   ├── js-rappel.js              # Fiche de résumé JavaScript
-│   ├── controles.js              # Contrôles interactifs
+│   ├── controles.js              # Contrôles interactifs et évaluation
+│   ├── components.js             # Custom Elements (<site-lab>, <site-mini-lab>, etc.)
 │   └── theme-manager.js          # Gestionnaire de thème
 ├── 📁 images/
 │   ├── html-5.svg
@@ -72,12 +73,13 @@ La plateforme contient des annexes et ressources organisées par matière :
 
 ## 🚀 Fonctionnalités
 
-- ✨ **Interface moderne et épurée** — Design minimaliste avec navigation fluide
-- 🎨 **Gestionnaire de thème** — Basculement entre thème clair/sombre (`theme-manager.js`)
-- 🧭 **Navigation intuitive** — Liens organisés par matière avec indicateurs visuels colorés
-- 📱 **Design responsive** — Adaptation à tous les écrans (desktop, tablette, mobile)
-- 📖 **Cours complets + fiches de résumé** — Pour chaque matière du programme
-- 🎮 **Contrôles interactifs** — Améliorent l'expérience d'apprentissage
+- 🧬 **Composants Web Personnalisés** — Refactorisation des éditeurs interactifs via `<site-lab>` et `<site-mini-lab>` pour un code HTML épuré et modulaire.
+- 🔒 **Isolation par Iframe** — Le code saisi par l'élève s'exécute dans une `<iframe>` isolée recréée à chaque exécution, éliminant les erreurs de redéclaration de variables (`SyntaxError: redeclaration of let`).
+- 📝 **Préservation du Code Source** — Stockage sécurisé des codes de départ via `<script type="text/plain">`, prévenant toute corruption des opérateurs de comparaison (`<`, `>`) par l'analyseur HTML natif.
+- 🎨 **Rich Aesthetics & Thème Sombre** — Design premium avec effet verre (glassmorphism), contours lumineux colorés interactifs (hover néon) personnalisés par technologie, et gestionnaire de thème clair/sombre.
+- 📊 **Tableau de Jauges & Niveaux** — Calcul intelligent de progression avec attribution de badge de statut (de *Nouveau* à *Maître du STI*).
+- 🎬 **Animations Cascade (Staggered)** — Effet de fondu et glissement en cascade au chargement des cartes de la page d'accueil.
+- 💾 **Persistance Robuste de Progression** — Suivi de l'avancement sauvegardé localement par fichier, préservé lors de la navigation d'un cours à l'autre.
 
 ---
 
