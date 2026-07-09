@@ -28,11 +28,11 @@ La plateforme contient des annexes et ressources organisées par matière :
 | Matière | Cours | Fiche de résumé |
 |---------|-------|-----------------|
 | **Introduction** | [00-introduction.html](00-introduction.html) | — |
-| **HTML5** | [01-html5.html](01-html5.html) | [01-html5-rappel.html](01-html5-rappel.html) |
-| **CSS3** | [02-css3.html](02-css3.html) | [02-css3-rappel.html](02-css3-rappel.html) |
-| **JavaScript** | [03-javascript.html](03-javascript.html) | [03-javascript-rappel.html](03-javascript-rappel.html) |
-| **SQL** | [04-sql.html](04-sql.html) | [04-sql-rappel.html](04-sql-rappel.html) |
-| **PHP** | [05-php.html](05-php.html) | [05-php-rappel.html](05-php-rappel.html) |
+| **HTML5** | [01-html5.html](01-html5.html) | [01-html5-fiche.html](01-html5-fiche.html) |
+| **CSS3** | [02-css3.html](02-css3.html) | [02-css3-fiche.html](02-css3-fiche.html) |
+| **JavaScript** | [03-javascript.html](03-javascript.html) | [03-javascript-fiche.html](03-javascript-fiche.html) |
+| **SQL** | [04-sql.html](04-sql.html) | [04-sql-fiche.html](04-sql-fiche.html) |
+| **PHP** | [05-php.html](05-php.html) | [05-php-fiche.html](05-php-fiche.html) |
 | **Projets** | [06-projets.html](06-projets.html) | — |
 
 ### Structure des fichiers

@@ -114,36 +114,26 @@
 
       <!-- Lab -->
       <div class="sub-heading"><span class="sh-bar"></span>Essaie par toi-même</div>
-      <div class="lab-wrap">
-        <div class="lab-header">
-          <div class="lab-title">🧪 Éditeur live — modifie le CSS et clique Run</div>
-          <div class="lab-badge">Live Preview</div>
-        </div>
-        <div class="lab-body">
-          <div class="lab-editor">
-            <div class="lab-editor-label">HTML + CSS</div>
-            <textarea id="lab-intro">&lt;style&gt;
+        <site-lab
+    id="lab-intro"
+    title="🧪 Éditeur live — modifie le CSS et clique Run"
+    badge="Live Preview"
+    editor-label="HTML + CSS"
+    preview-label="Résultat"
+    run-hint="Modifie les couleurs et clique Run !"
+    height="150px">
+    <script type="text/plain">
+<style>
   h2 { color: #1255a0; font-size: 1.5rem; }
   p  { color: #555; font-family: Arial; }
   .rouge { color: red; font-weight: bold; }
-&lt;/style&gt;
+</style>
 
-&lt;h2&gt;Mon titre CSS&lt;/h2&gt;
-&lt;p&gt;Ce texte est stylisé par CSS.&lt;/p&gt;
-&lt;p class="rouge"&gt;Ce texte est rouge et gras.&lt;/p&gt;</textarea>
-            <div class="lab-run"><button class="run-btn" onclick="runLab('lab-intro','result-intro')">▶
-                Run</button><span class="run-hint">Modifie les couleurs et clique Run !</span></div>
-          </div>
-          <div class="lab-preview">
-            <div class="lab-preview-label">Résultat</div>
-            <div class="lab-result" id="result-intro">
-              <h2 class="ex-h2">Mon titre CSS</h2>
-              <p class="ex-p">Ce texte est stylisé par CSS.</p>
-              <p class="ex-r">Ce texte est rouge et gras.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+<h2>Mon titre CSS</h2>
+<p>Ce texte est stylisé par CSS.</p>
+<p class="rouge">Ce texte est rouge et gras.</p>
+    </script>
+  </site-lab>
 
       <!-- Quiz -->
       <div class="quiz-box">
@@ -274,15 +264,16 @@
       </div>
 
       <!-- Lab -->
-      <div class="lab-wrap">
-        <div class="lab-header">
-          <div class="lab-title">🧪 Sélecteurs — teste tous les types</div>
-          <div class="lab-badge">Live Preview</div>
-        </div>
-        <div class="lab-body">
-          <div class="lab-editor">
-            <div class="lab-editor-label">CSS + HTML</div>
-            <textarea id="lab-sel">&lt;style&gt;
+        <site-lab
+    id="lab-sel"
+    title="🧪 Sélecteurs — teste tous les types"
+    badge="Live Preview"
+    editor-label="CSS + HTML"
+    preview-label="Résultat"
+    run-hint="Ajoute ta propre classe !"
+    height="150px">
+    <script type="text/plain">
+<style>
   /* Sélecteur de type */
   p { color: #444; }
 
@@ -294,26 +285,14 @@
 
   /* Pseudo-classe */
   a:hover { color: red; text-decoration: none; }
-&lt;/style&gt;
+</style>
 
-&lt;p&gt;Paragraphe normal&lt;/p&gt;
-&lt;p id="special"&gt;Paragraphe avec id="special"&lt;/p&gt;
-&lt;p class="vert"&gt;Paragraphe avec class="vert"&lt;/p&gt;
-&lt;a href="#"&gt;Survole ce lien&lt;/a&gt;</textarea>
-            <div class="lab-run"><button class="run-btn" onclick="runLab('lab-sel','result-sel')">▶ Run</button><span
-                class="run-hint">Ajoute ta propre classe !</span></div>
-          </div>
-          <div class="lab-preview">
-            <div class="lab-preview-label">Résultat</div>
-            <div class="lab-result" id="result-sel">
-              <p class="rp">Paragraphe normal</p>
-              <p id="rspecial">Paragraphe avec id="special"</p>
-              <p class="rvert">Paragraphe avec class="vert"</p>
-              <a href="#">Survole ce lien</a>
-            </div>
-          </div>
-        </div>
-      </div>
+<p>Paragraphe normal</p>
+<p id="special">Paragraphe avec id="special"</p>
+<p class="vert">Paragraphe avec class="vert"</p>
+<a href="#">Survole ce lien</a>
+    </script>
+  </site-lab>
 
       <div class="quiz-box">
         <div class="quiz-head">
@@ -509,15 +488,16 @@
       </div>
 
       <!-- Lab -->
-      <div class="lab-wrap">
-        <div class="lab-header">
-          <div class="lab-title">🧪 Texte &amp; couleurs — modifie et teste</div>
-          <div class="lab-badge">Live Preview</div>
-        </div>
-        <div class="lab-body">
-          <div class="lab-editor">
-            <div class="lab-editor-label">CSS + HTML</div>
-            <textarea id="lab-text">&lt;style&gt;
+        <site-lab
+    id="lab-text"
+    title="🧪 Texte &amp; couleurs — modifie et teste"
+    badge="Live Preview"
+    editor-label="CSS + HTML"
+    preview-label="Résultat"
+    run-hint="Change les couleurs et polices !"
+    height="150px">
+    <script type="text/plain">
+<style>
   .titre {
     font-family: Georgia, serif;
     font-size: 1.8rem;
@@ -537,20 +517,13 @@
     font-weight: bold;
     text-transform: uppercase;
   }
-&lt;/style&gt;
+</style>
 
-&lt;h2 class="titre"&gt;Mon super titre&lt;/h2&gt;
-&lt;p class="intro"&gt;Voici un paragraphe avec une belle mise en forme CSS. Le texte est justifié et bien espacé.&lt;/p&gt;
-&lt;p class="important"&gt;Message important&lt;/p&gt;</textarea>
-            <div class="lab-run"><button class="run-btn" onclick="runLab('lab-text','result-text')">▶ Run</button><span
-                class="run-hint">Change les couleurs et polices !</span></div>
-          </div>
-          <div class="lab-preview">
-            <div class="lab-preview-label">Résultat</div>
-            <div class="lab-result" id="result-text"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
-          </div>
-        </div>
-      </div>
+<h2 class="titre">Mon super titre</h2>
+<p class="intro">Voici un paragraphe avec une belle mise en forme CSS. Le texte est justifié et bien espacé.</p>
+<p class="important">Message important</p>
+    </script>
+  </site-lab>
 
       <div class="nav-buttons">
         <button class="btn-prev">← Les sélecteurs</button>
@@ -690,15 +663,16 @@
         </table>
       </div>
 
-      <div class="lab-wrap">
-        <div class="lab-header">
-          <div class="lab-title">🧪 Boîte — modifie les espacements</div>
-          <div class="lab-badge">Live Preview</div>
-        </div>
-        <div class="lab-body">
-          <div class="lab-editor">
-            <div class="lab-editor-label">CSS + HTML</div>
-            <textarea id="lab-box">&lt;style&gt;
+        <site-lab
+    id="lab-box"
+    title="🧪 Boîte — modifie les espacements"
+    badge="Live Preview"
+    editor-label="CSS + HTML"
+    preview-label="Résultat"
+    run-hint="Change le padding et le border-radius !"
+    height="150px">
+    <script type="text/plain">
+<style>
   .carte {
     width: 220px;
     background: #e3f2fd;
@@ -711,21 +685,14 @@
   }
   .carte h3 { color: #1255a0; margin-bottom: 8px; }
   .carte p  { color: #555; font-size: 0.85rem; }
-&lt;/style&gt;
+</style>
 
-&lt;div class="carte"&gt;
-  &lt;h3&gt;Ma Carte&lt;/h3&gt;
-  &lt;p&gt;Modifie le padding, le border-radius et la couleur !&lt;/p&gt;
-&lt;/div&gt;</textarea>
-            <div class="lab-run"><button class="run-btn" onclick="runLab('lab-box','result-box')">▶ Run</button><span
-                class="run-hint">Change le padding et le border-radius !</span></div>
-          </div>
-          <div class="lab-preview">
-            <div class="lab-preview-label">Résultat</div>
-            <div class="lab-result" id="result-box"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
-          </div>
-        </div>
-      </div>
+<div class="carte">
+  <h3>Ma Carte</h3>
+  <p>Modifie le padding, le border-radius et la couleur !</p>
+</div>
+    </script>
+  </site-lab>
 
       <div class="nav-buttons">
         <button class="btn-prev">← Texte &amp; Couleurs</button>
@@ -904,15 +871,16 @@
       </div>
 
       <!-- Lab -->
-      <div class="lab-wrap">
-        <div class="lab-header">
-          <div class="lab-title">🧪 Flexbox — teste la mise en page</div>
-          <div class="lab-badge">Live Preview</div>
-        </div>
-        <div class="lab-body">
-          <div class="lab-editor">
-            <div class="lab-editor-label">CSS + HTML</div>
-            <textarea id="lab-flex">&lt;style&gt;
+        <site-lab
+    id="lab-flex"
+    title="🧪 Flexbox — teste la mise en page"
+    badge="Live Preview"
+    editor-label="CSS + HTML"
+    preview-label="Résultat"
+    run-hint="Change justify-content !"
+    height="150px">
+    <script type="text/plain">
+<style>
   .conteneur {
     display: flex;
     justify-content: space-between;
@@ -931,26 +899,19 @@
     flex: 1;
     text-align: center;
   }
-&lt;/style&gt;
+</style>
 
-&lt;div class="conteneur"&gt;
-  &lt;div class="item"&gt;Item 1&lt;/div&gt;
-  &lt;div class="item"&gt;Item 2&lt;/div&gt;
-  &lt;div class="item"&gt;Item 3&lt;/div&gt;
-&lt;/div&gt;
+<div class="conteneur">
+  <div class="item">Item 1</div>
+  <div class="item">Item 2</div>
+  <div class="item">Item 3</div>
+</div>
 
-&lt;p style="margin-top:10px;font-size:0.8rem;color:#888"&gt;
+<p style="margin-top:10px;font-size:0.8rem;color:#888">
   Essaie : change justify-content en "center" ou "flex-start"
-&lt;/p&gt;</textarea>
-            <div class="lab-run"><button class="run-btn" onclick="runLab('lab-flex','result-flex')">▶ Run</button><span
-                class="run-hint">Change justify-content !</span></div>
-          </div>
-          <div class="lab-preview">
-            <div class="lab-preview-label">Résultat</div>
-            <div class="lab-result" id="result-flex"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
-          </div>
-        </div>
-      </div>
+</p>
+    </script>
+  </site-lab>
 
       <div class="nav-buttons">
         <button class="btn-prev">← Le modèle de boîte</button>
@@ -1074,15 +1035,16 @@
       </div>
 
       <!-- Lab animations -->
-      <div class="lab-wrap">
-        <div class="lab-header">
-          <div class="lab-title">🧪 Transitions &amp; Animations — teste en direct</div>
-          <div class="lab-badge">Live Preview</div>
-        </div>
-        <div class="lab-body">
-          <div class="lab-editor">
-            <div class="lab-editor-label">CSS + HTML</div>
-            <textarea id="lab-anim">&lt;style&gt;
+        <site-lab
+    id="lab-anim"
+    title="🧪 Transitions &amp; Animations — teste en direct"
+    badge="Live Preview"
+    editor-label="CSS + HTML"
+    preview-label="Résultat"
+    run-hint="Lance pour voir les animations !"
+    height="150px">
+    <script type="text/plain">
+<style>
   @keyframes glisser {
     from { transform: translateX(0);   opacity: 0.3; }
     to   { transform: translateX(60px); opacity: 1; }
@@ -1108,20 +1070,12 @@
     transform: translateY(-3px);
     box-shadow: 0 8px 20px rgba(0,200,150,0.4);
   }
-&lt;/style&gt;
+</style>
 
-&lt;div class="boite"&gt;&lt;/div&gt;
-&lt;button class="btn-hover"&gt;Survole-moi&lt;/button&gt;</textarea>
-            <div class="lab-run"><button class="run-btn" onclick="runLab('lab-anim','result-anim')">▶ Run</button><span
-                class="run-hint">Lance pour voir les animations !</span></div>
-          </div>
-          <div class="lab-preview">
-            <div class="lab-preview-label">Résultat</div>
-            <div class="lab-result" id="result-anim"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run pour voir les
-                animations</em></div>
-          </div>
-        </div>
-      </div>
+<div class="boite"></div>
+<button class="btn-hover">Survole-moi</button>
+    </script>
+  </site-lab>
 
       <div class="nav-buttons">
         <button class="btn-prev">← Mise en page</button>
@@ -1239,15 +1193,16 @@
         model, et une transition au survol.
       </div>
 
-      <div class="lab-wrap">
-        <div class="lab-header">
-          <div class="lab-title">🏆 Exercice final — Ma carte de profil</div>
-          <div class="lab-badge">Libre</div>
-        </div>
-        <div class="lab-body">
-          <div class="lab-editor">
-            <div class="lab-editor-label">Écris ton CSS ici</div>
-            <textarea id="lab-final" style="min-height:260px">&lt;style&gt;
+        <site-lab
+    id="lab-final"
+    title="🏆 Exercice final — Ma carte de profil"
+    badge="Libre"
+    editor-label="Écris ton CSS ici"
+    preview-label="Ta carte"
+    run-hint="Personnalise et survole la carte !"
+    height="260px">
+    <script type="text/plain">
+<style>
   body { font-family: Arial, sans-serif; background: #f0f4ff; }
 
   .carte-profil {
@@ -1281,24 +1236,16 @@
     padding: 4px 14px; border-radius: 99px;
     font-size: 0.78rem; font-weight: 700;
   }
-&lt;/style&gt;
+</style>
 
-&lt;div class="carte-profil"&gt;
-  &lt;div class="avatar"&gt;A&lt;/div&gt;
-  &lt;div class="nom"&gt;Ali Ben Salem&lt;/div&gt;
-  &lt;div class="role"&gt;Élève Bac STI&lt;/div&gt;
-  &lt;span class="badge-css"&gt;CSS3 ✓&lt;/span&gt;
-&lt;/div&gt;</textarea>
-            <div class="lab-run"><button class="run-btn" onclick="runLab('lab-final','result-final')">▶
-                Run</button><span class="run-hint">Personnalise et survole la carte !</span></div>
-          </div>
-          <div class="lab-preview">
-            <div class="lab-preview-label">Ta carte</div>
-            <div class="lab-result" id="result-final"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run pour voir ta
-                carte</em></div>
-          </div>
-        </div>
-      </div>
+<div class="carte-profil">
+  <div class="avatar">A</div>
+  <div class="nom">Ali Ben Salem</div>
+  <div class="role">Élève Bac STI</div>
+  <span class="badge-css">CSS3 ✓</span>
+</div>
+    </script>
+  </site-lab>
 
       <!-- Bilan -->
       <div class="sub-heading"><span class="sh-bar"></span>Récapitulatif — Ce que tu as appris</div>
@@ -1322,12 +1269,11 @@
 
   </div><!-- /page -->
 
-  <footer>
-    CSS3 — Apprendre · Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Ben Hariz | Mani
-  </footer>
+  <site-footer></site-footer>
 
   <script src="js/controles.js"></script>
   <script src="js/02-css3.js"></script>
+  <script src="js/components.js"></script>
   <script src="js/theme-manager.js"></script>
 </body>
 

@@ -1,16 +1,27 @@
+function getPageKey() {
+  return window.location.pathname.split('/').pop() || 'index.html';
+}
+
 function loadPageData() {
-  // Load page data from localStorage
-  const pg = window.location.pathname
+  const pg = getPageKey();
+  
+  // Migration automatique des anciennes clés basées sur le chemin d'accès complet
+  const pathKey = window.location.pathname
     .replaceAll('\\', '_')
     .replaceAll('/', '_');
+  const oldData = window.localStorage.getItem(pathKey);
+  if (oldData) {
+    window.localStorage.setItem(pg, oldData); // Enregistrer sous le nouveau format simplifié
+    window.localStorage.removeItem(pathKey);  // Nettoyer l'ancienne clé
+    return JSON.parse(oldData);
+  }
+  
   const pageData = JSON.parse(window.localStorage.getItem(pg) || '{ "currentPage": 0 }');
   return pageData;
 }
 
 function savePageData(pageData) {
-  const pg = window.location.pathname
-    .replaceAll('\\', '_')
-    .replaceAll('/', '_');
+  const pg = getPageKey();
   window.localStorage.setItem(pg, JSON.stringify(pageData));
 }
 
@@ -87,6 +98,9 @@ function initPanels() {
       }
     }
   });
+
+  // Setup live preview for all inline labs
+  initLivePreviews();
 }
 
 /**
@@ -108,12 +122,119 @@ function goTo(n) {
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
   pageData.currentPage = n;
+  pageData.totalPanels = panels.length; // Save total panels for progress computation
   savePageData(pageData);
 }
 
+function initLivePreviews() {
+  document.querySelectorAll('[onclick^="runLab"]').forEach(btn => {
+    const onclickStr = btn.getAttribute('onclick');
+    const match = onclickStr.match(/runLab\s*\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]\s*\)/);
+    if (match) {
+      const textareaId = match[1];
+      const resultId = match[2];
+      const textarea = document.getElementById(textareaId);
+      const result = document.getElementById(resultId);
+      if (textarea && result) {
+        // Run once initially
+        runLab(textareaId, resultId);
+        // On input
+        if (!textarea.dataset.livePreviewSet) {
+          textarea.dataset.livePreviewSet = 'true';
+          textarea.addEventListener('input', () => {
+            runLab(textareaId, resultId);
+          });
+        }
+      }
+    }
+  });
+}
+
+function convertToIframeIfNeeded(element) {
+  if (!element) return null;
+  
+  // Si c'est un DIV mais qu'il est détaché, on essaie de retrouver l'élément dans le DOM avec son ID (qui aura été converti en iframe)
+  if (element.tagName === 'DIV' && !element.parentNode && element.id) {
+    const found = document.getElementById(element.id);
+    if (found) return found;
+  }
+  
+  if (element.tagName === 'DIV') {
+    if (!element.parentNode) return element; // Cas limite
+    
+    const iframe = document.createElement('iframe');
+    if (element.id) iframe.id = element.id;
+    if (element.className) iframe.className = element.className;
+    if (element.getAttribute('style')) {
+      iframe.setAttribute('style', element.getAttribute('style'));
+    }
+    iframe.style.border = 'none';
+    iframe.style.width = '100%';
+    iframe.style.height = '100%';
+    iframe.style.minHeight = element.offsetHeight ? element.offsetHeight + 'px' : '150px';
+    iframe.style.background = '#fff';
+    
+    element.parentNode.replaceChild(iframe, element);
+    return iframe;
+  }
+  return element;
+}
+
+function writeToPreview(previewElement, content) {
+  let element = convertToIframeIfNeeded(previewElement);
+  if (element && element.tagName === 'IFRAME') {
+    // Recréer l'iframe à chaque écriture pour réinitialiser le contexte JS et éviter les erreurs de redéclaration let/const
+    const newIframe = document.createElement('iframe');
+    if (element.id) newIframe.id = element.id;
+    if (element.className) newIframe.className = element.className;
+    if (element.getAttribute('style')) {
+      newIframe.setAttribute('style', element.getAttribute('style'));
+    }
+    newIframe.style.border = 'none';
+    newIframe.style.width = '100%';
+    newIframe.style.height = '100%';
+    newIframe.style.minHeight = element.style.minHeight || '150px';
+    newIframe.style.background = '#fff';
+    
+    if (element.parentNode) {
+      element.parentNode.replaceChild(newIframe, element);
+    }
+    element = newIframe;
+
+    const doc = element.contentDocument || element.contentWindow.document;
+    doc.open();
+    doc.write('<!DOCTYPE html><html lang="fr">' + content + '</html>');
+    doc.close();
+    
+    // Inject custom variables and default layout if parent is dark mode
+    if (document.body.classList.contains('dark-theme')) {
+      const iframeBody = doc.body;
+      if (iframeBody && !iframeBody.style.color) {
+        const hasCustomBg = content.includes('background') || content.includes('background-color') || content.includes('color:');
+        if (!hasCustomBg) {
+          iframeBody.style.color = '#f1f5f9';
+          iframeBody.style.backgroundColor = '#111a2e';
+          iframeBody.style.fontFamily = 'system-ui, sans-serif';
+        }
+      }
+    }
+  } else if (element) {
+    element.innerHTML = content;
+  }
+  return element;
+}
+
+/**
+ * 
+ * @param {*} textareaId 
+ * @param {*} resultId 
+ * @returns 
+ */
 function runLab(textareaId, resultId) {
-  document.getElementById(resultId).innerHTML =
-    document.getElementById(textareaId).value;
+  const textarea = document.getElementById(textareaId);
+  const result = document.getElementById(resultId);
+  if (!textarea || !result) return;
+  writeToPreview(result, textarea.value);
 }
 
 /**
@@ -224,25 +345,57 @@ function checkEx(exId, exercise) {
 
 function runHTMLLabs(buttonClass) {
   document.querySelectorAll(buttonClass).forEach(btn => {
-    btn.addEventListener("click", () => {
-      const textarea = btn.previousElementSibling;
-      const preview = btn.nextElementSibling;
-      preview.innerHTML = textarea.value;
-    });
+    // Ignorer si le bouton est dans un composant personnalisé
+    if (btn.closest('site-lab') || btn.closest('site-mini-lab')) return;
+
+    const textarea = btn.previousElementSibling;
+    let preview = btn.nextElementSibling;
+    if (textarea && preview) {
+      // Run once initially
+      preview = writeToPreview(preview, textarea.value);
+      
+      // Live preview on input
+      textarea.addEventListener("input", () => {
+        preview = writeToPreview(preview, textarea.value);
+      });
+      // Keep click handler
+      btn.addEventListener("click", () => {
+        preview = writeToPreview(preview, textarea.value);
+      });
+    }
   });
 }
 
 function runJSLabs(buttonClass) {
   document.querySelectorAll(buttonClass).forEach(btn => {
-    btn.addEventListener("click", () => {
-      const textarea = btn.previousElementSibling;
-      try {
-        eval(textarea.value);
-      } catch (e) {
-        const preview = btn.nextElementSibling;
-        preview.textContent = "❌ Erreur : " + e.message;
-      }
-    });
+    // Ignorer si le bouton est dans un composant personnalisé
+    if (btn.closest('site-lab') || btn.closest('site-mini-lab')) return;
+
+    const textarea = btn.previousElementSibling;
+    const preview = btn.nextElementSibling;
+    if (textarea) {
+      let timeout;
+      textarea.addEventListener("input", () => {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+          try {
+            if (preview) preview.textContent = "";
+            eval(textarea.value);
+          } catch (e) {
+            if (preview) preview.textContent = "❌ Erreur : " + e.message;
+          }
+        }, 1000); // 1s debounce to prevent partial code evaluation errors
+      });
+
+      btn.addEventListener("click", () => {
+        clearTimeout(timeout);
+        try {
+          eval(textarea.value);
+        } catch (e) {
+          if (preview) preview.textContent = "❌ Erreur : " + e.message;
+        }
+      });
+    }
   });
 }
 

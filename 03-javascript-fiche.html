@@ -384,185 +384,213 @@
         <tr>
           <td><code>alert / prompt</code></td>
           <td>Affichage et saisie</td>
-          <td><div class="lab"><textarea>let nom = "Ali";
-document.getElementById("out1").innerHTML = "Bonjour " + nom + " !";</textarea>
-<button class="run-btn">▶ Run</button>
-<div class="preview" id="out1"></div></div></td>
+          <td><site-mini-lab id="out1">
+    <script type="text/plain">
+let nom = "Ali";
+document.getElementById("out1").innerHTML = "Bonjour " + nom + " !";
+    </script>
+  </site-mini-lab></td>
         </tr>
 
         <tr>
           <td>Opérateurs arithmétiques</td>
           <td>Calculs de base</td>
-          <td><div class="lab"><textarea>let a = 17, b = 5;
-let res = "17 + 5 = " + (a+b) + "\n" +
-          "17 - 5 = " + (a-b) + "\n" +
-          "17 * 5 = " + (a*b) + "\n" +
-          "17 / 5 = " + (a/b) + "\n" +
+          <td><site-mini-lab id="out2">
+    <script type="text/plain">
+let a = 17, b = 5;
+let res = "17 + 5 = " + (a+b) + "<br>" +
+          "17 - 5 = " + (a-b) + "<br>" +
+          "17 * 5 = " + (a*b) + "<br>" +
+          "17 / 5 = " + (a/b) + "<br>" +
           "17 % 5 = " + (a%b);
-document.getElementById("out2").textContent = res;</textarea>
-<button class="run-btn">▶ Run</button>
-<div class="preview" id="out2"></div></div></td>
+document.getElementById("out2").innerHTML = res;
+    </script>
+  </site-mini-lab></td>
         </tr>
 
         <tr>
           <td>Opérateurs de comparaison</td>
           <td>Conditions vraie/fausse</td>
-          <td><div class="lab"><textarea>let x = 10, y = 20;
-let res = "x==y : " + (x==y) + "\n" +
-          "x!=y : " + (x!=y) + "\n" +
-          "x<y  : " + (x<y)  + "\n" +
+          <td><site-mini-lab id="out3">
+    <script type="text/plain">
+let x = 10, y = 20;
+let res = "x==y : " + (x==y) + "<br>" +
+          "x!=y : " + (x!=y) + "<br>" +
+          "x<y  : " + (x<y)  + "<br>" +
           "x>=y : " + (x>=y);
-document.getElementById("out3").textContent = res;</textarea>
-<button class="run-btn">▶ Run</button>
-<div class="preview" id="out3"></div></div></td>
+document.getElementById("out3").innerHTML = res;
+    </script>
+  </site-mini-lab></td>
         </tr>
 
         <tr>
           <td><code>isNaN / Number / parseInt / parseFloat</code></td>
           <td>Conversion de types</td>
-          <td><div class="lab"><textarea>let res = 
-  "isNaN('abc') = " + isNaN("abc") + "\n" +
-  "Number('3.14') = " + Number("3.14") + "\n" +
-  "parseInt('10',2) = " + parseInt("10",2) + "\n" +
-  "parseFloat('3.14') = " + parseFloat("3.14") + "\n" +
+          <td><site-mini-lab id="out4">
+    <script type="text/plain">
+let res = 
+  "isNaN('abc') = " + isNaN("abc") + "<br>" +
+  "Number('3.14') = " + Number("3.14") + "<br>" +
+  "parseInt('10',2) = " + parseInt("10",2) + "<br>" +
+  "parseFloat('3.14') = " + parseFloat("3.14") + "<br>" +
   "String(42) = " + String(42);
-document.getElementById("out4").textContent = res;</textarea>
-<button class="run-btn">▶ Run</button>
-<div class="preview" id="out4"></div></div></td>
+document.getElementById("out4").innerHTML = res;
+    </script>
+  </site-mini-lab></td>
         </tr>
 
         <tr>
           <td>Objet <code>Math</code></td>
           <td>Fonctions mathématiques</td>
-          <td><div class="lab"><textarea>let res =
-  "abs(-7)    = " + Math.abs(-7) + "\n" +
-  "sqrt(144)  = " + Math.sqrt(144) + "\n" +
-  "round(4.6) = " + Math.round(4.6) + "\n" +
-  "trunc(4.9) = " + Math.trunc(4.9) + "\n" +
+          <td><site-mini-lab id="out5">
+    <script type="text/plain">
+let res =
+  "abs(-7)    = " + Math.abs(-7) + "<br>" +
+  "sqrt(144)  = " + Math.sqrt(144) + "<br>" +
+  "round(4.6) = " + Math.round(4.6) + "<br>" +
+  "trunc(4.9) = " + Math.trunc(4.9) + "<br>" +
   "random()   = " + Math.random().toFixed(4);
-document.getElementById("out5").textContent = res;</textarea>
-<button class="run-btn">▶ Run</button>
-<div class="preview" id="out5"></div></div></td>
+document.getElementById("out5").innerHTML = res;
+    </script>
+  </site-mini-lab></td>
         </tr>
 
         <tr>
           <td>Chaînes — longueur &amp; concaténation</td>
           <td><code>length</code> et <code>+</code></td>
-          <td><div class="lab"><textarea>let ch = "Bonjour";
+          <td><site-mini-lab id="out6">
+    <script type="text/plain">
+let ch = "Bonjour";
 let res =
-  "ch = " + ch + "\n" +
-  "longueur = " + ch.length + "\n" +
+  "ch = " + ch + "<br>" +
+  "longueur = " + ch.length + "<br>" +
   "concaténation = " + ch + " le monde !" ;
-document.getElementById("out6").textContent = res;</textarea>
-<button class="run-btn">▶ Run</button>
-<div class="preview" id="out6"></div></div></td>
+document.getElementById("out6").innerHTML = res;
+    </script>
+  </site-mini-lab></td>
         </tr>
 
         <tr>
           <td>Chaînes — recherche</td>
           <td><code>indexOf / lastIndexOf</code></td>
-          <td><div class="lab"><textarea>let ch = "Sciences de l'informatique";
+          <td><site-mini-lab id="out7">
+    <script type="text/plain">
+let ch = "Sciences de l'informatique";
 let res =
-  "indexOf('i')     = " + ch.indexOf("i") + "\n" +
-  "lastIndexOf('i') = " + ch.lastIndexOf("i") + "\n" +
+  "indexOf('i')     = " + ch.indexOf("i") + "<br>" +
+  "lastIndexOf('i') = " + ch.lastIndexOf("i") + "<br>" +
   "indexOf('xyz')   = " + ch.indexOf("xyz");
-document.getElementById("out7").textContent = res;</textarea>
-<button class="run-btn">▶ Run</button>
-<div class="preview" id="out7"></div></div></td>
+document.getElementById("out7").innerHTML = res;
+    </script>
+  </site-mini-lab></td>
         </tr>
 
         <tr>
           <td>Chaînes — extraction &amp; remplacement</td>
           <td><code>substring / replace</code></td>
-          <td><div class="lab"><textarea>let ch = "Bac Sciences Informatique";
+          <td><site-mini-lab id="out8">
+    <script type="text/plain">
+let ch = "Bac Sciences Informatique";
 let res =
-  "substring(0,3)    = " + ch.substring(0,3) + "\n" +
-  "substring(4,12)   = " + ch.substring(4,12) + "\n" +
+  "substring(0,3)    = " + ch.substring(0,3) + "<br>" +
+  "substring(4,12)   = " + ch.substring(4,12) + "<br>" +
   "replace('Bac','STI') = " + ch.replace("Bac","STI");
-document.getElementById("out8").textContent = res;</textarea>
-<button class="run-btn">▶ Run</button>
-<div class="preview" id="out8"></div></div></td>
+document.getElementById("out8").innerHTML = res;
+    </script>
+  </site-mini-lab></td>
         </tr>
 
         <tr>
           <td>Chaînes — casse &amp; espaces</td>
           <td><code>toLowerCase / toUpperCase / trim</code></td>
-          <td><div class="lab"><textarea>let ch = "  Bac STI 2025  ";
+          <td><site-mini-lab id="out9">
+    <script type="text/plain">
+let ch = "  Bac STI 2025  ";
 let res =
   "original       = '" + ch + "'\n" +
-  "toLowerCase()  = " + ch.toLowerCase() + "\n" +
-  "toUpperCase()  = " + ch.toUpperCase() + "\n" +
+  "toLowerCase()  = " + ch.toLowerCase() + "<br>" +
+  "toUpperCase()  = " + ch.toUpperCase() + "<br>" +
   "trim()         = '" + ch.trim() + "'";
-document.getElementById("out9").textContent = res;</textarea>
-<button class="run-btn">▶ Run</button>
-<div class="preview" id="out9"></div></div></td>
+document.getElementById("out9").innerHTML = res;
+    </script>
+  </site-mini-lab></td>
         </tr>
 
         <tr>
           <td>Chaînes — codes ASCII</td>
           <td><code>String.fromCharCode</code></td>
-          <td><div class="lab"><textarea>let res =
-  "fromCharCode(65) = " + String.fromCharCode(65) + "\n" +
-  "fromCharCode(97) = " + String.fromCharCode(97) + "\n" +
+          <td><site-mini-lab id="out10">
+    <script type="text/plain">
+let res =
+  "fromCharCode(65) = " + String.fromCharCode(65) + "<br>" +
+  "fromCharCode(97) = " + String.fromCharCode(97) + "<br>" +
   "A→Z : " + String.fromCharCode(65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90);
-document.getElementById("out10").textContent = res;</textarea>
-<button class="run-btn">▶ Run</button>
-<div class="preview" id="out10"></div></div></td>
+document.getElementById("out10").innerHTML = res;
+    </script>
+  </site-mini-lab></td>
         </tr>
 
         <tr>
           <td>Tableau — <code>Array</code></td>
           <td><code>length</code> et accès par indice</td>
-          <td><div class="lab"><textarea>let tab = ["HTML", "CSS", "JavaScript", "PHP", "SQL"];
-let res = "Tableau : " + tab + "\n" +
-          "Longueur : " + tab.length + "\n" +
-          "tab[0] = " + tab[0] + "\n" +
-          "tab[2] = " + tab[2] + "\n" +
+          <td><site-mini-lab id="out11">
+    <script type="text/plain">
+let tab = ["HTML", "CSS", "JavaScript", "PHP", "SQL"];
+let res = "Tableau : " + tab + "<br>" +
+          "Longueur : " + tab.length + "<br>" +
+          "tab[0] = " + tab[0] + "<br>" +
+          "tab[2] = " + tab[2] + "<br>" +
           "Dernier : " + tab[tab.length - 1];
-document.getElementById("out11").textContent = res;</textarea>
-<button class="run-btn">▶ Run</button>
-<div class="preview" id="out11"></div></div></td>
+document.getElementById("out11").innerHTML = res;
+    </script>
+  </site-mini-lab></td>
         </tr>
 
         <tr>
           <td>Objet <code>Date</code></td>
           <td>Date et heure courante</td>
-          <td><div class="lab"><textarea>let d = new Date();
+          <td><site-mini-lab id="out12">
+    <script type="text/plain">
+let d = new Date();
 let res =
-  "toString()    = " + d.toString() + "\n" +
+  "toString()    = " + d.toString() + "<br>" +
   "getDate()     = " + d.getDate()      + " (jour)\n" +
   "getMonth()    = " + d.getMonth()     + " (mois, 0=Jan)\n" +
   "getFullYear() = " + d.getFullYear();
-document.getElementById("out12").textContent = res;</textarea>
-<button class="run-btn">▶ Run</button>
-<div class="preview" id="out12"></div></div></td>
+document.getElementById("out12").innerHTML = res;
+    </script>
+  </site-mini-lab></td>
         </tr>
 
         <tr>
           <td>Manipulation DOM — style</td>
           <td><code>element.style</code></td>
-          <td><div class="lab"><textarea>let el = document.getElementById("demo-box");
+          <td><site-mini-lab id="demo-box" placeholder="Cliquez Run pour modifier ce bloc." preview-style="padding:8px;border-radius:7px;">
+    <script type="text/plain">
+let el = document.getElementById("demo-box");
 el.style.background = "#f0b000";
 el.style.color = "#fff";
 el.style.border = "2px solid #b07800";
 el.style.width = "180px";
-el.innerHTML = "Style modifié !";</textarea>
-<button class="run-btn">▶ Run</button>
-<div class="preview" id="demo-box" style="padding:8px;border-radius:7px;">Cliquez Run pour modifier ce bloc.</div></div></td>
+el.innerHTML = "Style modifié !";
+    </script>
+  </site-mini-lab></td>
         </tr>
 
         <tr>
           <td>Opérateurs logiques</td>
           <td><code>&amp;&amp;</code> <code>||</code> <code>!</code></td>
-          <td><div class="lab"><textarea>let a = true, b = false;
+          <td><site-mini-lab id="out13">
+    <script type="text/plain">
+let a = true, b = false;
 let res =
-  "true && false = " + (a && b) + "\n" +
-  "true || false = " + (a || b) + "\n" +
-  "!true         = " + (!a)     + "\n" +
+  "true && false = " + (a && b) + "<br>" +
+  "true || false = " + (a || b) + "<br>" +
+  "!true         = " + (!a)     + "<br>" +
   "!false        = " + (!b);
-document.getElementById("out13").textContent = res;</textarea>
-<button class="run-btn">▶ Run</button>
-<div class="preview" id="out13"></div></div></td>
+document.getElementById("out13").innerHTML = res;
+    </script>
+  </site-mini-lab></td>
         </tr>
 
       </tbody>
@@ -571,11 +599,10 @@ document.getElementById("out13").textContent = res;</textarea>
 
 </div><!-- /page -->
 
-<footer>
-  JavaScript Annexe 2024-2025 · Bac Sciences de l'informatique  &nbsp;|&nbsp; Ben Hariz | Mani
-</footer>
+<site-footer></site-footer>
 
   <script src="js/js-rappel.js"></script>
+  <script src="js/components.js"></script>
   <script src="js/theme-manager.js"></script>
 </body>
 </html>

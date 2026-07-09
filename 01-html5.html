@@ -279,32 +279,20 @@
   <!-- Lab interactif -->
   <div class="sub-heading"><span class="sh-bar"></span>Essaie par toi-même</div>
 
-  <div class="lab-wrap">
-    <div class="lab-header">
-      <div class="lab-title">🧪 Éditeur interactif — Modifie le code et clique Run</div>
-      <div class="lab-badge">Live Preview</div>
-    </div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">HTML</div>
-        <textarea id="lab-skel">&lt;h1&gt;Mon titre principal&lt;/h1&gt;
-&lt;p&gt;Voici mon premier paragraphe.&lt;/p&gt;
-&lt;p&gt;Et voici un &lt;strong&gt;deuxième&lt;/strong&gt; paragraphe.&lt;/p&gt;</textarea>
-        <div class="lab-run">
-          <button class="run-btn" onclick="runLab('lab-skel','result-skel')">▶ Run</button>
-          <span class="run-hint">Modifie le code et clique Run pour voir le résultat</span>
-        </div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-skel">
-          <h1>Mon titre principal</h1>
-          <p>Voici mon premier paragraphe.</p>
-          <p>Et voici un <strong>deuxième</strong> paragraphe.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+    <site-lab
+    id="lab-skel"
+    title="🧪 Éditeur interactif — Modifie le code et clique Run"
+    badge="Live Preview"
+    editor-label="HTML"
+    preview-label="Résultat"
+    run-hint="Modifie le code et clique Run pour voir le résultat"
+    height="150px">
+    <script type="text/plain">
+<h1>Mon titre principal</h1>
+<p>Voici mon premier paragraphe.</p>
+<p>Et voici un <strong>deuxième</strong> paragraphe.</p>
+    </script>
+  </site-lab>
 
   <!-- Quiz -->
   <div class="quiz-box">
@@ -398,37 +386,30 @@
   <div class="info-card">
     HTML propose deux types de listes : <strong>non ordonnée</strong> (à puces) avec <code>&lt;ul&gt;</code>, et <strong>ordonnée</strong> (numérotée) avec <code>&lt;ol&gt;</code>. Chaque élément est une balise <code>&lt;li&gt;</code>.
   </div>
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Listes — modifie et teste</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">HTML</div>
-        <textarea id="lab-list">&lt;h3&gt;Technologies web :&lt;/h3&gt;
-&lt;ul&gt;
-  &lt;li&gt;HTML — structure&lt;/li&gt;
-  &lt;li&gt;CSS — style&lt;/li&gt;
-  &lt;li&gt;JavaScript — interactivité&lt;/li&gt;
-&lt;/ul&gt;
+    <site-lab
+    id="lab-list"
+    title="🧪 Listes — modifie et teste"
+    badge="Live Preview"
+    editor-label="HTML"
+    preview-label="Résultat"
+    run-hint="Ajoute tes propres éléments !"
+    height="150px">
+    <script type="text/plain">
+<h3>Technologies web :</h3>
+<ul>
+  <li>HTML — structure</li>
+  <li>CSS — style</li>
+  <li>JavaScript — interactivité</li>
+</ul>
 
-&lt;h3&gt;Étapes d'apprentissage :&lt;/h3&gt;
-&lt;ol&gt;
-  &lt;li&gt;Comprendre HTML&lt;/li&gt;
-  &lt;li&gt;Apprendre CSS&lt;/li&gt;
-  &lt;li&gt;Maîtriser JavaScript&lt;/li&gt;
-&lt;/ol&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-list','result-list')">▶ Run</button><span class="run-hint">Ajoute tes propres éléments !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-list">
-          <h3>Technologies web :</h3>
-          <ul><li>HTML — structure</li><li>CSS — style</li><li>JavaScript — interactivité</li></ul>
-          <h3>Étapes d'apprentissage :</h3>
-          <ol><li>Comprendre HTML</li><li>Apprendre CSS</li><li>Maîtriser JavaScript</li></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+<h3>Étapes d'apprentissage :</h3>
+<ol>
+  <li>Comprendre HTML</li>
+  <li>Apprendre CSS</li>
+  <li>Maîtriser JavaScript</li>
+</ol>
+    </script>
+  </site-lab>
 
   <!-- Images -->
   <div class="sub-heading"><span class="sh-bar"></span>Les images — <code>&lt;img&gt;</code></div>
@@ -452,42 +433,38 @@
   <div class="info-card">
     Un tableau HTML se construit avec plusieurs balises imbriquées. La hiérarchie est : <code>&lt;table&gt;</code> → <code>&lt;thead&gt;</code> / <code>&lt;tbody&gt;</code> → <code>&lt;tr&gt;</code> (ligne) → <code>&lt;th&gt;</code> (en-tête) / <code>&lt;td&gt;</code> (cellule).
   </div>
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Tableau — modifie et teste</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">HTML</div>
-        <textarea id="lab-table">&lt;table border="1" cellpadding="8"&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th&gt;Nom&lt;/th&gt;
-      &lt;th&gt;Matière&lt;/th&gt;
-      &lt;th&gt;Note&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Ali&lt;/td&gt;
-      &lt;td&gt;Informatique&lt;/td&gt;
-      &lt;td&gt;18/20&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Sara&lt;/td&gt;
-      &lt;td&gt;Informatique&lt;/td&gt;
-      &lt;td&gt;19/20&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-table','result-table')">▶ Run</button><span class="run-hint">Ajoute des lignes !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-table">
-          <table border="1" cellpadding="8"><thead><tr><th>Nom</th><th>Matière</th><th>Note</th></tr></thead><tbody><tr><td>Ali</td><td>Informatique</td><td>18/20</td></tr><tr><td>Sara</td><td>Informatique</td><td>19/20</td></tr></tbody></table>
-        </div>
-      </div>
-    </div>
-  </div>
+    <site-lab
+    id="lab-table"
+    title="🧪 Tableau — modifie et teste"
+    badge="Live Preview"
+    editor-label="HTML"
+    preview-label="Résultat"
+    run-hint="Ajoute des lignes !"
+    height="150px">
+    <script type="text/plain">
+<table border="1" cellpadding="8">
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Matière</th>
+      <th>Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ali</td>
+      <td>Informatique</td>
+      <td>18/20</td>
+    </tr>
+    <tr>
+      <td>Sara</td>
+      <td>Informatique</td>
+      <td>19/20</td>
+    </tr>
+  </tbody>
+</table>
+    </script>
+  </site-lab>
 
   <div class="nav-buttons">
     <button class="btn-prev">← La structure de base</button>
@@ -583,36 +560,32 @@
   </div>
 
   <!-- Lab -->
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Formulaire interactif — modifie et teste</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">HTML</div>
-        <textarea id="lab-form">&lt;form&gt;
-  &lt;label&gt;Nom :&lt;/label&gt;&lt;br&gt;
-  &lt;input type="text" placeholder="Votre nom" required&gt;&lt;br&gt;&lt;br&gt;
+    <site-lab
+    id="lab-form"
+    title="🧪 Formulaire interactif — modifie et teste"
+    badge="Live Preview"
+    editor-label="HTML"
+    preview-label="Résultat"
+    run-hint="Ajoute de nouveaux champs !"
+    height="150px">
+    <script type="text/plain">
+<form>
+  <label>Nom :</label><br>
+  <input type="text" placeholder="Votre nom" required><br><br>
 
-  &lt;label&gt;Email :&lt;/label&gt;&lt;br&gt;
-  &lt;input type="email" placeholder="email@ex.com"&gt;&lt;br&gt;&lt;br&gt;
+  <label>Email :</label><br>
+  <input type="email" placeholder="email@ex.com"><br><br>
 
-  &lt;label&gt;Niveau :&lt;/label&gt;
-  &lt;select&gt;
-    &lt;option&gt;4ème STI&lt;/option&gt;
-    &lt;option&gt;Bac STI&lt;/option&gt;
-  &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+  <label>Niveau :</label>
+  <select>
+    <option>4ème STI</option>
+    <option>Bac STI</option>
+  </select><br><br>
 
-  &lt;input type="submit" value="Envoyer"&gt;
-&lt;/form&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-form','result-form')">▶ Run</button><span class="run-hint">Ajoute de nouveaux champs !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-form">
-          <form onsubmit="return false"><label>Nom :</label><br><input type="text" placeholder="Votre nom"><br><br><label>Email :</label><br><input type="email" placeholder="email@ex.com"><br><br><label>Niveau :</label><select><option>4ème STI</option><option>Bac STI</option></select><br><br><input type="submit" value="Envoyer"></form>
-        </div>
-      </div>
-    </div>
-  </div>
+  <input type="submit" value="Envoyer">
+</form>
+    </script>
+  </site-lab>
 
   <div class="nav-buttons">
     <button class="btn-prev">← Les balises essentielles</button>
@@ -722,42 +695,40 @@
   </div>
 
   <!-- Lab -->
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Compteur interactif — modifie et teste</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">HTML + CSS + JS</div>
-        <textarea id="lab-full">&lt;style&gt;
+    <site-lab
+    id="lab-full"
+    title="🧪 Compteur interactif — modifie et teste"
+    badge="Live Preview"
+    editor-label="HTML + CSS + JS"
+    preview-label="Résultat"
+    run-hint="Lance le code pour voir le compteur fonctionner !"
+    height="150px">
+    <script type="text/plain">
+<style>
   h2 { color: #00a87e; }
   #score { font-size: 2rem; font-weight: bold; color: #1a2e28; }
   button { background: #00c896; color: white;
     padding: 8px 18px; border: none; border-radius: 8px;
     cursor: pointer; font-size: 1rem; margin: 4px; }
   button:hover { background: #00a87e; }
-&lt;/style&gt;
+</style>
 
-&lt;h2&gt;Mon compteur&lt;/h2&gt;
-&lt;p id="score"&gt;0&lt;/p&gt;
-&lt;button onclick="changer(1)"&gt;+ 1&lt;/button&gt;
-&lt;button onclick="changer(-1)"&gt;- 1&lt;/button&gt;
-&lt;button onclick="reset()"&gt;Reset&lt;/button&gt;
+<h2>Mon compteur</h2>
+<p id="score">0</p>
+<button onclick="changer(1)">+ 1</button>
+<button onclick="changer(-1)">- 1</button>
+<button onclick="reset()">Reset</button>
 
-&lt;script&gt;
+<script>
   let n = 0;
   function changer(v) {
     n += v;
     document.getElementById('score').innerText = n;
   }
   function reset() { n = 0; changer(0); }
-&lt;/script&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-full','result-full')">▶ Run</button><span class="run-hint">Lance le code pour voir le compteur fonctionner !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-full"><em style="color:#aaa;font-size:0.85rem">Clique ▶ Run pour démarrer</em></div>
-      </div>
-    </div>
-  </div>
+</script>
+    </script>
+  </site-lab>
 
   <!-- Structuration sémantique -->
   <div class="sub-heading"><span class="sh-bar"></span>Structurer sa page avec les balises sémantiques</div>
@@ -859,34 +830,32 @@
     C'est l'exercice final ! Construis une mini page de présentation personnelle en utilisant ce que tu as appris : un titre, un paragraphe, une liste, et au moins un lien.
   </div>
 
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🏆 Exercice final — Ma page de présentation</div><div class="lab-badge">Libre</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">Écris ton HTML ici</div>
-        <textarea id="lab-final" style="min-height:220px">&lt;h1&gt;Bonjour, je m'appelle [Ton Prénom]&lt;/h1&gt;
+    <site-lab
+    id="lab-final"
+    title="🏆 Exercice final — Ma page de présentation"
+    badge="Libre"
+    editor-label="Écris ton HTML ici"
+    preview-label="Ta page"
+    run-hint="Personnalise ta page et clique Run !"
+    height="220px">
+    <script type="text/plain">
+<h1>Bonjour, je m'appelle [Ton Prénom]</h1>
 
-&lt;p&gt;Je suis étudiant en Bac Sciences de l'informatique.&lt;/p&gt;
+<p>Je suis étudiant en Bac Sciences de l'informatique.</p>
 
-&lt;h2&gt;Ce que j'ai appris en HTML :&lt;/h2&gt;
-&lt;ul&gt;
-  &lt;li&gt;La structure de base d'une page&lt;/li&gt;
-  &lt;li&gt;Les balises de texte&lt;/li&gt;
-  &lt;li&gt;Les liens et les images&lt;/li&gt;
-  &lt;li&gt;Les formulaires&lt;/li&gt;
-&lt;/ul&gt;
+<h2>Ce que j'ai appris en HTML :</h2>
+<ul>
+  <li>La structure de base d'une page</li>
+  <li>Les balises de texte</li>
+  <li>Les liens et les images</li>
+  <li>Les formulaires</li>
+</ul>
 
-&lt;p&gt;
-  Visiter : &lt;a href="https://takiacademy.com" target="_blank"&gt;TakiAcademy&lt;/a&gt;
-&lt;/p&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-final','result-final')">▶ Run</button><span class="run-hint">Personnalise ta page et clique Run !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Ta page</div>
-        <div class="lab-result" id="result-final"><em style="color:#aaa;font-size:0.85rem">Clique ▶ Run pour voir ta page</em></div>
-      </div>
-    </div>
-  </div>
+<p>
+  Visiter : <a href="https://takiacademy.com" target="_blank">TakiAcademy</a>
+</p>
+    </script>
+  </site-lab>
 
   <!-- Récapitulatif -->
   <div class="sub-heading"><span class="sh-bar"></span>Récapitulatif — Ce que tu as appris</div>
@@ -908,15 +877,14 @@
 
 </div><!-- /page -->
 
-<footer>
-  HTML5 — Apprendre · Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Ben Hariz | Mani
-</footer>
+<site-footer></site-footer>
 
 <!-- ═══════════════════════════════════════
      JAVASCRIPT
 ═══════════════════════════════════════ -->
   <script src="js/controles.js"></script>
   <script src="js/01-html5.js"></script>
+  <script src="js/components.js"></script>
   <script src="js/theme-manager.js"></script>
 </body>
 </html>

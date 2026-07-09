@@ -102,31 +102,29 @@
 <span class="tg">&lt;/body&gt;&lt;/html&gt;</span></pre>
   </div>
 
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 PHP simulé — vois le résultat généré</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">PHP simulé (echo → HTML)</div>
-        <textarea id="lab-intro">&lt;h2 style="color:#7e22ce"&gt;Page générée par PHP&lt;/h2&gt;
-&lt;p&gt;Voici ce que PHP enverrait au navigateur :&lt;/p&gt;
+    <site-lab
+    id="lab-intro"
+    title="🧪 PHP simulé — vois le résultat généré"
+    badge="Live Preview"
+    editor-label="PHP simulé (echo → HTML)"
+    preview-label="Page reçue par le navigateur"
+    run-hint="Modifie le HTML de sortie"
+    height="150px">
+    <script type="text/plain">
+<h2 style="color:#7e22ce">Page générée par PHP</h2>
+<p>Voici ce que PHP enverrait au navigateur :</p>
 
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Prénom :&lt;/strong&gt; Ali&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Âge :&lt;/strong&gt; 17 ans&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Classe :&lt;/strong&gt; Bac STI&lt;/li&gt;
-&lt;/ul&gt;
+<ul>
+  <li><strong>Prénom :</strong> Ali</li>
+  <li><strong>Âge :</strong> 17 ans</li>
+  <li><strong>Classe :</strong> Bac STI</li>
+</ul>
 
-&lt;p style="color:#7e22ce;font-weight:bold"&gt;
+<p style="color:#7e22ce;font-weight:bold">
   Ce HTML a été généré dynamiquement par PHP côté serveur !
-&lt;/p&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-intro','result-intro')">▶ Run</button><span class="run-hint">Modifie le HTML de sortie</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Page reçue par le navigateur</div>
-        <div class="lab-result" id="result-intro"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
-      </div>
-    </div>
-  </div>
+</p>
+    </script>
+  </site-lab>
 
   <div class="quiz-box">
     <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Question rapide</div><div class="quiz-head-sub">Vérifie ta compréhension</div></div></div>
@@ -720,12 +718,16 @@
 <span class="tg">?&gt;</span></pre>
   </div>
 
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Simulateur PHP + MySQL — vois la page générée</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">HTML généré par PHP (simulation)</div>
-        <textarea id="lab-mysql">&lt;style&gt;
+    <site-lab
+    id="lab-mysql"
+    title="🧪 Simulateur PHP + MySQL — vois la page générée"
+    badge="Live Preview"
+    editor-label="HTML généré par PHP (simulation)"
+    preview-label="Page reçue par le navigateur"
+    run-hint="C'est ce que PHP génèrerait depuis MySQL !"
+    height="150px">
+    <script type="text/plain">
+<style>
   table { border-collapse: collapse; width: 100%; font-family: Arial; }
   th { background: #7e22ce; color: white; padding: 9px 14px; }
   td { padding: 8px 14px; border-bottom: 1px solid #e2cdf7; }
@@ -733,29 +735,23 @@
   .badge { padding: 3px 10px; border-radius: 99px; font-size: 0.8rem; }
   .ok { background: #e8f5e9; color: #1b6120; }
   .ko { background: #ffebee; color: #b71c1c; }
-&lt;/style&gt;
+</style>
 
-&lt;h3 style="color:#5b1080"&gt;📋 Liste des élèves — généré par PHP&lt;/h3&gt;
-&lt;table&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;&lt;th&gt;Nom&lt;/th&gt;&lt;th&gt;Prénom&lt;/th&gt;&lt;th&gt;Note&lt;/th&gt;&lt;th&gt;Résultat&lt;/th&gt;&lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;&lt;td&gt;Amri&lt;/td&gt;&lt;td&gt;Sara&lt;/td&gt;&lt;td&gt;18.00&lt;/td&gt;&lt;td&gt;&lt;span class="badge ok"&gt;Reçu&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;td&gt;Ben Ali&lt;/td&gt;&lt;td&gt;Youssef&lt;/td&gt;&lt;td&gt;15.50&lt;/td&gt;&lt;td&gt;&lt;span class="badge ok"&gt;Reçu&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;td&gt;Dali&lt;/td&gt;&lt;td&gt;Amina&lt;/td&gt;&lt;td&gt;12.50&lt;/td&gt;&lt;td&gt;&lt;span class="badge ok"&gt;Reçu&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;td&gt;Cherif&lt;/td&gt;&lt;td&gt;Mohamed&lt;/td&gt;&lt;td&gt;10.00&lt;/td&gt;&lt;td&gt;&lt;span class="badge ok"&gt;Reçu&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;td&gt;Amari&lt;/td&gt;&lt;td&gt;Khaled&lt;/td&gt;&lt;td&gt;9.00&lt;/td&gt;&lt;td&gt;&lt;span class="badge ko"&gt;Échoué&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-mysql','result-mysql')">▶ Run</button><span class="run-hint">C'est ce que PHP génèrerait depuis MySQL !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Page reçue par le navigateur</div>
-        <div class="lab-result" id="result-mysql"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
-      </div>
-    </div>
-  </div>
+<h3 style="color:#5b1080">📋 Liste des élèves — généré par PHP</h3>
+<table>
+  <thead>
+    <tr><th>Nom</th><th>Prénom</th><th>Note</th><th>Résultat</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Amri</td><td>Sara</td><td>18.00</td><td><span class="badge ok">Reçu</span></td></tr>
+    <tr><td>Ben Ali</td><td>Youssef</td><td>15.50</td><td><span class="badge ok">Reçu</span></td></tr>
+    <tr><td>Dali</td><td>Amina</td><td>12.50</td><td><span class="badge ok">Reçu</span></td></tr>
+    <tr><td>Cherif</td><td>Mohamed</td><td>10.00</td><td><span class="badge ok">Reçu</span></td></tr>
+    <tr><td>Amari</td><td>Khaled</td><td>9.00</td><td><span class="badge ko">Échoué</span></td></tr>
+  </tbody>
+</table>
+    </script>
+  </site-lab>
 
   <div class="nav-buttons">
     <button class="btn-prev">← Formulaires &amp; Superglobales</button>
@@ -844,12 +840,16 @@
     Voici la page HTML qu'un script PHP complet génèrerait : il récupère les données du formulaire, vérifie si l'élève est admis et affiche la liste depuis MySQL. Modifie le HTML de sortie et clique Run pour visualiser.
   </div>
 
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🏆 Exercice final — Page de résultats PHP simulée</div><div class="lab-badge">Libre</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">HTML de sortie (simulé)</div>
-        <textarea id="lab-final" style="min-height:280px">&lt;style&gt;
+    <site-lab
+    id="lab-final"
+    title="🏆 Exercice final — Page de résultats PHP simulée"
+    badge="Libre"
+    editor-label="HTML de sortie (simulé)"
+    preview-label="Page générée"
+    run-hint="Personnalise la page de résultats !"
+    height="280px">
+    <script type="text/plain">
+<style>
   body { font-family: Arial; background: #faf5ff; padding: 16px; }
   h2 { color: #5b1080; margin-bottom: 16px; }
   .carte { background: white; border: 2px solid #e2cdf7;
@@ -865,36 +865,30 @@
     border: 1px solid #1b9e50; }
   .refuse { background: #ffebee; color: #b71c1c;
     border: 1px solid #ff5252; }
-&lt;/style&gt;
+</style>
 
-&lt;h2&gt;📊 Résultat de l'inscription&lt;/h2&gt;
+<h2>📊 Résultat de l'inscription</h2>
 
-&lt;div class="carte"&gt;
-  &lt;div class="label"&gt;Nom complet&lt;/div&gt;
-  &lt;div class="valeur"&gt;Ali Ben Salem&lt;/div&gt;
+<div class="carte">
+  <div class="label">Nom complet</div>
+  <div class="valeur">Ali Ben Salem</div>
 
-  &lt;div class="label" style="margin-top:10px"&gt;Note&lt;/div&gt;
-  &lt;div class="valeur"&gt;16.50 / 20&lt;/div&gt;
+  <div class="label" style="margin-top:10px">Note</div>
+  <div class="valeur">16.50 / 20</div>
 
-  &lt;div class="label" style="margin-top:10px"&gt;Classe&lt;/div&gt;
-  &lt;div class="valeur"&gt;Bac STI&lt;/div&gt;
+  <div class="label" style="margin-top:10px">Classe</div>
+  <div class="valeur">Bac STI</div>
 
-  &lt;div&gt;
-    &lt;span class="badge admis"&gt;✓ Admis — Bien&lt;/span&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-
-&lt;p style="color:#6b4d8a;font-size:0.85rem"&gt;
-  ✅ Données insérées dans la base MySQL avec succès.
-&lt;/p&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-final','result-final')">▶ Run</button><span class="run-hint">Personnalise la page de résultats !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Page générée</div>
-        <div class="lab-result" id="result-final"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
-      </div>
-    </div>
+  <div>
+    <span class="badge admis">✓ Admis — Bien</span>
   </div>
+</div>
+
+<p style="color:#6b4d8a;font-size:0.85rem">
+  ✅ Données insérées dans la base MySQL avec succès.
+</p>
+    </script>
+  </site-lab>
 
   <!-- Bilan -->
   <div class="sub-heading"><span class="sh-bar"></span>Récapitulatif — Ce que tu as appris</div>
@@ -913,12 +907,11 @@
 
 </div><!-- /page -->
 
-<footer>
-  PHP — Apprendre · Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Ben Hariz | Mani
-</footer>
+<site-footer></site-footer>
 
   <script src="js/controles.js"></script>
   <script src="js/05-php.js"></script>
+  <script src="js/components.js"></script>
   <script src="js/theme-manager.js"></script>
 </body>
 </html>

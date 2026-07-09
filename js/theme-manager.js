@@ -8,15 +8,15 @@
   // Mapping des pages vers les thèmes
   const themeMap = {
     '01-html5.html': 'theme-html',
-    '01-html5-rappel.html': 'theme-html',
+    '01-html5-fiche.html': 'theme-html',
     '02-css3.html': 'theme-css',
-    '02-css3-rappel.html': 'theme-css',
+    '02-css3-fiche.html': 'theme-css',
     '03-javascript.html': 'theme-js',
-    '03-javascript-rappel.html': 'theme-js',
+    '03-javascript-fiche.html': 'theme-js',
     '04-sql.html': 'theme-sql',
-    '04-sql-rappel.html': 'theme-sql',
+    '04-sql-fiche.html': 'theme-sql',
     '05-php.html': 'theme-php',
-    '05-php-rappel.html': 'theme-php',
+    '05-php-fiche.html': 'theme-php',
     '00-introduction.html': 'theme-intro',
     '06-projets.html': 'theme-projects'
   };

@@ -99,29 +99,27 @@
 <span class="ob">document</span>.<span class="mt">getElementById</span>(<span class="str">"resultat"</span>).innerHTML <span class="op">=</span> <span class="str">"Nouveau contenu"</span>;</pre>
   </div>
 
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Premiers affichages — modifie et teste</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">HTML + JS</div>
-        <textarea id="lab-intro">&lt;p id="msg"&gt;Clique le bouton !&lt;/p&gt;
-&lt;button onclick="changerMessage()"&gt;Clique-moi&lt;/button&gt;
+    <site-lab
+    id="lab-intro"
+    title="🧪 Premiers affichages — modifie et teste"
+    badge="Live Preview"
+    editor-label="HTML + JS"
+    preview-label="Résultat"
+    run-hint="Lance et clique le bouton !"
+    height="150px">
+    <script type="text/plain">
+<p id="msg">Clique le bouton !</p>
+<button onclick="changerMessage()">Clique-moi</button>
 
-&lt;script&gt;
+<script>
   function changerMessage() {
     document.getElementById("msg").innerHTML =
-      "&lt;strong&gt;Bonjour ! JS fonctionne 🎉&lt;/strong&gt;";
+      "<strong>Bonjour ! JS fonctionne 🎉</strong>";
     document.getElementById("msg").style.color = "#d4a017";
   }
-&lt;/script&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-intro','result-intro')">▶ Run</button><span class="run-hint">Lance et clique le bouton !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-intro"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
-      </div>
-    </div>
-  </div>
+</script>
+    </script>
+  </site-lab>
 
   <div class="quiz-box">
     <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Question rapide</div><div class="quiz-head-sub">Vérifie ta compréhension</div></div></div>
@@ -221,13 +219,17 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
     </div>
   </div>
 
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Variables — modifie et observe</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">HTML + JS</div>
-        <textarea id="lab-var">&lt;p id="out"&gt;&lt;/p&gt;
-&lt;script&gt;
+    <site-lab
+    id="lab-var"
+    title="🧪 Variables — modifie et observe"
+    badge="Live Preview"
+    editor-label="HTML + JS"
+    preview-label="Résultat"
+    run-hint="Change les valeurs et relance !"
+    height="150px">
+    <script type="text/plain">
+<p id="out"></p>
+<script>
   let prenom = "Ali";
   let age    = 17;
   let note   = 18.5;
@@ -235,9 +237,9 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
 
   // Concaténation
   let msg = "Nom : " + prenom +
-    "&lt;br&gt;Âge : " + age +
-    "&lt;br&gt;Note : " + note +
-    "&lt;br&gt;Réussi : " + reussi;
+    "<br>Âge : " + age +
+    "<br>Note : " + note +
+    "<br>Réussi : " + reussi;
 
   document.getElementById("out").innerHTML = msg;
 
@@ -245,16 +247,10 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
   let texte = "42";
   let nb    = Number(texte);
   document.getElementById("out").innerHTML +=
-    "&lt;br&gt;Conversion : " + texte + " → " + nb;
-&lt;/script&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-var','result-var')">▶ Run</button><span class="run-hint">Change les valeurs et relance !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-var"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
-      </div>
-    </div>
-  </div>
+    "<br>Conversion : " + texte + " → " + nb;
+</script>
+    </script>
+  </site-lab>
 
   <div class="nav-buttons">
     <button class="btn-prev">← C'est quoi JS ?</button>
@@ -354,13 +350,17 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
 }</pre>
   </div>
 
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Conditions &amp; Boucles — teste en direct</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">HTML + JS</div>
-        <textarea id="lab-op">&lt;div id="res"&gt;&lt;/div&gt;
-&lt;script&gt;
+    <site-lab
+    id="lab-op"
+    title="🧪 Conditions &amp; Boucles — teste en direct"
+    badge="Live Preview"
+    editor-label="HTML + JS"
+    preview-label="Résultat"
+    run-hint="Change la note et relance !"
+    height="150px">
+    <script type="text/plain">
+<div id="res"></div>
+<script>
   let note = 15;
   let mention;
 
@@ -374,23 +374,17 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
     mention = "Passable";
   }
 
-  let html = "&lt;b&gt;Note : " + note + "/20 — " + mention + "&lt;/b&gt;&lt;br&gt;&lt;br&gt;";
+  let html = "<b>Note : " + note + "/20 — " + mention + "</b><br><br>";
 
   // Table de multiplication de note
   for (let i = 1; i <= 5; i++) {
-    html += note + " × " + i + " = " + (note * i) + "&lt;br&gt;";
+    html += note + " × " + i + " = " + (note * i) + "<br>";
   }
 
   document.getElementById("res").innerHTML = html;
-&lt;/script&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-op','result-op')">▶ Run</button><span class="run-hint">Change la note et relance !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-op"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
-      </div>
-    </div>
-  </div>
+</script>
+    </script>
+  </site-lab>
 
   <div class="nav-buttons">
     <button class="btn-prev">← Variables &amp; Types</button>
@@ -464,17 +458,21 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
     </table>
   </div>
 
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 DOM — modifie des éléments HTML en direct</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">HTML + JS</div>
-        <textarea id="lab-dom">&lt;h3 id="titre"&gt;Titre original&lt;/h3&gt;
-&lt;p  id="para"&gt;Paragraphe original&lt;/p&gt;
-&lt;input type="text" id="saisie" placeholder="Tape ton prénom"&gt;
-&lt;button onclick="modifier()"&gt;Modifier&lt;/button&gt;
+    <site-lab
+    id="lab-dom"
+    title="🧪 DOM — modifie des éléments HTML en direct"
+    badge="Live Preview"
+    editor-label="HTML + JS"
+    preview-label="Résultat"
+    run-hint="Lance, tape un prénom et clique Modifier !"
+    height="150px">
+    <script type="text/plain">
+<h3 id="titre">Titre original</h3>
+<p  id="para">Paragraphe original</p>
+<input type="text" id="saisie" placeholder="Tape ton prénom">
+<button onclick="modifier()">Modifier</button>
 
-&lt;script&gt;
+<script>
   function modifier() {
     let prenom = document.getElementById("saisie").value;
 
@@ -486,15 +484,9 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
       "Tu as modifié cette page avec JavaScript 🎉";
     document.getElementById("para").style.fontWeight = "bold";
   }
-&lt;/script&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-dom','result-dom')">▶ Run</button><span class="run-hint">Lance, tape un prénom et clique Modifier !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-dom"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
-      </div>
-    </div>
-  </div>
+</script>
+    </script>
+  </site-lab>
 
   <div class="quiz-box">
     <div class="quiz-head"><div class="quiz-head-icon">❓</div><div><div class="quiz-head-title">Question rapide</div></div></div>
@@ -578,36 +570,34 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
     </div>
   </div>
 
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Chaînes &amp; Maths — teste les méthodes</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">HTML + JS</div>
-        <textarea id="lab-str">&lt;div id="out"&gt;&lt;/div&gt;
-&lt;script&gt;
+    <site-lab
+    id="lab-str"
+    title="🧪 Chaînes &amp; Maths — teste les méthodes"
+    badge="Live Preview"
+    editor-label="HTML + JS"
+    preview-label="Résultat"
+    run-hint="Relance plusieurs fois pour voir le dé changer !"
+    height="150px">
+    <script type="text/plain">
+<div id="out"></div>
+<script>
   let ch = "  Bac Sciences Informatique  ";
   let res = "";
 
-  res += "Original  : '" + ch + "'&lt;br&gt;";
-  res += "Trim      : '" + ch.trim() + "'&lt;br&gt;";
-  res += "Longueur  : " + ch.trim().length + "&lt;br&gt;";
-  res += "Majuscules: " + ch.trim().toUpperCase() + "&lt;br&gt;";
-  res += "Sous-chaîne (4,7) : " + ch.trim().substring(4,7) + "&lt;br&gt;";
-  res += "&lt;br&gt;";
-  res += "Math.sqrt(144) = " + Math.sqrt(144) + "&lt;br&gt;";
-  res += "Math.round(4.6) = " + Math.round(4.6) + "&lt;br&gt;";
+  res += "Original  : '" + ch + "'<br>";
+  res += "Trim      : '" + ch.trim() + "'<br>";
+  res += "Longueur  : " + ch.trim().length + "<br>";
+  res += "Majuscules: " + ch.trim().toUpperCase() + "<br>";
+  res += "Sous-chaîne (4,7) : " + ch.trim().substring(4,7) + "<br>";
+  res += "<br>";
+  res += "Math.sqrt(144) = " + Math.sqrt(144) + "<br>";
+  res += "Math.round(4.6) = " + Math.round(4.6) + "<br>";
   res += "Dé aléatoire : " + (Math.floor(Math.random()*6)+1);
 
   document.getElementById("out").innerHTML = res;
-&lt;/script&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-str','result-str')">▶ Run</button><span class="run-hint">Relance plusieurs fois pour voir le dé changer !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-str"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
-      </div>
-    </div>
-  </div>
+</script>
+    </script>
+  </site-lab>
 
   <div class="nav-buttons">
     <button class="btn-prev">← Fonctions &amp; DOM</button>
@@ -684,45 +674,43 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
     </div>
   </div>
 
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Tableaux &amp; Dates — teste en direct</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">HTML + JS</div>
-        <textarea id="lab-arr">&lt;div id="out"&gt;&lt;/div&gt;
-&lt;script&gt;
+    <site-lab
+    id="lab-arr"
+    title="🧪 Tableaux &amp; Dates — teste en direct"
+    badge="Live Preview"
+    editor-label="HTML + JS"
+    preview-label="Résultat"
+    run-hint="Lance pour voir la date d'aujourd'hui !"
+    height="150px">
+    <script type="text/plain">
+<div id="out"></div>
+<script>
   // Tableau de notes
   let notes = [14, 18, 11, 16, 9, 17];
   let somme = 0;
-  let affichage = "&lt;b&gt;Notes :&lt;/b&gt; ";
+  let affichage = "<b>Notes :</b> ";
 
-  for (let i = 0; i &lt; notes.length; i++) {
+  for (let i = 0; i < notes.length; i++) {
     affichage += notes[i];
-    if (i &lt; notes.length - 1) affichage += ", ";
+    if (i < notes.length - 1) affichage += ", ";
     somme += notes[i];
   }
 
   let moy = somme / notes.length;
-  affichage += "&lt;br&gt;&lt;b&gt;Moyenne :&lt;/b&gt; " +
+  affichage += "<br><b>Moyenne :</b> " +
     Math.round(moy * 10) / 10 + "/20";
 
   // Date actuelle
   let d = new Date();
-  affichage += "&lt;br&gt;&lt;br&gt;&lt;b&gt;Aujourd'hui :&lt;/b&gt; " +
+  affichage += "<br><br><b>Aujourd'hui :</b> " +
     d.getDate() + "/" +
     (d.getMonth() + 1) + "/" +
     d.getFullYear();
 
   document.getElementById("out").innerHTML = affichage;
-&lt;/script&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-arr','result-arr')">▶ Run</button><span class="run-hint">Lance pour voir la date d'aujourd'hui !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-arr"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
-      </div>
-    </div>
-  </div>
+</script>
+    </script>
+  </site-lab>
 
   <div class="nav-buttons">
     <button class="btn-prev">← Chaînes &amp; Maths</button>
@@ -768,12 +756,16 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
     </table>
   </div>
 
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🧪 Événements — teste tous les déclencheurs</div><div class="lab-badge">Live Preview</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">HTML + JS</div>
-        <textarea id="lab-ev">&lt;style&gt;
+    <site-lab
+    id="lab-ev"
+    title="🧪 Événements — teste tous les déclencheurs"
+    badge="Live Preview"
+    editor-label="HTML + JS"
+    preview-label="Résultat"
+    run-hint="Lance puis interagis avec les éléments !"
+    height="150px">
+    <script type="text/plain">
+<style>
   #log { background:#fffde8; border:1px solid #ffd54f;
     padding:10px; border-radius:8px; min-height:60px;
     font-family:monospace; font-size:0.82rem; margin-top:10px; }
@@ -782,40 +774,34 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
     border:1px solid #ddd; font-family:inherit;
   }
   button { background:#d4a017; color:#fff; border:none; cursor:pointer; }
-&lt;/style&gt;
+</style>
 
-&lt;div id="log"&gt;Les événements s'afficheront ici...&lt;/div&gt;
+<div id="log">Les événements s'afficheront ici...</div>
 
-&lt;button onclick="log('onclick → clic sur le bouton')"&gt;
+<button onclick="log('onclick → clic sur le bouton')">
   Clique-moi
-&lt;/button&gt;
+</button>
 
-&lt;input type="text" placeholder="Tape ici"
+<input type="text" placeholder="Tape ici"
   oninput="log('oninput → valeur: ' + this.value)"
   onfocus="log('onfocus → champ actif')"
-  onblur="log('onblur → focus perdu')"&gt;
+  onblur="log('onblur → focus perdu')">
 
-&lt;select onchange="log('onchange → choix: ' + this.value)"&gt;
-  &lt;option value=""&gt;Choisis...&lt;/option&gt;
-  &lt;option value="HTML"&gt;HTML&lt;/option&gt;
-  &lt;option value="CSS"&gt;CSS&lt;/option&gt;
-  &lt;option value="JS"&gt;JavaScript&lt;/option&gt;
-&lt;/select&gt;
+<select onchange="log('onchange → choix: ' + this.value)">
+  <option value="">Choisis...</option>
+  <option value="HTML">HTML</option>
+  <option value="CSS">CSS</option>
+  <option value="JS">JavaScript</option>
+</select>
 
-&lt;script&gt;
+<script>
   function log(msg) {
     document.getElementById("log").innerHTML =
       "🔔 " + msg;
   }
-&lt;/script&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-ev','result-ev')">▶ Run</button><span class="run-hint">Lance puis interagis avec les éléments !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Résultat</div>
-        <div class="lab-result" id="result-ev"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
-      </div>
-    </div>
-  </div>
+</script>
+    </script>
+  </site-lab>
 
   <div class="nav-buttons">
     <button class="btn-prev">← Tableaux &amp; Dates</button>
@@ -900,12 +886,16 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
     Crée une mini calculatrice complète avec deux champs de saisie, une liste déroulante pour l'opération, et un bouton Calculer qui affiche le résultat.
   </div>
 
-  <div class="lab-wrap">
-    <div class="lab-header"><div class="lab-title">🏆 Exercice final — Ma calculatrice JS</div><div class="lab-badge">Libre</div></div>
-    <div class="lab-body">
-      <div class="lab-editor">
-        <div class="lab-editor-label">Écris ton HTML + JS ici</div>
-        <textarea id="lab-final" style="min-height:280px">&lt;style&gt;
+  <site-lab 
+    id="lab-final"
+    title="🏆 Exercice final — Ma calculatrice JS"
+    badge="Libre"
+    editor-label="Écris ton HTML + JS ici"
+    preview-label="Ta calculatrice"
+    run-hint="Lance et utilise ta calculatrice !"
+    height="280px">
+    <script type="text/plain">
+<style>
   body { font-family: Arial; background:#fdfcf4; padding:16px; }
   .calc { background:#fff; border:2px solid #ffd54f;
     border-radius:14px; padding:22px; max-width:280px; margin:0 auto; }
@@ -919,23 +909,23 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
   #resultat { margin-top:12px; padding:10px; background:#fffde8;
     border-radius:8px; text-align:center; font-weight:bold;
     font-size:1.1rem; color:#7a5000; min-height:36px; }
-&lt;/style&gt;
+</style>
 
-&lt;div class="calc"&gt;
-  &lt;h3&gt;🧮 Calculatrice JS&lt;/h3&gt;
-  &lt;input type="number" id="nb1" placeholder="Nombre 1"&gt;
-  &lt;select id="op"&gt;
-    &lt;option value="+"&gt;+ Addition&lt;/option&gt;
-    &lt;option value="-"&gt;- Soustraction&lt;/option&gt;
-    &lt;option value="*"&gt;× Multiplication&lt;/option&gt;
-    &lt;option value="/"&gt;÷ Division&lt;/option&gt;
-  &lt;/select&gt;
-  &lt;input type="number" id="nb2" placeholder="Nombre 2"&gt;
-  &lt;button onclick="calculer()"&gt;= Calculer&lt;/button&gt;
-  &lt;div id="resultat"&gt;...&lt;/div&gt;
-&lt;/div&gt;
+<div class="calc">
+  <h3>🧮 Calculatrice JS</h3>
+  <input type="number" id="nb1" placeholder="Nombre 1">
+  <select id="op">
+    <option value="+">+ Addition</option>
+    <option value="-">- Soustraction</option>
+    <option value="*">× Multiplication</option>
+    <option value="/">÷ Division</option>
+  </select>
+  <input type="number" id="nb2" placeholder="Nombre 2">
+  <button onclick="calculer()">= Calculer</button>
+  <div id="resultat">...</div>
+</div>
 
-&lt;script&gt;
+<script>
   function calculer() {
     let a  = Number(document.getElementById("nb1").value);
     let b  = Number(document.getElementById("nb2").value);
@@ -953,15 +943,9 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
     document.getElementById("resultat").innerHTML =
       a + " " + op + " " + b + " = " + res;
   }
-&lt;/script&gt;</textarea>
-        <div class="lab-run"><button class="run-btn" onclick="runLab('lab-final','result-final')">▶ Run</button><span class="run-hint">Lance et utilise ta calculatrice !</span></div>
-      </div>
-      <div class="lab-preview">
-        <div class="lab-preview-label">Ta calculatrice</div>
-        <div class="lab-result" id="result-final"><em style="color:#aaa;font-size:0.82rem">Clique ▶ Run</em></div>
-      </div>
-    </div>
-  </div>
+</script>
+    </script>
+  </site-lab>
 
   <!-- Bilan -->
   <div class="sub-heading"><span class="sh-bar"></span>Récapitulatif — Ce que tu as appris</div>
@@ -980,12 +964,11 @@ age <span class="op">=</span> <span class="num">18</span>; <span class="cm">// �
 
 </div><!-- /page -->
 
-<footer>
-  JavaScript — Apprendre · Annexe 2024-2025 &nbsp;·&nbsp; Bac Sciences de l'informatique &nbsp;·&nbsp; Ben Hariz | Mani
-</footer>
+<site-footer></site-footer>
 
   <script src="js/controles.js"></script>
   <script src="js/03-javascript.js"></script>
+  <script src="js/components.js"></script>
   <script src="js/theme-manager.js"></script>
 </body>
 </html>
